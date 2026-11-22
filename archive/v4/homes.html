@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homes for sale in Vancouver | Larkline Estates</title>
+<meta name="description" content="Every home Larkline Estates is selling, with the agent who knows the street.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/site.js" defer></script>
+</head>
+<body class="bg-dark-1">
+<a class="skip-link btn-solid" href="#main">Skip to content</a>
+<div class="curtain bg-light-1">
+<header class="site-header boxed-l pad-tb-16">
+  <a class="logo" href="index.html"><img src="assets/logo.svg" alt="Larkline Estates, home"></a>
+  <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+  <label for="menu" class="menu-btn">Menu</label>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-link" href="homes.html" aria-current="page">Homes for sale</a>
+    <a class="nav-link" href="index.html#streets">Neighbourhoods</a>
+    <a class="nav-link" href="index.html#team">Our team</a>
+    <a class="nav-link" href="journal.html">Journal</a>
+    <a class="nav-link" href="tel:6045550100">604-555-0100</a>
+    <a class="btn-solid arrow" href="index.html#valuation">Request a free valuation</a>
+  </nav>
+</header>
+<main id="main">
+<section class="bg-light-1 boxed-l pad-tb-32">
+  <div class="page-hero">
+    <figure class="page-hero-photo">
+      <img src="assets/west-end.jpg" alt="Tree-lined street in the West End in autumn" style="object-position:center 62%">
+      <figcaption class="badge-4">The West End</figcaption>
+    </figure>
+    <div class="page-hero-text bg-light-2 pad-48 flex-column gap-16 rounded-m">
+      <p class="sub-title subtitle-on-light">Homes for sale</p>
+      <h1 class="title-1 heading-on-light">Every home we sell, with the agent who knows the street.</h1>
+      <p class="body-l body-on-light">Twelve homes across Vancouver, for sale and recently sold. Each one has a single agent you can call directly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light-1 boxed-l pad-tb-0 flex-column gap-24" aria-label="Filter homes">
+  <div class="filters gap-16">
+    <label class="field">Neighbourhood<select data-filter="hood"><option value="all">All neighbourhoods</option><option value="gastown">Gastown</option><option value="yaletown">Yaletown</option><option value="coal-harbour">Coal Harbour</option><option value="west-end">West End</option><option value="kerrisdale">Kerrisdale</option><option value="fairview">Fairview</option><option value="downtown">Downtown</option><option value="olympic-village">Olympic Village</option><option value="strathcona">Strathcona</option><option value="kitsilano">Kitsilano</option><option value="mount-pleasant">Mount Pleasant</option><option value="the-drive">The Drive</option></select></label>
+    <label class="field">Agent<select data-filter="agent"><option value="all">All agents</option><option value="daniel-reyes">Daniel Reyes</option><option value="priya-nair">Priya Nair</option><option value="marcus-bell">Marcus Bell</option><option value="sofia-lindqvist">Sofia Lindqvist</option></select></label>
+    <label class="field">Sort by<select data-sort><option value="featured">Featured first</option><option value="high">Price, high to low</option><option value="low">Price, low to high</option></select></label>
+    <div class="flex-row flex-justify-end"><button type="button" class="btn-outline" data-reset>Clear filters</button></div>
+  </div>
+  <div class="flex-row flex-wrap flex-justify-between gap-24">
+    <div class="flex-column gap-8"><p class="body-s heading-on-light">Home type</p><div class="pills" data-filter="type" role="group" aria-label="Home type"><button type="button" class="pill" data-value="all" aria-pressed="true">All</button><button type="button" class="pill" data-value="condo" aria-pressed="false">Condo</button><button type="button" class="pill" data-value="loft" aria-pressed="false">Loft</button><button type="button" class="pill" data-value="townhouse" aria-pressed="false">Townhouse</button><button type="button" class="pill" data-value="house" aria-pressed="false">House</button></div></div>
+    <div class="flex-column gap-8"><p class="body-s heading-on-light">Status</p><div class="pills" data-filter="status" role="group" aria-label="Status"><button type="button" class="pill" data-value="all" aria-pressed="true">All</button><button type="button" class="pill" data-value="for-sale" aria-pressed="false">For sale</button><button type="button" class="pill" data-value="under-contract" aria-pressed="false">Under contract</button><button type="button" class="pill" data-value="sold" aria-pressed="false">Sold</button></div></div>
+  </div>
+  <p class="body-s detail-on-light" data-count-label aria-live="polite">Showing 12 homes</p>
+</section>
+
+<section class="bg-light-1 boxed-l pad-tb-48 flex-column gap-32">
+  <div class="listing-grid gap-32" data-archive>
+<a class="listing" href="property.html" data-hood="gastown" data-type="loft" data-agent="daniel-reyes" data-status="for-sale" data-price="2195000" data-order="0">
+  <div class="photo"><img src="https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Inside Cobblestone Loft" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Gastown · Loft</span><span>Daniel Reyes</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Cobblestone Loft</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$2,195,000</p>
+    <p class="body-s detail-on-light">3 beds · 2 baths · 2,100 sq ft</p>
+  </div>
+</a>
+<a class="feature bg-light-2" href="property.html" data-hood="kitsilano" data-type="townhouse" data-agent="sofia-lindqvist" data-status="for-sale" data-price="3295000" data-order="1">
+  <div class="feature-photo"><img src="https://images.pexels.com/photos/2082087/pexels-photo-2082087.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Inside Kitsilano Townhouse" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="pad-40 flex-column gap-12 flex-justify-center">
+    <p class="sub-title subtitle-on-light">Featured home</p>
+    <h3 class="title-3 heading-on-light"><span class="listing-name">Kitsilano Townhouse</span></h3>
+    <p class="body-s detail-on-light">W 1st Ave &amp; Larch St, Kitsilano</p>
+    <p class="body-m body-on-light">A four-bedroom townhouse on a quiet stretch of West 1st, a short walk from the beach.</p>
+    <p class="title-5 heading-on-light use-heading-font tabular">$3,295,000</p>
+    <p class="body-s detail-on-light">4 beds · 4 baths · 3,200 sq ft · Townhouse</p>
+    <div class="flex-row flex-align-center gap-12"><img class="avatar" src="https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=crop&crop=faces&w=640&h=800&q=70" alt=""><p class="body-s body-on-light">With Sofia Lindqvist</p></div>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="west-end" data-type="condo" data-agent="priya-nair" data-status="for-sale" data-price="1895000" data-order="2">
+  <div class="photo"><img src="https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Inside Bayside Classic" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>West End · Condo</span><span>Priya Nair</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Bayside Classic</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$1,895,000</p>
+    <p class="body-s detail-on-light">3 beds · 2 baths · 1,850 sq ft</p>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="coal-harbour" data-type="condo" data-agent="daniel-reyes" data-status="for-sale" data-price="949000" data-order="3">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=70" alt="Inside Harbour Apartment" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Coal Harbour · Condo</span><span>Daniel Reyes</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Harbour Apartment</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$949,000</p>
+    <p class="body-s detail-on-light">1 bed · 1 bath · 780 sq ft</p>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="downtown" data-type="condo" data-agent="marcus-bell" data-status="for-sale" data-price="1495000" data-order="4">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=70" alt="Inside Downtown Sky Residence" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Downtown · Condo</span><span>Marcus Bell</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Downtown Sky Residence</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$1,495,000</p>
+    <p class="body-s detail-on-light">2 beds · 2 baths · 1,250 sq ft</p>
+  </div>
+</a>
+<a class="feature bg-light-2" href="property.html" data-hood="strathcona" data-type="house" data-agent="marcus-bell" data-status="for-sale" data-price="2795000" data-order="5">
+  <div class="feature-photo"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=70" alt="Inside Strathcona Heritage House" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="pad-40 flex-column gap-12 flex-justify-center">
+    <p class="sub-title subtitle-on-light">Featured home</p>
+    <h3 class="title-3 heading-on-light"><span class="listing-name">Strathcona Heritage House</span></h3>
+    <p class="body-s detail-on-light">E Georgia St &amp; Hawks Ave, Strathcona</p>
+    <p class="body-m body-on-light">Five bedrooms in Vancouver&#x27;s oldest residential neighbourhood, on a street of restored heritage homes.</p>
+    <p class="title-5 heading-on-light use-heading-font tabular">$2,795,000</p>
+    <p class="body-s detail-on-light">5 beds · 3 baths · 3,600 sq ft · House</p>
+    <div class="flex-row flex-align-center gap-12"><img class="avatar" src="https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&crop=faces&w=640&h=800&q=70" alt=""><p class="body-s body-on-light">With Marcus Bell</p></div>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="mount-pleasant" data-type="loft" data-agent="sofia-lindqvist" data-status="for-sale" data-price="1495000" data-order="6">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=70" alt="Inside Gallery District Loft" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Mount Pleasant · Loft</span><span>Sofia Lindqvist</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Gallery District Loft</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$1,495,000</p>
+    <p class="body-s detail-on-light">2 beds · 2 baths · 1,550 sq ft</p>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="the-drive" data-type="condo" data-agent="sofia-lindqvist" data-status="for-sale" data-price="699000" data-order="7">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=70" alt="Inside The Drive Condo" loading="lazy"><span class="badge-2">For sale</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>The Drive · Condo</span><span>Sofia Lindqvist</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">The Drive Condo</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$699,000</p>
+    <p class="body-s detail-on-light">1 bed · 1 bath · 700 sq ft</p>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="kerrisdale" data-type="condo" data-agent="priya-nair" data-status="under-contract" data-price="1650000" data-order="8">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=70" alt="Inside Park View Residence" loading="lazy"><span class="badge-4">Under contract</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Kerrisdale · Condo</span><span>Priya Nair</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Park View Residence</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$1,650,000</p>
+    <p class="body-s detail-on-light">2 beds · 2 baths · 1,400 sq ft</p>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="olympic-village" data-type="condo" data-agent="marcus-bell" data-status="under-contract" data-price="1050000" data-order="9">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=70" alt="Inside Olympic Village High-Rise" loading="lazy"><span class="badge-4">Under contract</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Olympic Village · Condo</span><span>Marcus Bell</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Olympic Village High-Rise</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$1,050,000</p>
+    <p class="body-s detail-on-light">1 bed · 1 bath · 850 sq ft</p>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="yaletown" data-type="loft" data-agent="daniel-reyes" data-status="sold" data-price="1995000" data-order="10">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=70" alt="Inside Warehouse Loft" loading="lazy"><span class="badge-3">Sold</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Yaletown · Loft</span><span>Daniel Reyes</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Warehouse Loft</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$1,995,000</p>
+    <p class="body-s detail-on-light">2 beds · 2 baths · 1,900 sq ft</p>
+  </div>
+</a>
+<a class="listing" href="property.html" data-hood="fairview" data-type="condo" data-agent="priya-nair" data-status="sold" data-price="1095000" data-order="11">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=70" alt="Inside Fairview Apartment" loading="lazy"><span class="badge-3">Sold</span></div>
+  <div class="flex-column gap-4">
+    <div class="meta-row body-s detail-on-light"><span>Fairview · Condo</span><span>Priya Nair</span></div>
+    <h3 class="title-5 heading-on-light"><span class="listing-name">Fairview Apartment</span></h3>
+    <p class="body-l heading-on-light use-heading-font tabular">$1,095,000</p>
+    <p class="body-s detail-on-light">2 beds · 1 bath · 1,100 sq ft</p>
+  </div>
+</a>
+  </div>
+  <div class="card pad-40 flex-column flex-align-start gap-12" data-empty hidden>
+    <h2 class="title-4 heading-on-light">No homes match those filters right now.</h2>
+    <p class="body-m body-on-light">Call the agent for that neighbourhood. They often know about homes before they are listed.</p>
+    <a class="text-link link-on-light" href="index.html#team">Find your agent</a>
+  </div>
+</section>
+
+<section class="photo-section bg-dark-1 boxed-l pad-tb-128 flex-column gap-20 body-on-dark">
+  <img class="section-bg" src="https://images.pexels.com/photos/17581560/pexels-photo-17581560.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" loading="lazy">
+  <p class="sub-title subtitle-on-dark">Selling instead?</p>
+  <h2 class="title-2 heading-on-dark">Own a home in one of these neighbourhoods?</h2>
+  <p class="body-l body-on-dark">Tell us about it in three short steps. The agent who sells on your street will call you back.</p>
+  <p><a class="btn-solid-on-dark arrow" href="index.html#valuation">Request a free valuation</a></p>
+</section>
+</main>
+</div>
+<footer class="site-footer bg-dark-1 body-on-dark" aria-label="Site footer">
+  <div class="footer-inner boxed-l pad-tb-80 flex-column gap-40">
+    <div class="footer-top gap-40">
+      <div class="flex-column gap-16">
+        <p class="sub-title subtitle-on-dark">Larkline Estates</p>
+        <p class="title-2 heading-on-dark use-heading-font">One agent, from the first coffee to the closing.</p>
+      </div>
+      <div class="flex-column gap-20 flex-align-start">
+        <p class="body-m body-on-dark">Thinking of selling? Tell us about your home and the agent who knows your street will get back to you.</p>
+        <div class="btn-row"><a class="btn-solid-on-dark arrow" href="index.html#valuation">Request a free valuation</a><a class="btn-outline-on-dark" href="tel:6045550100">Call the office</a></div>
+      </div>
+    </div>
+    <div class="footer-grid gap-32">
+      <div class="flex-column gap-12"><p class="sub-title subtitle-on-dark">Visit</p><p class="body-s body-on-dark">Water Street, Gastown<br>Vancouver, BC, Canada</p></div>
+      <div class="flex-column gap-12"><p class="sub-title subtitle-on-dark">Contact</p><ul class="flex-column gap-8"><li><a class="footer-link body-s" href="tel:6045550100">604-555-0100</a></li><li><a class="footer-link body-s" href="mailto:hello@larkline.example">hello@larkline.example</a></li></ul></div>
+      <div class="flex-column gap-12"><p class="sub-title subtitle-on-dark">Explore</p><ul class="flex-column gap-8"><li><a class="footer-link body-s" href="homes.html">Homes for sale</a></li><li><a class="footer-link body-s" href="index.html#team">Our team</a></li><li><a class="footer-link body-s" href="journal.html">Journal</a></li><li><a class="footer-link body-s" href="index.html#valuation">Free valuation</a></li></ul></div>
+      <div class="flex-column gap-12"><p class="sub-title subtitle-on-dark">Neighbourhoods</p><ul class="flex-column gap-8"><li><a class="footer-link body-s" href="neighbourhood-gastown.html">Gastown</a></li><li><a class="footer-link body-s" href="neighbourhood-yaletown.html">Yaletown</a></li><li><a class="footer-link body-s" href="neighbourhood-west-end.html">West End</a></li><li><a class="footer-link body-s" href="neighbourhood-strathcona.html">Strathcona</a></li><li><a class="footer-link body-s" href="neighbourhood-kitsilano.html">Kitsilano</a></li><li><a class="footer-link body-s" href="neighbourhood-mount-pleasant.html">Mount Pleasant</a></li></ul></div>
+    </div>
+    <div class="footer-bottom pad-tb-24 flex-row flex-justify-between flex-align-center flex-wrap gap-16">
+      <img class="footer-logo" src="assets/logo-light.svg" alt="Larkline Estates">
+      <p class="body-s detail-on-dark">© 2026 Larkline Estates. Sales only, no rentals.</p>
+    </div>
+    
+  </div>
+</footer>
+</body>
+</html>
