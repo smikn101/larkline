@@ -351,8 +351,8 @@ a{color:inherit}
 .valuation-card .fluentform .form-step-nav button{cursor:pointer}
 .valuation-card .fluentform .form-step-fields .ff-el-group{margin-bottom:var(--pcl-size-16)}
 .valuation-card .larkline-step-error{margin-top:var(--pcl-size-4);font-size:var(--pcl-body-size-s);color:#a4321c}
-.valuation-card .agent-match{margin:0}
-.step-words{margin:0}
+.valuation-card .agent-match,.step-words{margin:0}
+.valuation-card .agent-match:not(:has(> :not([hidden]))),.step-words:not(:has(> :not([hidden]))){display:none}
 .valuation-card .ff-el-section-break[hidden]{display:none}
 .valuation-card .fluentform .ff-el-section-break{margin:var(--pcl-size-8) 0 var(--pcl-size-16)}
 .valuation-card .fluentform .ff-el-section-break:first-child{margin-top:0}
