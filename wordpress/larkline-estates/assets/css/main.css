@@ -408,7 +408,7 @@ a{color:inherit}
 .agent-card-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .glance{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid var(--pcl-primary-light-3)}
 .glance dt,.glance dd{padding:var(--pcl-size-12) var(--pcl-size-0);border-bottom:1px solid var(--pcl-primary-light-3)}
-.glance dt{color:var(--pcl-primary-dark-3)}
+.glance dt{padding-right:var(--pcl-size-16);color:var(--pcl-primary-dark-3)}
 .mobile-bar{display:none}
 .hood{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .hood-photo{aspect-ratio:4 / 3;overflow:hidden;border-radius:var(--pcl-radius-m);background-color:var(--pcl-primary-light-3)}
