@@ -334,8 +334,9 @@ a{color:inherit}
 .valuation-card .fluentform .ff-el-form-control{min-height:var(--pcl-size-48);padding:var(--pcl-size-12) var(--pcl-size-16);font-family:var(--pcl-body-font);font-size:var(--pcl-body-size-m);color:var(--pcl-primary-dark-1);background-color:var(--pcl-primary-light-1);border:1px solid var(--pcl-primary-light-3);border-radius:var(--pcl-radius-s);box-shadow:none}
 .valuation-card .fluentform .ff-el-form-control:focus{border-color:var(--pcl-primary-brand-2)}
 .valuation-card .fluentform .ff-btn-submit,.valuation-card .fluentform .ff-btn-next,.valuation-card .fluentform .ff-btn-prev{font-family:var(--pcl-body-font);font-size:var(--pcl-body-size-m);font-weight:600;line-height:1;padding:var(--pcl-size-16) var(--pcl-size-24);border-width:1px;border-style:solid;border-radius:var(--pcl-button-radius);transition:background-color var(--ease),border-color var(--ease),color var(--ease)}
-.valuation-card .fluentform .ff-btn-submit,.valuation-card .fluentform .ff-btn-next{color:var(--pcl-primary-light-1);background-color:var(--pcl-primary-brand-2);border-color:var(--pcl-primary-brand-2)}
-.valuation-card .fluentform .ff-btn-submit:hover,.valuation-card .fluentform .ff-btn-next:hover{background-color:var(--pcl-primary-dark-1);border-color:var(--pcl-primary-dark-1)}
+.valuation-card .fluentform{--fluentform-primary:var(--pcl-primary-brand-2)}
+.valuation-card .fluentform .ff-btn-submit.ff-btn,.valuation-card .fluentform .ff-btn-next{color:var(--pcl-primary-light-1);background-color:var(--pcl-primary-brand-2);border-color:var(--pcl-primary-brand-2)}
+.valuation-card .fluentform .ff-btn-submit.ff-btn:hover,.valuation-card .fluentform .ff-btn-next:hover{background-color:var(--pcl-primary-dark-1);border-color:var(--pcl-primary-dark-1)}
 .valuation-card .fluentform .ff-btn-prev{color:var(--pcl-primary-brand-2);background-color:transparent;border-color:var(--pcl-primary-brand-2)}
 .valuation-card .fluentform .ff-step-titles li.ff_active,.valuation-card .fluentform .ff-step-titles li.ff_completed{color:var(--pcl-primary-brand-2)}
 .valuation-card .fluentform .ff-el-progress-bar{background-color:var(--pcl-primary-brand-1)}
