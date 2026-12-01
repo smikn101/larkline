@@ -3,26 +3,57 @@
 (function () {
   var root = document.documentElement;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  /* While a Pencilino editor is editing, texts are wrapped in .pencil-field: never rewrite them then. */
-  var isEditing = function (el) { return !!(el && el.querySelector('.pencil-field, [data-pencil-field]')); };
+  /* Pencilino puts the class pencil-selection-active on <html> while someone is editing the page.
+     Visitors and logged-in editors who are only looking get every movement; while editing, the
+     texts are left plain and the scroll effects stand still so every field can be clicked. */
+  var isEditing = function () { return root.classList.contains('pencil-selection-active'); };
+  var editWatchers = [];
+  var onEditChange = function (fn) { editWatchers.push(fn); };
+  if ('MutationObserver' in window) {
+    var wasEditing = isEditing();
+    new MutationObserver(function () {
+      var now = isEditing();
+      if (now === wasEditing) { return; }
+      wasEditing = now;
+      editWatchers.forEach(function (fn) { fn(now); });
+    }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
 
   /* ---------- Words that rise in ---------- */
-  document.querySelectorAll('.reveal-words').forEach(function (el) {
-    if (reduced.matches || isEditing(el)) { el.classList.add('is-split'); return; }
-    var words = el.textContent.trim().split(/\s+/);
-    el.textContent = '';
-    words.forEach(function (word, i) {
-      var outer = document.createElement('span');
-      var inner = document.createElement('span');
-      outer.className = 'w';
-      inner.style.setProperty('--i', i);
-      inner.textContent = word;
-      outer.appendChild(inner);
-      el.appendChild(outer);
-      if (i < words.length - 1) { el.appendChild(document.createTextNode(' ')); }
+  /* Only the text is wrapped, word by word, inside the elements that are already there,
+     so the editable Pencilino fields stay the same elements. */
+  var splitWords = function (el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var i = 0;
+    while (walker.nextNode()) { nodes.push(walker.currentNode); }
+    nodes.forEach(function (node) {
+      if (!node.nodeValue.trim()) { return; }
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) { return; }
+        if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+        var outer = document.createElement('span');
+        var inner = document.createElement('span');
+        outer.className = 'w';
+        inner.style.setProperty('--i', i++);
+        inner.textContent = part;
+        outer.appendChild(inner);
+        frag.appendChild(outer);
+      });
+      node.parentNode.replaceChild(frag, node);
     });
+  };
+  var unsplitWords = function (el) {
+    el.querySelectorAll('.w').forEach(function (w) { w.parentNode.replaceChild(document.createTextNode(w.textContent), w); });
+    el.normalize();
+  };
+  var wordEls = document.querySelectorAll('.reveal-words');
+  wordEls.forEach(function (el) {
+    if (!reduced.matches && !isEditing()) { splitWords(el); }
     el.classList.add('is-split');
   });
+  onEditChange(function (editing) { if (editing) { wordEls.forEach(unsplitWords); } });
 
   /* ---------- Headroom header ---------- */
   var header = document.querySelector('.site-header');
@@ -93,30 +124,38 @@
   }
 
   /* ---------- Count-up numbers ---------- */
-  var counters = Array.prototype.filter.call(document.querySelectorAll('[data-count]'), function (el) {
-    return !isEditing(el) && /^\d+$/.test(el.textContent.trim());
+  /* Only the digits' own text node changes, so an editable field around the number stays in place. */
+  var digitNode = function (el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) { if (/^\s*\d+\s*$/.test(walker.currentNode.nodeValue)) { return walker.currentNode; } }
+    return null;
+  };
+  var counters = [];
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var node = digitNode(el);
+    if (node) { counters.push({ el: el, node: node, end: parseInt(node.nodeValue, 10), done: false }); }
   });
-  if (counters.length && 'IntersectionObserver' in window && !reduced.matches) {
-    var run = function (el) {
-      var end = parseInt(el.getAttribute('data-end'), 10);
+  if (counters.length && 'IntersectionObserver' in window && !reduced.matches && !isEditing()) {
+    var finish = function (c) { c.done = true; c.node.nodeValue = String(c.end); };
+    var run = function (c) {
       var start = performance.now();
       var step = function (now) {
+        if (c.done) { return; }
         var t = Math.min(1, (now - start) / 1400);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) { requestAnimationFrame(step); }
+        c.node.nodeValue = String(Math.round(c.end * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) { requestAnimationFrame(step); } else { c.done = true; }
       };
       requestAnimationFrame(step);
     };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+        if (!e.isIntersecting) { return; }
+        counters.forEach(function (c) { if (c.el === e.target) { run(c); } });
+        io.unobserve(e.target);
       });
     }, { threshold: 0.6 });
-    counters.forEach(function (el) {
-      el.setAttribute('data-end', el.textContent.trim());
-      el.textContent = '0';
-      io.observe(el);
-    });
+    counters.forEach(function (c) { c.node.nodeValue = '0'; io.observe(c.el); });
+    onEditChange(function (editing) { if (editing) { io.disconnect(); counters.forEach(finish); } });
   }
 
   /* ---------- Scroll-triggered reveals ---------- */
@@ -183,7 +222,7 @@
 
     var down = false, startX = 0, startPos = 0, moved = 0;
     rail.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || isEditing(document.body)) { return; }
+      if (e.pointerType !== 'mouse' || e.button !== 0 || isEditing()) { return; }
       down = true; moved = 0; startX = e.clientX; startPos = pinned() ? window.scrollY : rail.scrollLeft;
     });
     window.addEventListener('pointermove', function (e) {
@@ -222,7 +261,7 @@
       rail.scrollLeft = p * distance;
     };
     var setup = function () {
-      var on = wide.matches && !reduced.matches && !isEditing(sec);
+      var on = wide.matches && !reduced.matches && !isEditing();
       sec.classList.toggle('is-pinned', on);
       if (!on) { sec.style.height = ''; return; }
       distance = Math.max(0, rail.scrollWidth - rail.clientWidth);
@@ -238,6 +277,7 @@
     window.addEventListener('resize', setup);
     window.addEventListener('load', setup);
     wide.addEventListener('change', setup);
+    onEditChange(function () { setup(); if (!sec.classList.contains('is-pinned')) { rail.scrollLeft = 0; } });
     rail.addEventListener('focusin', function (e) {
       if (!sec.classList.contains('is-pinned')) { return; }
       var tile = e.target.closest('.tile');
@@ -268,11 +308,17 @@
   /* ---------- Scroll-scrubbed video ---------- */
   document.querySelectorAll('[data-scrub]').forEach(function (sec) {
     var video = sec.querySelector('.scrub-video');
-    if (!video || reduced.matches || !('IntersectionObserver' in window) || isEditing(sec)) { return; }
+    if (!video || reduced.matches || !('IntersectionObserver' in window)) { return; }
     var caps = Array.prototype.slice.call(sec.querySelectorAll('.scrub-caption'));
     var bar = sec.querySelector('.scrub-bar');
     var current = 0, running = false, visible = false, loaded = false;
-    sec.classList.add('is-scrub');
+    /* While editing, the section shows the poster and all captions, so each caption can be clicked. */
+    var toggleScrub = function () {
+      var on = !isEditing();
+      sec.classList.toggle('is-scrub', on);
+      if (!on) { caps.forEach(function (c) { c.style.removeProperty('--o'); c.removeAttribute('aria-hidden'); }); }
+      else { setCaptions(progress()); }
+    };
     var progress = function () {
       var r = sec.getBoundingClientRect();
       var total = r.height - window.innerHeight;
@@ -288,7 +334,7 @@
       if (bar) { bar.style.setProperty('--p', p.toFixed(3)); }
     };
     var frame = function () {
-      if (!visible) { running = false; return; }
+      if (!visible || !sec.classList.contains('is-scrub')) { running = false; return; }
       var p = progress();
       setCaptions(p);
       if (video.duration) {
@@ -308,7 +354,11 @@
         if (visible && !running) { running = true; window.requestAnimationFrame(frame); }
       });
     }, { rootMargin: '100% 0px' }).observe(sec);
-    setCaptions(progress());
+    onEditChange(function () {
+      toggleScrub();
+      if (sec.classList.contains('is-scrub') && visible && !running) { running = true; window.requestAnimationFrame(frame); }
+    });
+    toggleScrub();
   });
 
   /* ---------- Valuation: show which agent gets the request ---------- */
@@ -335,6 +385,132 @@
     var select = valuation.querySelector('select[name="neighbourhood"]');
     if (select && select.value) { showMatch(select.value); }
   }
+
+  /* ---------- Valuation form in steps ----------
+     Fluent Forms (free) prints the form in one piece. Each section break of the form starts a
+     step here: a progress bar, "Step 1 of 3", and Next and Back buttons. The words come from the
+     page (data-step-words), so they can be edited and translated. Nothing changes in what is sent. */
+  document.querySelectorAll('.valuation-card form.frm-fluent-form').forEach(function (form) {
+    var breaks = Array.prototype.slice.call(form.querySelectorAll('.ff-el-section-break'));
+    var card = form.closest('.valuation-card');
+    var words = card && card.querySelector('[data-step-words]');
+    if (breaks.length < 2 || !words) { return; }
+    var word = function (key) { var el = words.querySelector('[data-step-' + key + ']'); return el ? el.textContent.trim() : ''; };
+    var submitWrap = form.querySelector('.ff_submit_btn_wrapper');
+    var match = card.querySelector('.agent-match');
+    var total = breaks.length;
+    var steps = [];
+
+    breaks.forEach(function (br, n) {
+      var step = document.createElement('div');
+      step.className = 'form-step';
+      step.hidden = n > 0;
+      var progress = document.createElement('div');
+      progress.className = 'form-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k < total; k++) {
+        var bit = document.createElement('span');
+        if (k <= n) { bit.className = 'done'; }
+        progress.appendChild(bit);
+      }
+      var title = document.createElement('p');
+      title.className = 'form-step-title pcl-sub-title pcl-subtitle-on-light';
+      title.tabIndex = -1;
+      var sectionTitle = br.querySelector('.ff-el-section-title');
+      title.textContent = word('word') + ' ' + (n + 1) + ' ' + word('of') + ' ' + total + (sectionTitle ? ' · ' + sectionTitle.textContent.trim() : '');
+      var fields = document.createElement('div');
+      fields.className = 'form-step-fields';
+      br.parentNode.insertBefore(step, br);
+      step.appendChild(progress);
+      step.appendChild(title);
+      step.appendChild(fields);
+      br.hidden = true;
+      fields.appendChild(br);
+      var next = step.nextSibling;
+      while (next && next !== submitWrap && !(next.classList && next.classList.contains('ff-el-section-break'))) {
+        var move = next;
+        next = next.nextSibling;
+        fields.appendChild(move);
+      }
+      if (n === 0 && match) { step.appendChild(match); }
+      var nav = document.createElement('div');
+      nav.className = 'btn-row form-step-nav';
+      step.appendChild(nav);
+      steps.push({ el: step, fields: fields, nav: nav, title: title });
+    });
+
+    var show = function (i, focus) {
+      steps.forEach(function (s, k) { s.el.hidden = k !== i; });
+      if (focus) {
+        steps[i].title.focus({ preventScroll: true });
+        var top = card.getBoundingClientRect().top;
+        if (top < 0) { window.scrollBy({ top: top - 96, behavior: reduced.matches ? 'auto' : 'smooth' }); }
+      }
+    };
+    var clearError = function (group) {
+      group.classList.remove('ff-el-is-error');
+      var old = group.querySelector('.larkline-step-error');
+      if (old) { old.remove(); }
+      var input = group.querySelector('.ff-el-form-control');
+      if (input) { input.setAttribute('aria-invalid', 'false'); }
+    };
+    var valid = function (s) {
+      var firstBad = null;
+      s.fields.querySelectorAll('.ff-el-group').forEach(function (group) {
+        var input = group.querySelector('input.ff-el-form-control, select.ff-el-form-control, textarea.ff-el-form-control');
+        if (!input) { return; }
+        clearError(group);
+        var value = (input.value || '').trim();
+        var message = '';
+        if (input.getAttribute('aria-required') === 'true' && !value) { message = word('required'); }
+        else if (value && input.type === 'email' && !input.checkValidity()) { message = word('email'); }
+        if (!message) { return; }
+        group.classList.add('ff-el-is-error');
+        input.setAttribute('aria-invalid', 'true');
+        var note = document.createElement('div');
+        note.className = 'error text-danger larkline-step-error';
+        note.textContent = message;
+        input.parentNode.appendChild(note);
+        if (!firstBad) { firstBad = input; }
+      });
+      if (firstBad) { firstBad.focus(); }
+      return !firstBad;
+    };
+    var button = function (cls, text, onClick) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      b.textContent = text;
+      b.addEventListener('click', onClick);
+      return b;
+    };
+    steps.forEach(function (s, i) {
+      if (i < total - 1) {
+        s.nav.appendChild(button('pcl-btn-solid arrow form-step-next', word('next'), function () { if (valid(s)) { show(i + 1, true); } }));
+      } else if (submitWrap) {
+        s.nav.appendChild(submitWrap);
+      }
+      if (i > 0) { s.nav.appendChild(button('pcl-btn-outline form-step-back', word('back'), function () { show(i - 1, true); })); }
+    });
+    form.addEventListener('input', function (e) { var g = e.target.closest && e.target.closest('.ff-el-group'); if (g && g.querySelector('.larkline-step-error')) { clearError(g); } });
+    form.addEventListener('change', function (e) { var g = e.target.closest && e.target.closest('.ff-el-group'); if (g && g.querySelector('.larkline-step-error')) { clearError(g); } });
+    /* Enter in a field of an earlier step moves on instead of sending the form. */
+    form.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') { return; }
+      var i = steps.findIndex(function (s) { return !s.el.hidden; });
+      if (i > -1 && i < total - 1) { e.preventDefault(); if (valid(steps[i])) { show(i + 1, true); } }
+    });
+    /* When Fluent Forms itself finds a problem after sending, open the step with the first one. */
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        var bad = form.querySelector('.ff-el-is-error');
+        if (!bad) { return; }
+        var i = steps.findIndex(function (s) { return s.el.contains(bad); });
+        if (i > -1 && steps[i].el.hidden) { show(i, true); }
+      }).observe(form, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+    card.classList.add('has-steps');
+  });
 
   /* ---------- Homes filters ---------- */
   var grid = document.querySelector('[data-archive]');

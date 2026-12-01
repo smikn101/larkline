@@ -339,6 +339,21 @@ a{color:inherit}
 .valuation-card .fluentform .ff-btn-prev{color:var(--pcl-primary-brand-2);background-color:transparent;border-color:var(--pcl-primary-brand-2)}
 .valuation-card .fluentform .ff-step-titles li.ff_active,.valuation-card .fluentform .ff-step-titles li.ff_completed{color:var(--pcl-primary-brand-2)}
 .valuation-card .fluentform .ff-el-progress-bar{background-color:var(--pcl-primary-brand-1)}
+.form-step{display:flex;flex-direction:column;gap:var(--pcl-size-16)}
+.form-step[hidden]{display:none}
+.form-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pcl-size-4)}
+.form-progress span{height:var(--pcl-size-4);border-radius:9999px;background-color:var(--pcl-primary-light-3)}
+.form-progress .done{background-color:var(--pcl-primary-brand-1)}
+.form-step-title{outline:none}
+.form-step-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--pcl-size-16)}
+.form-step-fields > .ff-el-group:has([name="neighbourhood"]),.form-step-fields > .ff-el-group:has([name="full_name"]),.form-step-fields > .ff-el-group:has([name="contact_method"]){grid-column:1 / -1}
+.valuation-card .fluentform .form-step-nav .ff_submit_btn_wrapper{margin:0}
+.valuation-card .fluentform .form-step-nav button{cursor:pointer}
+.valuation-card .fluentform .form-step-fields .ff-el-group{margin-bottom:var(--pcl-size-16)}
+.valuation-card .larkline-step-error{margin-top:var(--pcl-size-4);font-size:var(--pcl-body-size-s);color:#a4321c}
+.valuation-card .agent-match{margin:0}
+.step-words{margin:0}
+.valuation-card .ff-el-section-break[hidden]{display:none}
 .valuation-card .fluentform .ff-el-section-break{margin:var(--pcl-size-8) 0 var(--pcl-size-16)}
 .valuation-card .fluentform .ff-el-section-break:first-child{margin-top:0}
 .valuation-card .fluentform .ff-el-section-title{margin:0;font-family:var(--pcl-body-font);font-size:var(--pcl-body-size-s);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--pcl-primary-brand-2)}
@@ -513,6 +528,7 @@ a{color:inherit}
   .feature-photo{aspect-ratio:4 / 3}
   .feature-body{padding:var(--pcl-size-24)}
   .office-card,.valuation-card{padding:var(--pcl-size-24)}
+  .form-step-fields{grid-template-columns:minmax(0,1fr)}
   .scale-row{grid-template-columns:minmax(0,1fr)}
 }
 @media (hover:none){

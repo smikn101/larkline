@@ -92,6 +92,15 @@ $sold    = larkline_listings(
 				<?php endforeach; ?>
 				<span class="pencil-reveal" data-hoods="" hidden><?php larkline_text( 'home.valuation.match_other', array( 'label' => 'Text when the neighbourhood is somewhere else', 'default' => 'Claire will pass your request to the right agent.' ) ); ?></span>
 			</p>
+			<?php /* Words for the three steps of the form. The theme script turns each section of the form into a step. */ ?>
+			<p class="step-words pcl-body-s" data-step-words>
+				<span class="pencil-reveal" data-step-word hidden><?php larkline_text( 'home.valuation.step_word', array( 'label' => 'Form steps: word before the number', 'default' => 'Step' ) ); ?></span>
+				<span class="pencil-reveal" data-step-of hidden><?php larkline_text( 'home.valuation.step_of', array( 'label' => 'Form steps: word between the numbers', 'default' => 'of' ) ); ?></span>
+				<span class="pencil-reveal" data-step-next hidden><?php larkline_text( 'home.valuation.step_next', array( 'label' => 'Form steps: next button', 'default' => 'Next' ) ); ?></span>
+				<span class="pencil-reveal" data-step-back hidden><?php larkline_text( 'home.valuation.step_back', array( 'label' => 'Form steps: back button', 'default' => 'Back' ) ); ?></span>
+				<span class="pencil-reveal" data-step-required hidden><?php larkline_text( 'home.valuation.step_required', array( 'label' => 'Form steps: message for a missing answer', 'default' => 'Please fill this in.' ) ); ?></span>
+				<span class="pencil-reveal" data-step-email hidden><?php larkline_text( 'home.valuation.step_email', array( 'label' => 'Form steps: message for an email address that is not valid', 'default' => 'Please check this email address.' ) ); ?></span>
+			</p>
 		</div>
 	</div>
 </section>
