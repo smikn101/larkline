@@ -115,7 +115,7 @@ while ( have_posts() ) :
 						foreach ( $glance as $key => $row ) :
 							?>
 							<dt><?php larkline_text( "listing.glance.{$key}", array( 'label' => $row[0] . ' label', 'default' => $row[0] ) ); ?></dt>
-							<dd class="pcl-heading-on-light"><?php larkline_post_region_open( get_the_ID(), $row[1] ); ?><?php echo esc_html( $row[2] ); ?><?php larkline_region_close(); ?></dd>
+							<dd class="pcl-heading-on-light"><?php larkline_post_region_open( get_the_ID(), $row[1] ); ?><?php echo esc_html( $row[2] ); ?><?php if ( 'size' === $key && $row[2] ) : ?> <?php larkline_text( 'global.units.sqft', array( 'label' => 'Unit: square feet', 'default' => 'sq ft' ) ); ?><?php endif; ?><?php larkline_region_close(); ?></dd>
 						<?php endforeach; ?>
 					</dl>
 				</div>

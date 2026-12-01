@@ -339,6 +339,10 @@ a{color:inherit}
 .valuation-card .fluentform .ff-btn-prev{color:var(--pcl-primary-brand-2);background-color:transparent;border-color:var(--pcl-primary-brand-2)}
 .valuation-card .fluentform .ff-step-titles li.ff_active,.valuation-card .fluentform .ff-step-titles li.ff_completed{color:var(--pcl-primary-brand-2)}
 .valuation-card .fluentform .ff-el-progress-bar{background-color:var(--pcl-primary-brand-1)}
+.valuation-card .fluentform .ff-el-section-break{margin:var(--pcl-size-8) 0 var(--pcl-size-16)}
+.valuation-card .fluentform .ff-el-section-break:first-child{margin-top:0}
+.valuation-card .fluentform .ff-el-section-title{margin:0;font-family:var(--pcl-body-font);font-size:var(--pcl-body-size-s);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--pcl-primary-brand-2)}
+.valuation-card .fluentform .ff-el-section-break hr{margin:var(--pcl-size-8) 0 0;border:0;border-top:1px solid var(--pcl-primary-light-3)}
 .valuation-card .ff-message-success{padding:var(--pcl-size-24);border:1px solid var(--pcl-primary-light-3);border-radius:var(--pcl-radius-s);box-shadow:none;color:var(--pcl-primary-dark-2)}
 
 /* Scroll-scrubbed video. The static layout is the default (no JS or reduced motion); JS adds .is-scrub */

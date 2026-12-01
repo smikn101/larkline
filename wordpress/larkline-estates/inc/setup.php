@@ -142,3 +142,19 @@ function larkline_customize( $wp_customize ) {
 	);
 }
 add_action( 'customize_register', 'larkline_customize' );
+
+/**
+ * Links to a part of the home page (#team, #valuation) are not "the current page",
+ * so WordPress should not mark them as current on the home page.
+ *
+ * @param array    $atts Link attributes.
+ * @param WP_Post  $item Menu item.
+ * @return array
+ */
+function larkline_menu_hash_links( $atts, $item ) {
+	if ( 'custom' === $item->type && false !== strpos( (string) $item->url, '#' ) ) {
+		unset( $atts['aria-current'] );
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'larkline_menu_hash_links', 10, 2 );
