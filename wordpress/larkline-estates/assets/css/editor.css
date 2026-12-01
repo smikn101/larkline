@@ -1,0 +1,29 @@
+/* Block editor styles: the theme's own fonts and type, so posts look like the site while they are written. */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/newsreader-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/newsreader-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/dm-sans-latin-600-normal.woff2") format("woff2")}
+body{
+  --pcl-heading-font:"Newsreader",Georgia,serif;
+  --pcl-body-font:"DM Sans",Arial,sans-serif;
+  --pcl-primary-brand-2:#b4540f;
+  --pcl-primary-dark-1:#1f1b18;
+  --pcl-primary-dark-2:#4a423c;
+  --pcl-title-size-1:clamp(3rem, 2.1414rem + 3.8158vw, 4.8125rem);
+  --pcl-title-size-2:clamp(2.5rem, 1.9375rem + 2.5vw, 3.6875rem);
+  --pcl-title-size-3:clamp(2.0625rem, 1.6776rem + 1.7105vw, 2.875rem);
+  --pcl-title-size-4:clamp(1.75rem, 1.4836rem + 1.1842vw, 2.3125rem);
+  --pcl-body-size-l:1.125rem;
+  --content-width:47.5rem;
+  font-family:var(--pcl-body-font);
+  font-size:var(--pcl-body-size-l);
+  line-height:160%;
+  color:var(--pcl-primary-dark-2);
+}
+h1,h2,h3,h4,h5,h6,.editor-post-title{font-family:var(--pcl-heading-font);font-weight:400;color:var(--pcl-primary-dark-1);line-height:120%}
+h1,.editor-post-title{font-size:var(--pcl-title-size-1);line-height:110%}
+h2{font-size:var(--pcl-title-size-3)}
+h3{font-size:var(--pcl-title-size-4)}
+a{color:var(--pcl-primary-brand-2);font-weight:600}
+blockquote{font-family:var(--pcl-heading-font);color:var(--pcl-primary-dark-1)}
+.is-root-container{max-width:var(--content-width);margin-left:auto;margin-right:auto}
