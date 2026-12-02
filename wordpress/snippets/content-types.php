@@ -210,7 +210,7 @@ function larkline_site_term_choice( $taxonomy, $post_id ) {
 }
 
 function larkline_site_select( $name, $options, $current, $empty = '' ) {
-	printf( '<select name="%1$s" id="%1$s" style="width:100%%">', esc_attr( $name ) );
+	printf( '<select name="%1$s" id="%1$s">', esc_attr( $name ) );
 	if ( $empty ) {
 		printf( '<option value="">%s</option>', esc_html( $empty ) );
 	}
@@ -228,72 +228,138 @@ function larkline_site_listing_box( $post ) {
 	$hoods  = wp_list_pluck( get_terms( array( 'taxonomy' => 'neighbourhood', 'hide_empty' => false ) ), 'name', 'term_id' );
 	$types  = wp_list_pluck( get_terms( array( 'taxonomy' => 'home_type', 'hide_empty' => false ) ), 'name', 'term_id' );
 	$agents = wp_list_pluck( get_posts( array( 'post_type' => 'agent', 'posts_per_page' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ), 'post_title', 'ID' );
-	$row    = '<p><label for="%1$s"><strong>%2$s</strong></label><br>';
-	echo '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 1.5rem">';
-	printf( $row, 'listing_price', 'Price (CAD, whole dollars)' );
-	printf( '<input type="number" min="0" step="1000" name="listing_price" id="listing_price" value="%s" style="width:100%%"></p>', esc_attr( $m( 'listing_price' ) ) );
-	printf( $row, 'listing_status', 'Status' );
-	larkline_site_select( 'listing_status', array_combine( larkline_site_statuses(), larkline_site_statuses() ), $m( 'listing_status' ) );
-	echo '</p>';
-	printf( $row, 'listing_neighbourhood', 'Neighbourhood' );
-	larkline_site_select( 'listing_neighbourhood', $hoods, larkline_site_term_choice( 'neighbourhood', $post->ID ), 'Choose' );
-	echo '</p>';
-	printf( $row, 'listing_cross_streets', 'Cross streets (no house number)' );
-	printf( '<input type="text" name="listing_cross_streets" id="listing_cross_streets" value="%s" style="width:100%%"></p>', esc_attr( $m( 'listing_cross_streets' ) ) );
-	printf( $row, 'listing_home_type', 'Home type' );
-	larkline_site_select( 'listing_home_type', $types, larkline_site_term_choice( 'home_type', $post->ID ), 'Choose' );
-	echo '</p>';
-	printf( $row, 'listing_agent', 'Agent' );
-	larkline_site_select( 'listing_agent', $agents, $m( 'listing_agent' ), 'Choose' );
-	echo '</p>';
-	foreach ( array( 'listing_beds' => 'Bedrooms', 'listing_baths' => 'Bathrooms', 'listing_sqft' => 'Size (sq ft)' ) as $key => $label ) {
-		printf( $row, $key, $label );
-		printf( '<input type="number" min="0" step="%3$s" name="%1$s" id="%1$s" value="%2$s" style="width:100%%"></p>', esc_attr( $key ), esc_attr( $m( $key ) ), 'listing_baths' === $key ? '0.5' : '1' );
-	}
-	echo '</div>';
-	printf( '<p><label><input type="checkbox" name="listing_featured" value="1"%s> <strong>Featured home</strong> (shown as a large card)</label></p>', checked( $m( 'listing_featured' ), true, false ) );
-	printf( '<p><label><input type="checkbox" name="listing_on_home" value="1"%s> <strong>Show on the homepage</strong></label></p>', checked( $m( 'listing_on_home' ), true, false ) );
-	printf( '<p><label for="listing_gallery"><strong>More photos</strong></label><br><input type="text" name="listing_gallery" id="listing_gallery" value="%s" style="width:70%%" placeholder="Image IDs, separated by commas"> <button type="button" class="button" id="larkline-gallery-pick">Choose photos</button></p>', esc_attr( $m( 'listing_gallery' ) ) );
-	echo '<p class="description">The featured image is the main photo. Up to four more photos show next to it.</p>';
+	$number = function ( $key, $step, $placeholder = '' ) use ( $m ) {
+		printf( '<input type="number" min="0" step="%3$s" name="%1$s" id="%1$s" value="%2$s" placeholder="%4$s">', esc_attr( $key ), esc_attr( $m( $key ) ), esc_attr( $step ), esc_attr( $placeholder ) );
+	};
+	?>
+	<div class="lk-fields">
+		<fieldset class="lk-group">
+			<legend>Sale</legend>
+			<div class="lk-row" style="--cols:minmax(9rem,13rem) minmax(9rem,12rem) minmax(12rem,1fr)">
+				<div class="lk-field"><label for="listing_price">Price (CAD)</label><?php $number( 'listing_price', '1000', '2195000' ); ?><span class="lk-hint">Whole dollars, no commas</span></div>
+				<div class="lk-field"><label for="listing_status">Status</label><?php larkline_site_select( 'listing_status', array_combine( larkline_site_statuses(), larkline_site_statuses() ), $m( 'listing_status' ) ); ?></div>
+				<div class="lk-field"><label for="listing_agent">Agent</label><?php larkline_site_select( 'listing_agent', $agents, $m( 'listing_agent' ), 'Choose' ); ?></div>
+			</div>
+		</fieldset>
+		<fieldset class="lk-group">
+			<legend>Location</legend>
+			<div class="lk-row" style="--cols:minmax(11rem,15rem) minmax(14rem,1fr)">
+				<div class="lk-field"><label for="listing_neighbourhood">Neighbourhood</label><?php larkline_site_select( 'listing_neighbourhood', $hoods, larkline_site_term_choice( 'neighbourhood', $post->ID ), 'Choose' ); ?></div>
+				<div class="lk-field"><label for="listing_cross_streets">Cross streets</label><input type="text" name="listing_cross_streets" id="listing_cross_streets" value="<?php echo esc_attr( $m( 'listing_cross_streets' ) ); ?>" placeholder="Water St &amp; Abbott St"><span class="lk-hint">Never a house number</span></div>
+			</div>
+		</fieldset>
+		<fieldset class="lk-group">
+			<legend>The property</legend>
+			<div class="lk-row" style="--cols:minmax(10rem,14rem) minmax(6rem,8rem) minmax(6rem,8rem) minmax(8rem,10rem)">
+				<div class="lk-field"><label for="listing_home_type">Property type</label><?php larkline_site_select( 'listing_home_type', $types, larkline_site_term_choice( 'home_type', $post->ID ), 'Choose' ); ?></div>
+				<div class="lk-field"><label for="listing_beds">Bedrooms</label><?php $number( 'listing_beds', '1' ); ?></div>
+				<div class="lk-field"><label for="listing_baths">Bathrooms</label><?php $number( 'listing_baths', '0.5' ); ?></div>
+				<div class="lk-field"><label for="listing_sqft">Size (sq ft)</label><?php $number( 'listing_sqft', '1' ); ?></div>
+			</div>
+		</fieldset>
+		<fieldset class="lk-group">
+			<legend>Photos</legend>
+			<div class="lk-row" style="--cols:minmax(14rem,1fr) auto">
+				<div class="lk-field"><label for="listing_gallery">More photos</label><input type="text" name="listing_gallery" id="listing_gallery" value="<?php echo esc_attr( $m( 'listing_gallery' ) ); ?>" placeholder="Image IDs, separated by commas"><span class="lk-hint">The featured image is the main photo. Up to four more show next to it.</span></div>
+				<div class="lk-field lk-field--button"><button type="button" class="button" id="larkline-gallery-pick">Choose photos</button></div>
+			</div>
+		</fieldset>
+		<fieldset class="lk-group">
+			<legend>Where it shows</legend>
+			<div class="lk-row" style="--cols:auto auto">
+				<label class="lk-check"><input type="checkbox" name="listing_featured" value="1"<?php checked( $m( 'listing_featured' ) ); ?>> Featured (large card)</label>
+				<label class="lk-check"><input type="checkbox" name="listing_on_home" value="1"<?php checked( $m( 'listing_on_home' ) ); ?>> Show on the homepage</label>
+			</div>
+		</fieldset>
+	</div>
+	<?php
 }
 
 function larkline_site_agent_box( $post ) {
 	wp_nonce_field( 'larkline_site_save', 'larkline_site_nonce' );
-	$fields = array(
-		'agent_role'     => 'Job title',
-		'agent_phone'    => 'Phone',
-		'agent_whatsapp' => 'WhatsApp number',
-		'agent_email'    => 'Email',
-	);
-	echo '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 1.5rem">';
-	foreach ( $fields as $key => $label ) {
-		printf( '<p><label for="%1$s"><strong>%2$s</strong></label><br><input type="%4$s" name="%1$s" id="%1$s" value="%3$s" style="width:100%%"></p>', esc_attr( $key ), esc_html( $label ), esc_attr( get_post_meta( $post->ID, $key, true ) ), 'agent_email' === $key ? 'email' : 'text' );
-	}
-	echo '</div>';
-	printf( '<p><label for="agent_line"><strong>Personal line</strong> (one or two sentences, in their own words)</label><br><textarea name="agent_line" id="agent_line" rows="3" style="width:100%%">%s</textarea></p>', esc_textarea( get_post_meta( $post->ID, 'agent_line', true ) ) );
-	echo '<p><strong>Neighbourhoods</strong></p><p>';
+	$m       = function ( $key ) use ( $post ) {
+		return get_post_meta( $post->ID, $key, true );
+	};
 	$current = wp_list_pluck( (array) get_the_terms( $post->ID, 'neighbourhood' ), 'term_id' );
-	foreach ( get_terms( array( 'taxonomy' => 'neighbourhood', 'hide_empty' => false ) ) as $term ) {
-		printf( '<label style="display:inline-block;margin:0 1rem .5rem 0"><input type="checkbox" name="agent_neighbourhoods[]" value="%d"%s> %s</label>', (int) $term->term_id, checked( in_array( $term->term_id, $current, true ), true, false ), esc_html( $term->name ) );
+	?>
+	<div class="lk-fields">
+		<fieldset class="lk-group">
+			<legend>About</legend>
+			<div class="lk-row" style="--cols:minmax(12rem,18rem)">
+				<div class="lk-field"><label for="agent_role">Job title</label><input type="text" name="agent_role" id="agent_role" value="<?php echo esc_attr( $m( 'agent_role' ) ); ?>" placeholder="Senior agent"></div>
+			</div>
+			<div class="lk-row" style="--cols:minmax(14rem,1fr)">
+				<div class="lk-field"><label for="agent_line">Personal line</label><textarea name="agent_line" id="agent_line" rows="3"><?php echo esc_textarea( $m( 'agent_line' ) ); ?></textarea><span class="lk-hint">One or two sentences, in their own words. The portrait is the featured image.</span></div>
+			</div>
+		</fieldset>
+		<fieldset class="lk-group">
+			<legend>Contact</legend>
+			<div class="lk-row" style="--cols:minmax(9rem,12rem) minmax(9rem,12rem) minmax(14rem,1fr)">
+				<div class="lk-field"><label for="agent_phone">Phone</label><input type="tel" name="agent_phone" id="agent_phone" value="<?php echo esc_attr( $m( 'agent_phone' ) ); ?>" placeholder="604-555-0101"></div>
+				<div class="lk-field"><label for="agent_whatsapp">WhatsApp</label><input type="text" name="agent_whatsapp" id="agent_whatsapp" value="<?php echo esc_attr( $m( 'agent_whatsapp' ) ); ?>" placeholder="16045550111"><span class="lk-hint">Digits only, with 1 in front</span></div>
+				<div class="lk-field"><label for="agent_email">Email</label><input type="email" name="agent_email" id="agent_email" value="<?php echo esc_attr( $m( 'agent_email' ) ); ?>"></div>
+			</div>
+		</fieldset>
+		<fieldset class="lk-group">
+			<legend>Neighbourhoods</legend>
+			<div class="lk-checks">
+				<?php foreach ( get_terms( array( 'taxonomy' => 'neighbourhood', 'hide_empty' => false ) ) as $term ) : ?>
+					<label class="lk-check"><input type="checkbox" name="agent_neighbourhoods[]" value="<?php echo (int) $term->term_id; ?>"<?php checked( in_array( $term->term_id, $current, true ) ); ?>> <?php echo esc_html( $term->name ); ?></label>
+				<?php endforeach; ?>
+			</div>
+		</fieldset>
+	</div>
+	<?php
+}
+
+/* Layout of the boxes above: related fields side by side, each column as wide as its content
+   needs, and one column when the box is narrow (a phone, or the sidebar). */
+add_action( 'admin_head', 'larkline_site_field_styles' );
+function larkline_site_field_styles() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'post' !== $screen->base ) {
+		return;
 	}
-	echo '</p><p class="description">The portrait is the featured image.</p>';
+	?>
+	<style>
+	.lk-fields{container-type:inline-size;display:flex;flex-direction:column;gap:16px;margin:4px 0}
+	.lk-group{margin:0;padding:0;border:0;min-width:0}
+	.lk-group legend{padding:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646970}
+	.lk-group + .lk-group{padding-top:16px;border-top:1px solid #f0f0f1}
+	.lk-row{display:grid;grid-template-columns:var(--cols,1fr);gap:12px 20px;align-items:start}
+	.lk-row + .lk-row{margin-top:12px}
+	.lk-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+	.lk-field label{font-weight:600}
+	.lk-field input[type=text],.lk-field input[type=number],.lk-field input[type=tel],.lk-field input[type=email],.lk-field select,.lk-field textarea{width:100%;max-width:none;margin:0}
+	.lk-field--button{align-self:start;padding-top:22px}
+	.lk-hint{font-size:12px;color:#646970}
+	.lk-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:6px 16px}
+	.lk-check{display:flex;align-items:center;gap:6px}
+	@container (max-width:36rem){
+		.lk-row{grid-template-columns:minmax(0,1fr)}
+		.lk-field--button{padding-top:0}
+	}
+	</style>
+	<?php
 }
 
 function larkline_site_post_box( $post ) {
 	wp_nonce_field( 'larkline_site_save', 'larkline_site_nonce' );
 	$current = wp_list_pluck( (array) get_the_terms( $post->ID, 'neighbourhood' ), 'term_id' );
 	echo '<p class="description">The agents for these neighbourhoods are shown under the article.</p>';
+	echo '<div class="lk-fields"><div class="lk-checks">';
 	foreach ( get_terms( array( 'taxonomy' => 'neighbourhood', 'hide_empty' => false ) ) as $term ) {
-		printf( '<label style="display:block"><input type="checkbox" name="post_neighbourhoods[]" value="%d"%s> %s</label>', (int) $term->term_id, checked( in_array( $term->term_id, $current, true ), true, false ), esc_html( $term->name ) );
+		printf( '<label class="lk-check"><input type="checkbox" name="post_neighbourhoods[]" value="%d"%s> %s</label>', (int) $term->term_id, checked( in_array( $term->term_id, $current, true ), true, false ), esc_html( $term->name ) );
 	}
+	echo '</div></div>';
 }
 
 function larkline_site_guide_box( $post ) {
 	wp_nonce_field( 'larkline_site_save', 'larkline_site_nonce' );
 	$agents = wp_list_pluck( get_posts( array( 'post_type' => 'agent', 'posts_per_page' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ), 'post_title', 'ID' );
-	echo '<p><label for="guide_agent"><strong>Agent for this neighbourhood</strong></label><br>';
+	echo '<div class="lk-fields"><div class="lk-field"><label for="guide_agent">Agent for this neighbourhood</label>';
 	larkline_site_select( 'guide_agent', $agents, get_post_meta( $post->ID, 'guide_agent', true ), 'Choose' );
-	echo '</p><p class="description">The page slug matches the neighbourhood, so its homes appear on the guide. The featured image is the hero photo and the tile on the homepage. The excerpt is the short line on the tile.</p>';
+	echo '</div></div><p class="description">The page slug matches the neighbourhood, so its homes appear on the guide. The featured image is the hero photo and the tile on the homepage. The excerpt is the short line on the tile.</p>';
 }
 
 add_action( 'save_post', 'larkline_site_save', 10, 2 );
