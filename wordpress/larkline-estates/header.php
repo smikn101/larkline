@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 		?>
 	</a>
 	<input type="checkbox" id="menu" class="menu-toggle" aria-controls="site-nav">
-	<label for="menu" class="menu-btn"><?php larkline_text( 'global.header.menu_label', array( 'label' => 'Mobile menu button', 'default' => 'Menu', 'max_length' => 20 ) ); ?></label>
+	<label for="menu" class="menu-btn"><span class="menu-btn-open"><?php larkline_text( 'global.header.menu_label', array( 'label' => 'Mobile menu button', 'default' => 'Menu', 'max_length' => 20 ) ); ?></span><span class="menu-btn-close"><?php larkline_text( 'global.header.close_label', array( 'label' => 'Mobile menu close button', 'default' => 'Close', 'max_length' => 20 ) ); ?></span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span></label>
 	<nav class="nav" id="site-nav" aria-label="<?php esc_attr_e( 'Main', 'larkline-estates' ); ?>">
 		<?php
 		larkline_region_open( 'wordpress', admin_url( 'nav-menus.php' ), 'name:menu-name', __( 'Editable in WordPress Menus', 'larkline-estates' ) );

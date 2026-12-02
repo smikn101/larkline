@@ -248,6 +248,36 @@
     rail.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); moved = 0; } }, true);
   });
 
+  /* ---------- Rows that swipe on phones: a mouse can drag them too ---------- */
+  document.querySelectorAll('.team, .gallery').forEach(function (row) {
+    var down = false, startX = 0, startLeft = 0, moved = 0;
+    row.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || isEditing() || row.scrollWidth <= row.clientWidth + 2) { return; }
+      down = true; moved = 0; startX = e.clientX; startLeft = row.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) { return; }
+      var dx = e.clientX - startX;
+      moved = Math.abs(dx);
+      if (moved > 4) { row.classList.add('is-dragging'); e.preventDefault(); }
+      row.scrollLeft = startLeft - dx;
+    });
+    var end = function () {
+      if (!down) { return; }
+      down = false;
+      if (row.classList.contains('is-dragging')) {
+        row.classList.remove('is-dragging');
+        var item = row.firstElementChild;
+        var step = item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 16) : 300;
+        row.scrollTo({ left: Math.round(row.scrollLeft / step) * step, behavior: reduced.matches ? 'auto' : 'smooth' });
+      }
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    row.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+    row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+
   /* ---------- Pinned rail: the wheel moves the cards sideways, then the page carries on ---------- */
   document.querySelectorAll('[data-pin]').forEach(function (sec) {
     var rail = sec.querySelector('[data-rail]');
@@ -316,7 +346,7 @@
     var toggleScrub = function () {
       var on = !isEditing();
       sec.classList.toggle('is-scrub', on);
-      if (!on) { caps.forEach(function (c) { c.style.removeProperty('--o'); c.removeAttribute('aria-hidden'); }); }
+      if (!on) { caps.forEach(function (c) { c.style.removeProperty('--o'); c.removeAttribute('aria-hidden'); c.classList.remove('is-shown'); }); }
       else { setCaptions(progress()); }
     };
     var progress = function () {
@@ -330,6 +360,8 @@
         var o = Math.min(1, Math.max(0, (p - from) / 0.06)) * Math.min(1, Math.max(0, (to - p) / 0.06));
         c.style.setProperty('--o', o.toFixed(3));
         c.setAttribute('aria-hidden', o < 0.05 ? 'true' : 'false');
+        /* Each caption's words rise in when it appears, like the other large headings, and again next time. */
+        if (o > 0.35) { c.classList.add('is-shown'); } else if (o < 0.02) { c.classList.remove('is-shown'); }
       });
       if (bar) { bar.style.setProperty('--p', p.toFixed(3)); }
     };

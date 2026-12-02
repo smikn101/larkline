@@ -263,7 +263,7 @@ if ( $home_listings ) :
 				?>
 				<li class="scrub-caption" data-from="<?php echo esc_attr( $c[0] ); ?>" data-to="<?php echo esc_attr( $c[1] ); ?>">
 					<p class="pcl-sub-title pcl-subtitle-on-dark"><?php larkline_text( "home.why.{$n}_subtitle", array( 'label' => "Caption {$n} label", 'default' => $c[2] ) ); ?></p>
-					<p class="pcl-title-1 pcl-heading-on-dark pcl-use-heading-font"><?php larkline_text( "home.why.{$n}_title", array( 'label' => "Caption {$n} heading", 'default' => $c[3], 'max_length' => 120 ) ); ?></p>
+					<p class="pcl-title-1 pcl-heading-on-dark pcl-use-heading-font reveal-words"><?php larkline_text( "home.why.{$n}_title", array( 'label' => "Caption {$n} heading", 'default' => $c[3], 'max_length' => 120 ) ); ?></p>
 					<?php larkline_richtext( "home.why.{$n}_text", array( 'label' => "Caption {$n} text", 'default' => $c[4], 'class' => 'pcl-body-l pcl-body-on-dark' ) ); ?>
 				</li>
 			<?php endforeach; ?>

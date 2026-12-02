@@ -17,7 +17,7 @@ while ( have_posts() ) :
 	$images = array_slice( array_merge( has_post_thumbnail() ? array( get_post_thumbnail_id() ) : array(), $l['gallery'] ), 0, 5 );
 	$more   = $agent ? larkline_listings(
 		array(
-			'posts_per_page' => 3,
+			'posts_per_page' => 2,
 			'post__not_in'   => array( get_the_ID() ),
 			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Three posts.
 				array(
@@ -47,7 +47,7 @@ while ( have_posts() ) :
 		</p>
 		<?php if ( $images ) : ?>
 			<?php larkline_post_region_open( get_the_ID(), 'featured_image,name:listing_gallery', __( 'Photos: the featured image and the gallery', 'larkline-estates' ) ); ?>
-				<div class="gallery">
+				<div class="gallery gallery--<?php echo (int) count( $images ); ?>">
 					<?php foreach ( $images as $i => $image_id ) : ?>
 						<div class="gallery-item"><?php echo wp_get_attachment_image( $image_id, 0 === $i ? 'full' : 'large', false, 0 === $i ? array( 'fetchpriority' => 'high' ) : array( 'loading' => 'lazy' ) ); ?></div>
 					<?php endforeach; ?>
@@ -148,18 +148,16 @@ while ( have_posts() ) :
 
 	<?php if ( $more ) : ?>
 	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
-		<div class="pcl-flex-row pcl-flex-justify-between pcl-flex-align-end pcl-flex-wrap pcl-gap-20">
-			<div class="pcl-flex-column pcl-gap-12">
-				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'listing.more.subtitle', array( 'label' => 'More homes label', 'default' => 'Same agent' ) ); ?></p>
-				<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.more.title', array( 'label' => 'Words before the agent name', 'default' => 'More homes with' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></h2>
-			</div>
-			<a class="pcl-text-link pcl-link-on-light arrow" href="<?php echo esc_url( $agent['url'] ); ?>"><?php larkline_text( 'global.agent.meet_label', array( 'label' => 'Profile link word', 'default' => 'Meet' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></a>
+		<div class="pcl-flex-column pcl-gap-12">
+			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'listing.more.subtitle', array( 'label' => 'More homes label', 'default' => 'Same agent' ) ); ?></p>
+			<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.more.title', array( 'label' => 'Words before the agent name', 'default' => 'More homes with' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></h2>
 		</div>
 		<div class="grid-3 pcl-gap-32">
 			<?php
 			foreach ( $more as $item ) {
 				get_template_part( 'template-parts/components/listing-card', null, array( 'id' => $item->ID ) );
 			}
+			get_template_part( 'template-parts/components/agent-promo', null, array( 'id' => $agent['id'] ) );
 			?>
 		</div>
 	</section>
