@@ -119,10 +119,10 @@ while ( have_posts() ) :
 	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-row pcl-flex-justify-between pcl-flex-align-end pcl-flex-wrap pcl-gap-20">
 			<div class="pcl-flex-column pcl-gap-12">
-				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'agent.homes.subtitle', array( 'label' => 'Homes label', 'default' => 'Homes' ) ); ?></p>
-				<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'agent.homes.title', array( 'label' => 'Words before the agent name', 'default' => 'Homes with' ) ); ?> <?php echo esc_html( $a['first'] ); ?></h2>
+				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'agent.homes.subtitle', array( 'label' => 'Homes label', 'default' => 'Properties' ) ); ?></p>
+				<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'agent.homes.title', array( 'label' => 'Words before the agent name', 'default' => 'Properties with' ) ); ?> <?php echo esc_html( $a['first'] ); ?></h2>
 			</div>
-			<a class="pcl-text-link pcl-link-on-light arrow" href="<?php echo esc_url( add_query_arg( 'agent', get_post_field( 'post_name', $a['id'] ), larkline_page_url( 'homes' ) ) ); ?>"><?php larkline_text( 'agent.homes.link', array( 'label' => 'All homes link', 'default' => 'See them on the homes page' ) ); ?></a>
+			<a class="pcl-text-link pcl-link-on-light arrow" href="<?php echo esc_url( add_query_arg( 'agent', get_post_field( 'post_name', $a['id'] ), larkline_page_url( 'properties' ) ) ); ?>"><?php larkline_text( 'agent.homes.link', array( 'label' => 'All homes link', 'default' => 'See them on the properties page' ) ); ?></a>
 		</div>
 		<div class="grid-3 pcl-gap-32">
 			<?php

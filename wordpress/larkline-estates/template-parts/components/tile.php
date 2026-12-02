@@ -24,10 +24,12 @@ if ( $args['page_id'] ) :
 	$page_id  = (int) $args['page_id'];
 	$agent_id = larkline_guide_agent( $page_id );
 	?>
-	<a class="tile" href="<?php echo esc_url( get_permalink( $page_id ) ); ?>">
+	<?php $slug = get_post_field( 'post_name', $page_id ); ?>
+	<a class="tile <?php echo esc_attr( larkline_hood_class( $slug ) ); ?>" href="<?php echo esc_url( get_permalink( $page_id ) ); ?>">
 		<?php larkline_post_region_open( $page_id, 'featured_image', '', 'tile-media' ); ?>
 			<?php echo get_the_post_thumbnail( $page_id, 'medium_large', array( 'loading' => 'lazy', 'draggable' => 'false', 'alt' => '' ) ); ?>
 		<?php larkline_region_close(); ?>
+		<p class="tile-coords coords"><?php larkline_text( 'global.coords.' . $slug, array( 'label' => 'Coordinates of ' . get_the_title( $page_id ), 'default' => larkline_hood_coords( $slug ) ) ); ?></p>
 		<?php larkline_post_region_open( $page_id, 'title' ); ?>
 			<<?php echo esc_html( $tag ); ?> class="pcl-title-4 pcl-heading-on-dark"><?php echo esc_html( get_the_title( $page_id ) ); ?></<?php echo esc_html( $tag ); ?>>
 		<?php larkline_region_close(); ?>
@@ -44,11 +46,11 @@ if ( $args['page_id'] ) :
 elseif ( $args['term'] instanceof WP_Term ) :
 	$term = $args['term'];
 	?>
-	<a class="tile" href="<?php echo esc_url( larkline_hood_url( $term ) ); ?>">
+	<a class="tile <?php echo esc_attr( larkline_hood_class( $term->slug ) ); ?>" href="<?php echo esc_url( larkline_hood_url( $term ) ); ?>">
 		<?php larkline_region_open( 'wordpress', admin_url( 'edit-tags.php?taxonomy=neighbourhood&post_type=listing' ), 'name:name' ); ?>
 			<<?php echo esc_html( $tag ); ?> class="pcl-title-4 pcl-heading-on-dark"><?php echo esc_html( $term->name ); ?></<?php echo esc_html( $tag ); ?>>
 		<?php larkline_region_close(); ?>
-		<p class="pcl-body-s pcl-body-on-dark"><?php larkline_text( 'global.tile.see_homes', array( 'label' => 'Tile link for neighbourhoods without a guide', 'default' => 'See homes here' ) ); ?></p>
+		<p class="pcl-body-s pcl-body-on-dark"><?php larkline_text( 'global.tile.see_homes', array( 'label' => 'Tile link for neighbourhoods without a guide', 'default' => 'See properties here' ) ); ?></p>
 	</a>
 	<?php
 endif;

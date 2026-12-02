@@ -76,6 +76,7 @@ function larkline_body_classes( $classes ) {
 		$classes[] = 'is-agent';
 	} elseif ( is_page_template( 'page-templates/template-neighbourhood.php' ) ) {
 		$classes[] = 'is-guide';
+		$classes[] = larkline_hood_class( get_post_field( 'post_name', get_queried_object_id() ) );
 	}
 
 	return $classes;

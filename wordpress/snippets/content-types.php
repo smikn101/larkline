@@ -22,7 +22,7 @@ function larkline_site_register_content() {
 			'has_archive'     => false,
 			'menu_icon'       => 'dashicons-admin-home',
 			'menu_position'   => 5,
-			'rewrite'         => array( 'slug' => 'homes', 'with_front' => false ),
+			'rewrite'         => array( 'slug' => 'properties', 'with_front' => false ),
 			'supports'        => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'page-attributes', 'custom-fields' ),
 			'show_in_rest'    => true,
 			'capability_type' => array( 'listing', 'listings' ),

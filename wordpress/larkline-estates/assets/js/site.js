@@ -19,6 +19,44 @@
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
 
+  /* ---------- Display headings: one word in italics ----------
+     The word comes from its own field next to the heading (data-accent), so editors choose it. */
+  var wrapAccent = function (group) {
+    var src = group.querySelector('[data-accent]');
+    var heading = group.querySelector('.display-title');
+    var word = src ? src.textContent.trim() : '';
+    if (!heading || !word || heading.querySelector('.accent-word')) { return; }
+    var walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    var lower = word.toLowerCase();
+    while (walker.nextNode()) {
+      var node = walker.currentNode;
+      var text = node.nodeValue.toLowerCase();
+      var at = text.indexOf(lower);
+      while (at > -1) {
+        var before = at === 0 ? '' : text.charAt(at - 1);
+        var after = text.charAt(at + lower.length);
+        if (!/[a-z0-9À-ɏ]/.test(before) && !/[a-z0-9À-ɏ]/.test(after)) {
+          var middle = node.splitText(at);
+          middle.splitText(word.length);
+          var em = document.createElement('em');
+          em.className = 'accent-word';
+          middle.parentNode.replaceChild(em, middle);
+          em.appendChild(middle);
+          return;
+        }
+        at = text.indexOf(lower, at + 1);
+      }
+    }
+  };
+  var unwrapAccents = function () {
+    document.querySelectorAll('em.accent-word').forEach(function (em) {
+      var parent = em.parentNode;
+      parent.replaceChild(document.createTextNode(em.textContent), em);
+      parent.normalize();
+    });
+  };
+  if (!isEditing()) { document.querySelectorAll('[data-accent-group]').forEach(wrapAccent); }
+
   /* ---------- Words that rise in ---------- */
   /* Only the text is wrapped, word by word, inside the elements that are already there,
      so the editable Pencilino fields stay the same elements. */
@@ -53,7 +91,7 @@
     if (!reduced.matches && !isEditing()) { splitWords(el); }
     el.classList.add('is-split');
   });
-  onEditChange(function (editing) { if (editing) { wordEls.forEach(unsplitWords); } });
+  onEditChange(function (editing) { if (editing) { wordEls.forEach(unsplitWords); unwrapAccents(); } });
 
   /* ---------- Headroom header ---------- */
   var header = document.querySelector('.site-header');

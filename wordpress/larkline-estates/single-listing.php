@@ -37,8 +37,8 @@ while ( have_posts() ) :
 				array(
 					'label'   => 'Back link',
 					'default' => array(
-						'text' => 'Back to all homes',
-						'url'  => larkline_page_url( 'homes' ),
+						'text' => 'Back to all properties',
+						'url'  => larkline_page_url( 'properties' ),
 					),
 					'class'   => 'pcl-text-link pcl-link-on-light',
 				)
@@ -94,7 +94,7 @@ while ( have_posts() ) :
 				</div>
 
 				<div class="pcl-flex-column pcl-gap-16">
-					<h2 class="pcl-title-4 pcl-heading-on-light"><?php larkline_text( 'listing.labels.about', array( 'label' => 'Description heading', 'default' => 'About this home' ) ); ?></h2>
+					<h2 class="pcl-title-4 pcl-heading-on-light"><?php larkline_text( 'listing.labels.about', array( 'label' => 'Description heading', 'default' => 'About this property' ) ); ?></h2>
 					<?php larkline_post_region_open( get_the_ID(), 'content' ); ?>
 						<div class="prose pcl-body-l pcl-body-on-light"><?php the_content(); ?></div>
 					<?php larkline_region_close(); ?>
@@ -149,8 +149,8 @@ while ( have_posts() ) :
 	<?php if ( $more ) : ?>
 	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-column pcl-gap-12">
-			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'listing.more.subtitle', array( 'label' => 'More homes label', 'default' => 'Same agent' ) ); ?></p>
-			<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.more.title', array( 'label' => 'Words before the agent name', 'default' => 'More homes with' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></h2>
+			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'listing.more.subtitle', array( 'label' => 'More properties label', 'default' => 'Same agent' ) ); ?></p>
+			<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.more.title', array( 'label' => 'Words before the agent name', 'default' => 'More properties with' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></h2>
 		</div>
 		<div class="grid-3 pcl-gap-32">
 			<?php

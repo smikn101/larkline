@@ -28,16 +28,16 @@ $all      = __( 'All', 'larkline-estates' );
 			'position' => '50% 62%',
 			'defaults' => array(
 				'caption'  => 'The West End',
-				'subtitle' => 'Homes for sale',
-				'title'    => 'Every home we sell, with the agent who knows the street.',
-				'intro'    => 'Twelve homes across Vancouver, for sale and recently sold. Each one has a single agent you can call directly.',
+				'subtitle' => 'Properties',
+				'title'    => 'Every property we sell, with the agent who knows the street.',
+				'intro'    => 'Twelve properties across Vancouver, for sale and recently sold. Each one has a single agent you can call directly.',
 				'image'    => larkline_media( 'west_end' ),
 			),
 		)
 	);
 	?>
 
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-32 pcl-flex-column pcl-gap-24" aria-label="<?php esc_attr_e( 'Filter homes', 'larkline-estates' ); ?>">
+	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-32 pcl-flex-column pcl-gap-24" aria-label="<?php esc_attr_e( 'Filter properties', 'larkline-estates' ); ?>">
 		<div class="filters pcl-gap-16">
 			<label class="field">
 				<?php larkline_text( 'homes.filters.hood_label', array( 'label' => 'Neighbourhood filter label', 'default' => 'Neighbourhood' ) ); ?>
@@ -92,13 +92,13 @@ $all      = __( 'All', 'larkline-estates' );
 		<p class="pcl-body-s pcl-detail-on-light" aria-live="polite">
 			<?php larkline_text( 'homes.filters.showing', array( 'label' => 'Word before the number of homes', 'default' => 'Showing' ) ); ?>
 			<span data-count-num><?php echo (int) count( $listings ); ?></span>
-			<span data-plural><?php larkline_text( 'homes.filters.homes_word', array( 'label' => 'Word after the number (several)', 'default' => 'homes' ) ); ?></span>
-			<span class="pencil-reveal" data-singular hidden><?php larkline_text( 'homes.filters.home_word', array( 'label' => 'Word after the number (one)', 'default' => 'home' ) ); ?></span>
+			<span data-plural><?php larkline_text( 'homes.filters.homes_word', array( 'label' => 'Word after the number (several)', 'default' => 'properties' ) ); ?></span>
+			<span class="pencil-reveal" data-singular hidden><?php larkline_text( 'homes.filters.home_word', array( 'label' => 'Word after the number (one)', 'default' => 'property' ) ); ?></span>
 		</p>
 	</section>
 
 	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-48 pcl-flex-column pcl-gap-32">
-		<h2 class="visually-hidden"><?php larkline_text( 'homes.list.heading', array( 'label' => 'Heading for screen readers above the list', 'default' => 'All homes' ) ); ?></h2>
+		<h2 class="visually-hidden"><?php larkline_text( 'homes.list.heading', array( 'label' => 'Heading for screen readers above the list', 'default' => 'All properties' ) ); ?></h2>
 		<div class="listing-grid pcl-gap-32" data-archive>
 			<?php
 			foreach ( $listings as $i => $listing ) {
@@ -116,8 +116,8 @@ $all      = __( 'All', 'larkline-estates' );
 			?>
 		</div>
 		<div class="empty-card pencil-reveal" data-empty hidden>
-			<h3 class="pcl-title-4 pcl-heading-on-light"><?php larkline_text( 'homes.empty.title', array( 'label' => 'No results heading', 'default' => 'No homes match those filters right now.' ) ); ?></h3>
-			<?php larkline_richtext( 'homes.empty.text', array( 'label' => 'No results text', 'default' => 'Call the agent for that neighbourhood. They often know about homes before they are listed.', 'class' => 'pcl-body-m pcl-body-on-light' ) ); ?>
+			<h3 class="pcl-title-4 pcl-heading-on-light"><?php larkline_text( 'homes.empty.title', array( 'label' => 'No results heading', 'default' => 'No properties match those filters right now.' ) ); ?></h3>
+			<?php larkline_richtext( 'homes.empty.text', array( 'label' => 'No results text', 'default' => 'Call the agent for that neighbourhood. They often know about properties before they are listed.', 'class' => 'pcl-body-m pcl-body-on-light' ) ); ?>
 			<?php
 			larkline_button(
 				'homes.empty.link',

@@ -37,9 +37,10 @@ $sold    = larkline_listings(
 		?>
 	</div>
 	<div class="valuation pcl-gap-40">
-		<div class="pcl-flex-column pcl-gap-20">
+		<div class="pcl-flex-column pcl-gap-20" data-accent-group>
 			<p class="pcl-sub-title pcl-subtitle-on-dark"><?php larkline_text( 'home.valuation.subtitle', array( 'label' => 'Valuation label', 'default' => 'Free valuation' ) ); ?></p>
-			<h2 id="val-title" class="pcl-title-1 pcl-heading-on-dark reveal-words on-scroll"><?php larkline_text( 'home.valuation.title', array( 'label' => 'Valuation heading', 'default' => 'What is your home worth?' ) ); ?></h2>
+			<h2 id="val-title" class="display-title pcl-title-1 pcl-heading-on-dark reveal-words on-scroll"><?php larkline_text( 'home.valuation.title', array( 'label' => 'Valuation heading', 'default' => 'What is your home worth?' ) ); ?></h2>
+			<span class="pencil-reveal" data-accent hidden><?php larkline_text( 'home.valuation.accent', array( 'label' => 'Word of the heading in italics', 'default' => 'worth?', 'max_length' => 30 ) ); ?></span>
 			<?php
 			larkline_richtext(
 				'home.valuation.intro',

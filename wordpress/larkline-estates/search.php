@@ -33,7 +33,7 @@ get_header();
 		<?php else : ?>
 			<div class="empty-card">
 				<p class="pcl-title-5 pcl-heading-on-light pcl-use-heading-font"><?php larkline_text( 'search.empty.title', array( 'label' => 'No results heading', 'default' => 'Nothing found.' ) ); ?></p>
-				<?php larkline_richtext( 'search.empty.text', array( 'label' => 'No results text', 'default' => 'Try another word, or browse the homes and neighbourhood guides.', 'class' => 'pcl-body-m pcl-body-on-light' ) ); ?>
+				<?php larkline_richtext( 'search.empty.text', array( 'label' => 'No results text', 'default' => 'Try another word, or browse the properties and neighbourhood guides.', 'class' => 'pcl-body-m pcl-body-on-light' ) ); ?>
 			</div>
 		<?php endif; ?>
 	</section>

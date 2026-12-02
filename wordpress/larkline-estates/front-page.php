@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$homes_url   = larkline_page_url( 'homes' );
+$homes_url   = larkline_page_url( 'properties' );
 $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
 ?>
 <main id="main">
@@ -50,7 +50,7 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 				array(
 					'label'   => 'Hero link',
 					'default' => array(
-						'text' => 'Browse homes for sale',
+						'text' => 'Browse properties',
 						'url'  => $homes_url,
 					),
 					'class'   => 'pcl-text-link pcl-link-on-light',
@@ -85,7 +85,7 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 	</div>
 </section>
 
-<section id="numbers" class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-80" aria-label="<?php esc_attr_e( 'Larkline in numbers', 'larkline-estates' ); ?>">
+<section id="numbers" class="pcl-bg-harbour has-pattern pcl-boxed-l pcl-pad-tb-80" aria-label="<?php esc_attr_e( 'Larkline in numbers', 'larkline-estates' ); ?>">
 	<div class="stats pcl-pad-tb-48 pcl-text-center pcl-gap-24">
 		<?php
 		$stats = array(
@@ -97,13 +97,15 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 		foreach ( $stats as $n => $stat ) :
 			?>
 			<div class="pcl-flex-column pcl-flex-align-center pcl-gap-8 pcl-pad-lr-16">
-				<p class="pcl-title-1 pcl-heading-on-light pcl-use-heading-font tabular" data-count><?php larkline_text( "home.stats.{$n}_number", array( 'label' => "Number {$n}", 'default' => $stat[0], 'max_length' => 6 ) ); ?></p>
-				<p class="pcl-body-m pcl-heading-on-light"><?php larkline_text( "home.stats.{$n}_label", array( 'label' => "Number {$n} label", 'default' => $stat[1] ) ); ?></p>
-				<p class="pcl-body-s pcl-detail-on-light"><?php larkline_text( "home.stats.{$n}_detail", array( 'label' => "Number {$n} detail", 'default' => $stat[2] ) ); ?></p>
+				<p class="pcl-title-1 pcl-heading-on-dark pcl-use-heading-font tabular" data-count><?php larkline_text( "home.stats.{$n}_number", array( 'label' => "Number {$n}", 'default' => $stat[0], 'max_length' => 6 ) ); ?></p>
+				<p class="pcl-body-m pcl-heading-on-dark"><?php larkline_text( "home.stats.{$n}_label", array( 'label' => "Number {$n} label", 'default' => $stat[1] ) ); ?></p>
+				<p class="pcl-body-s pcl-detail-on-dark"><?php larkline_text( "home.stats.{$n}_detail", array( 'label' => "Number {$n} detail", 'default' => $stat[2] ) ); ?></p>
 			</div>
 		<?php endforeach; ?>
 	</div>
 </section>
+
+<?php get_template_part( 'template-parts/components/name-strip' ); ?>
 
 <section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-48">
 	<div class="office">
@@ -161,10 +163,11 @@ if ( $home_listings ) :
 		null,
 		array(
 			'prefix'   => 'home.homes.',
-			'subtitle' => 'Homes',
-			'title'    => 'Homes our agents are selling now',
+			'subtitle' => 'Properties',
+			'title'    => 'Properties our agents are selling now',
+			'accent'   => 'selling',
 			'link'     => array(
-				'text' => 'See all 12 homes',
+				'text' => 'See all 12 properties',
 				'url'  => $homes_url,
 			),
 		)
@@ -189,7 +192,7 @@ if ( $home_listings ) :
 
 <?php $guides = larkline_guides(); ?>
 <?php if ( $guides ) : ?>
-<section id="streets" class="streets-pin pcl-bg-light-2" data-pin>
+<section id="streets" class="streets-pin pcl-bg-harbour has-pattern" data-pin>
 	<div class="streets-sticky pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<?php
 		ob_start();
@@ -207,7 +210,10 @@ if ( $home_listings ) :
 				'prefix'   => 'home.streets.',
 				'subtitle' => 'Streets we know',
 				'title'    => 'Choose the street, then the home.',
+				'accent'   => 'street,',
 				'right'    => $controls,
+				'tone'     => 'dark',
+				'coords'   => true,
 			)
 		);
 		?>
@@ -273,7 +279,7 @@ if ( $home_listings ) :
 
 <?php $agents = larkline_agents(); ?>
 <?php if ( $agents ) : ?>
-<section id="team" class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
+<section id="team" class="pcl-bg-cedar has-pattern pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
 	<?php
 	get_template_part(
 		'template-parts/components/section-head',
@@ -282,13 +288,16 @@ if ( $home_listings ) :
 			'prefix'   => 'home.team.',
 			'subtitle' => 'Our team',
 			'title'    => 'Call the agent who knows your street.',
+			'accent'   => 'knows',
+			'tone'     => 'dark',
+			'coords'   => true,
 		)
 	);
 	?>
 	<div class="team pcl-gap-24">
 		<?php
 		foreach ( $agents as $agent ) {
-			get_template_part( 'template-parts/components/agent-card', null, array( 'id' => $agent->ID ) );
+			get_template_part( 'template-parts/components/agent-card', null, array( 'id' => $agent->ID, 'tone' => 'dark' ) );
 		}
 		?>
 	</div>
@@ -301,7 +310,7 @@ if ( $home_listings ) :
 $latest = get_posts( array( 'posts_per_page' => 3 ) );
 if ( $latest ) :
 	?>
-<section id="journal" class="pcl-bg-light-2 pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
+<section id="journal" class="pcl-bg-sage heading-overlap pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
 	<?php
 	get_template_part(
 		'template-parts/components/section-head',
@@ -310,6 +319,7 @@ if ( $latest ) :
 			'prefix'   => 'home.journal.',
 			'subtitle' => 'Journal',
 			'title'    => 'Advice from agents who live here',
+			'accent'   => 'live',
 			'link'     => array(
 				'text' => 'All articles',
 				'url'  => $journal_url,

@@ -83,6 +83,7 @@ while ( have_posts() ) :
 				'prefix'   => 'article.more.',
 				'subtitle' => 'Keep reading',
 				'title'    => 'More from the journal',
+				'accent'   => 'journal',
 				'link'     => array(
 					'text' => 'All articles',
 					'url'  => get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' ),

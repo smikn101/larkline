@@ -173,7 +173,7 @@ function larkline_hood_url( $term ) {
 	if ( $guide ) {
 		return get_permalink( $guide );
 	}
-	return add_query_arg( 'n', $term->slug, larkline_page_url( 'homes' ) );
+	return add_query_arg( 'n', $term->slug, larkline_page_url( 'properties' ) );
 }
 
 /**
@@ -259,4 +259,40 @@ function larkline_guides() {
 function larkline_guide_agent( $page_id ) {
 	$agent = (int) get_post_meta( $page_id, 'guide_agent', true );
 	return $agent && 'agent' === get_post_type( $agent ) ? $agent : 0;
+}
+
+/**
+ * Starting coordinates for a neighbourhood, shown as a small label. Each one is its own
+ * Pencilino field (global.coords.{slug}), so these are only the first values.
+ *
+ * @param string $slug Neighbourhood slug.
+ * @return string
+ */
+function larkline_hood_coords( $slug ) {
+	$coords = array(
+		'gastown'        => '49.284° N, 123.109° W',
+		'yaletown'       => '49.275° N, 123.121° W',
+		'west-end'       => '49.285° N, 123.134° W',
+		'strathcona'     => '49.277° N, 123.090° W',
+		'kitsilano'      => '49.268° N, 123.168° W',
+		'mount-pleasant' => '49.263° N, 123.100° W',
+		'coal-harbour'   => '49.290° N, 123.122° W',
+		'kerrisdale'     => '49.234° N, 123.155° W',
+		'fairview'       => '49.264° N, 123.129° W',
+		'downtown'       => '49.281° N, 123.117° W',
+		'olympic-village' => '49.270° N, 123.110° W',
+		'the-drive'      => '49.270° N, 123.070° W',
+	);
+	return isset( $coords[ $slug ] ) ? $coords[ $slug ] : '49.28° N, 123.12° W';
+}
+
+/**
+ * The colour class for a neighbourhood. Each neighbourhood with its own colour has a
+ * --hood value in the stylesheet; the rest use the brand colour.
+ *
+ * @param string $slug Neighbourhood slug.
+ * @return string
+ */
+function larkline_hood_class( $slug ) {
+	return 'hood-' . sanitize_html_class( $slug );
 }

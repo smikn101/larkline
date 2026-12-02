@@ -22,6 +22,8 @@ $args = wp_parse_args(
 		'subtitle_id' => '',    // Or a Pencilino field for the subtitle of a post hero.
 		'before'    => '',      // Extra markup at the top of the panel.
 		'position'  => '50% 55%',
+		'coords_id' => '',      // Pencilino field for a coordinates label under the subtitle.
+		'coords'    => '',      // Its first value.
 	)
 );
 $d     = wp_parse_args( $args['defaults'], array( 'caption' => '', 'subtitle' => '', 'title' => '', 'intro' => '', 'image' => 0 ) );
@@ -64,7 +66,12 @@ $p     = $args['prefix'];
 			<?php echo $args['before']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by the calling template from escaped parts. ?>
 			<?php if ( $args['post_id'] ) : ?>
 				<?php if ( $args['subtitle_id'] ) : ?>
-					<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( $args['subtitle_id'], array_merge( $scope, array( 'label' => 'Hero label', 'default' => $d['subtitle'] ) ) ); ?></p>
+					<p class="pcl-sub-title pcl-subtitle-on-light label-row">
+						<span><?php larkline_text( $args['subtitle_id'], array_merge( $scope, array( 'label' => 'Hero label', 'default' => $d['subtitle'] ) ) ); ?></span>
+						<?php if ( $args['coords_id'] ) : ?>
+							<span class="coords pcl-detail-on-light"><?php larkline_text( $args['coords_id'], array( 'label' => 'Coordinates', 'default' => $args['coords'] ) ); ?></span>
+						<?php endif; ?>
+					</p>
 				<?php elseif ( $args['subtitle'] ) : ?>
 					<p class="pcl-sub-title pcl-subtitle-on-light"><?php echo $args['subtitle']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the caller. ?></p>
 				<?php endif; ?>

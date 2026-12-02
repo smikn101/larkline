@@ -37,13 +37,15 @@ $homes    = $term ? larkline_listings(
 		array(
 			'post_id'     => $page_id,
 			'subtitle_id' => 'guide.hero.subtitle',
+			'coords_id'   => 'global.coords.' . get_post_field( 'post_name', $page_id ),
+			'coords'      => larkline_hood_coords( get_post_field( 'post_name', $page_id ) ),
 			'scope'       => 'page',
 			'defaults'    => array( 'subtitle' => 'Neighbourhood guide' ),
 		)
 	);
 	?>
 
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-80">
+	<section class="guide-intro pcl-boxed-l pcl-pad-tb-80">
 		<div class="split pcl-gap-40">
 			<div class="pcl-flex-column pcl-gap-32">
 				<?php
@@ -85,7 +87,7 @@ $homes    = $term ? larkline_listings(
 	<section class="pcl-bg-light-2 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-row pcl-flex-justify-between pcl-flex-align-end pcl-flex-wrap pcl-gap-20">
 			<div class="pcl-flex-column pcl-gap-12">
-				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'guide.homes_list.subtitle', array_merge( $scope, array( 'label' => 'Homes section label', 'default' => 'Homes in ' . $name ) ) ); ?></p>
+				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'guide.homes_list.subtitle', array_merge( $scope, array( 'label' => 'Homes section label', 'default' => 'Properties in ' . $name ) ) ); ?></p>
 				<h2 class="pcl-title-2 pcl-heading-on-light reveal-words on-scroll"><?php larkline_text( 'guide.homes_list.title', array_merge( $scope, array( 'label' => 'Homes section heading', 'default' => 'What we are selling in ' . $name ) ) ); ?></h2>
 			</div>
 			<?php if ( $term ) : ?>
@@ -97,8 +99,8 @@ $homes    = $term ? larkline_listings(
 						array(
 							'label'   => 'Homes section link',
 							'default' => array(
-								'text' => 'All homes in ' . $name,
-								'url'  => add_query_arg( 'n', $term->slug, larkline_page_url( 'homes' ) ),
+								'text' => 'All properties in ' . $name,
+								'url'  => add_query_arg( 'n', $term->slug, larkline_page_url( 'properties' ) ),
 							),
 							'class'   => 'pcl-text-link pcl-link-on-light arrow',
 						)
@@ -118,7 +120,7 @@ $homes    = $term ? larkline_listings(
 		<?php else : ?>
 			<div class="empty-card">
 				<p class="pcl-title-5 pcl-heading-on-light pcl-use-heading-font"><?php larkline_text( 'guide.empty.title', array( 'label' => 'No homes heading', 'default' => 'Nothing listed here right now.' ) ); ?></p>
-				<?php larkline_richtext( 'guide.empty.text', array( 'label' => 'No homes text', 'default' => 'Our agents often hear about homes before they are listed. Call and ask.', 'class' => 'pcl-body-m pcl-body-on-light' ) ); ?>
+				<?php larkline_richtext( 'guide.empty.text', array( 'label' => 'No homes text', 'default' => 'Our agents often hear about properties before they are listed. Call and ask.', 'class' => 'pcl-body-m pcl-body-on-light' ) ); ?>
 			</div>
 		<?php endif; ?>
 	</section>

@@ -1,6 +1,7 @@
 /* Larkline Estates theme. LWPR framework (prefix pcl-): variables, base, framework classes, then project classes. */
 @font-face{font-family:"Newsreader";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/newsreader-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Newsreader";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/newsreader-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/newsreader-latin-400-italic.woff2") format("woff2")}
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/dm-sans-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2")}
@@ -14,6 +15,18 @@
   --pcl-primary-dark-2: #4a423c;
   --pcl-primary-dark-3: #6b6158;
   --pcl-primary-transparent-1: #e06e1c1f;
+  --pcl-secondary-harbour-1: #17434b;
+  --pcl-secondary-harbour-2: #2b6b73;
+  --pcl-secondary-cedar-1: #2e4733;
+  --pcl-secondary-cedar-2: #e3e9dc;
+  --pcl-secondary-blossom-1: #f5dad4;
+  --pcl-secondary-blossom-2: #d9737f;
+  --pcl-hood-gastown: #b4540f;
+  --pcl-hood-yaletown: #66727a;
+  --pcl-hood-west-end: #d49a2a;
+  --pcl-hood-strathcona: #2f7a74;
+  --pcl-hood-kitsilano: #d9737f;
+  --pcl-hood-mount-pleasant: #c7861b;
   --pcl-size-0: 0rem;
   --pcl-size-4: 0.25rem;
   --pcl-size-8: 0.5rem;
@@ -117,6 +130,10 @@ a{color:inherit}
 .pcl-bg-dark-3{background-color:var(--pcl-primary-dark-3)}
 .pcl-bg-brand-1{background-color:var(--pcl-primary-brand-1)}
 .pcl-bg-brand-2{background-color:var(--pcl-primary-brand-2)}
+.pcl-bg-harbour{background-color:var(--pcl-secondary-harbour-1)}
+.pcl-bg-cedar{background-color:var(--pcl-secondary-cedar-1)}
+.pcl-bg-sage{background-color:var(--pcl-secondary-cedar-2)}
+.pcl-bg-blossom{background-color:var(--pcl-secondary-blossom-1)}
 .pcl-btn-solid,.pcl-btn-outline,.pcl-btn-solid-on-dark,.pcl-btn-outline-on-dark{display:inline-block;font-family:inherit;font-size:var(--pcl-body-size-m);font-weight:600;line-height:1;text-align:center;text-decoration:none;cursor:pointer;border-width:1px;border-style:solid;border-radius:var(--pcl-button-radius);padding:var(--pcl-size-16) var(--pcl-size-24);transition:background-color var(--ease),border-color var(--ease),color var(--ease)}
 .pcl-btn-solid{color:var(--pcl-primary-light-1);background-color:var(--pcl-primary-brand-2);border-color:var(--pcl-primary-brand-2)}
 .pcl-btn-solid:hover{background-color:var(--pcl-primary-dark-1);border-color:var(--pcl-primary-dark-1)}
@@ -498,6 +515,80 @@ a{color:inherit}
   .js .rise-in.in-view{animation:rise 0.9s 0.5s ease-out both}
 }
 
+
+/* ---------- Brand layer: city colours, the logo's houses, display headings, city details ---------- */
+/* Labels and links on the harbour and cedar bands use blossom, which reads better than orange on green or teal. */
+.pcl-bg-harbour .pcl-subtitle-on-dark,.pcl-bg-cedar .pcl-subtitle-on-dark,.pcl-bg-harbour .pcl-link-on-dark,.pcl-bg-cedar .pcl-link-on-dark{color:var(--pcl-secondary-blossom-1)}
+.pcl-bg-harbour .pcl-link-on-dark:hover,.pcl-bg-cedar .pcl-link-on-dark:hover{color:var(--pcl-primary-light-1)}
+.pcl-bg-harbour .pcl-detail-on-dark,.pcl-bg-cedar .pcl-detail-on-dark{color:color-mix(in srgb, var(--pcl-primary-light-1) 72%, transparent)}
+.pcl-bg-harbour .stats{border-color:color-mix(in srgb, var(--pcl-primary-light-1) 18%, transparent)}
+.pcl-bg-harbour .rail-btn,.pcl-bg-cedar .rail-btn{border-color:color-mix(in srgb, var(--pcl-primary-light-1) 50%, transparent);color:var(--pcl-primary-light-1)}
+.pcl-bg-harbour .rail-btn:hover:not(:disabled){background-color:var(--pcl-primary-light-1);border-color:var(--pcl-primary-light-1);color:var(--pcl-secondary-harbour-1)}
+.pcl-bg-cedar .agent-media{background-color:color-mix(in srgb, var(--pcl-primary-light-1) 10%, transparent)}
+
+/* The logo's three houses as a quiet repeating pattern behind a band */
+.has-pattern{position:relative;isolation:isolate}
+.has-pattern::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("../img/pattern-light.svg");background-size:168px 120px;opacity:0.05}
+.pcl-bg-sage.has-pattern::before,.pcl-bg-blossom.has-pattern::before{background-image:url("../img/pattern-dark.svg");opacity:0.04}
+.site-footer{isolation:isolate}
+.site-footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("../img/pattern-light.svg");background-size:168px 120px;opacity:0.035}
+
+/* The tall house from the logo, as a small marker */
+.house-mark{display:inline-block;width:0.62em;height:1.15em;background-color:currentColor;-webkit-mask:url("../img/larkline-house.svg") center / contain no-repeat;mask:url("../img/larkline-house.svg") center / contain no-repeat;vertical-align:-0.1em}
+.prose ul{list-style:none;padding-left:0}
+.prose ul > li{position:relative;padding-left:1.6em}
+.prose ul > li::before{content:"";position:absolute;left:0;top:0.32em;width:0.7em;height:0.95em;background-color:var(--pcl-primary-brand-1);-webkit-mask:url("../img/larkline-house.svg") center / contain no-repeat;mask:url("../img/larkline-house.svg") center / contain no-repeat}
+.feature-body > .pcl-sub-title::before,.agent-promo .pcl-sub-title::before{content:"";display:inline-block;width:0.75em;height:1em;margin-right:0.5em;vertical-align:-0.12em;background-color:currentColor;-webkit-mask:url("../img/larkline-house.svg") center / contain no-repeat;mask:url("../img/larkline-house.svg") center / contain no-repeat}
+
+/* Gable-topped portraits, like the houses in the logo */
+.agent-media,.agent-hero-photo{clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%);border-radius:0}
+.agent-media img,.agent-hero-photo img{border-radius:0}
+
+/* Display headings: capitals, with one word in italic serif */
+.display-title{text-transform:uppercase;letter-spacing:0.01em;line-height:1.02}
+.display-title .accent-word{font-style:italic;text-transform:none;letter-spacing:0;color:var(--accent, var(--pcl-primary-brand-2))}
+.pcl-heading-on-dark.display-title{--accent:var(--pcl-primary-brand-1)}
+.pcl-bg-harbour .display-title,.pcl-bg-cedar .display-title{--accent:var(--pcl-secondary-blossom-1)}
+.display-title.pcl-title-2{font-size:clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem)}
+
+/* Journal: the heading runs over the top of the photo */
+.heading-overlap .section-head{position:relative;z-index:2}
+.heading-overlap .journal-wrap{margin-top:calc(clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem) * -0.9)}
+.heading-overlap .journal-list{padding-top:calc(clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem) * 1.1)}
+.heading-overlap .journal-preview{margin-left:var(--pcl-size-48)}
+.heading-overlap .section-head .display-title{text-shadow:0 0 0.6em color-mix(in srgb, var(--pcl-secondary-cedar-2) 70%, transparent)}
+
+/* Coordinates beside labels */
+.label-row{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--pcl-size-16);row-gap:var(--pcl-size-4)}
+.coords{font-family:var(--pcl-body-font);font-size:0.75rem;font-weight:400;letter-spacing:0.08em;text-transform:none;font-variant-numeric:tabular-nums;opacity:0.85}
+.tile-coords{margin:0 0 auto;color:var(--pcl-primary-light-1);opacity:0.9}
+
+/* Neighbourhood colours */
+.hood-gastown{--hood:var(--pcl-hood-gastown)}
+.hood-yaletown{--hood:var(--pcl-hood-yaletown)}
+.hood-west-end{--hood:var(--pcl-hood-west-end)}
+.hood-strathcona{--hood:var(--pcl-hood-strathcona)}
+.hood-kitsilano{--hood:var(--pcl-hood-kitsilano)}
+.hood-mount-pleasant{--hood:var(--pcl-hood-mount-pleasant)}
+.tile{border-bottom:6px solid var(--hood, var(--pcl-primary-brand-1))}
+.tile::before{background:linear-gradient(color-mix(in srgb, var(--hood, var(--pcl-primary-dark-1)) 18%, transparent),transparent 30%,var(--overlay-strong))}
+.is-guide .page-hero .hero-panel{border-top:6px solid var(--hood, var(--pcl-primary-brand-1))}
+.guide-intro{background-color:color-mix(in srgb, var(--hood, var(--pcl-secondary-blossom-2)) 12%, var(--pcl-primary-light-1))}
+.prose thead th{background-color:var(--pcl-secondary-blossom-1)}
+
+/* A slow strip of neighbourhood names */
+.name-strip{overflow:hidden;padding:var(--pcl-size-20) 0;color:var(--pcl-primary-light-1)}
+.name-strip-track{display:flex;width:max-content;animation:strip 60s linear infinite}
+.name-strip-row{display:flex;flex-shrink:0;margin:0;padding:0;list-style:none}
+.name-strip-row li{display:flex;align-items:center;gap:var(--pcl-size-32);padding-right:var(--pcl-size-32);font-size:var(--pcl-title-size-4);font-style:italic;white-space:nowrap}
+.name-strip-row .house-mark{color:var(--pcl-secondary-blossom-1);font-size:0.8em}
+.name-strip:hover .name-strip-track{animation-play-state:paused}
+@keyframes strip{to{transform:translateX(-50%)}}
+.pencil-selection-active .name-strip-track{animation:none}
+
+/* The North Shore mountains above the footer */
+.north-shore{height:var(--pcl-size-64);margin-bottom:calc(var(--pcl-size-16) * -1);background:url("../img/north-shore.svg") center bottom / 100% 100% no-repeat;opacity:0.9}
+
 @media (max-width:75rem){
   /* Mobile menu: a full-height drawer that slides in from the right */
   .menu-btn{display:inline-flex;align-items:center;gap:var(--pcl-size-12);position:relative;z-index:2}
@@ -563,6 +654,9 @@ a{color:inherit}
   .journal-preview,.journal-num,.journal-read{display:none}
   .journal-row{grid-template-columns:var(--pcl-size-96) minmax(0,1fr);gap:var(--pcl-size-16)}
   .journal-thumb{display:block}
+  .heading-overlap .journal-wrap{margin-top:0}
+  .heading-overlap .journal-list{padding-top:0}
+  .heading-overlap .journal-preview{margin-left:0}
 }
 @media (max-width:36rem){
   .listing-grid,.grid-3,.filters{grid-template-columns:minmax(0,1fr)}

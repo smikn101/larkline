@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 </div><!-- .curtain -->
 <footer class="site-footer pcl-bg-dark-1 pcl-body-on-dark">
 	<div class="footer-inner pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-40">
+		<div class="north-shore" aria-hidden="true"></div>
 		<div class="footer-top pcl-gap-40">
 			<div class="pcl-flex-column pcl-gap-16">
 				<p class="pcl-sub-title pcl-subtitle-on-dark"><?php larkline_text( 'global.footer.subtitle', array( 'label' => 'Footer label', 'default' => 'Larkline Estates' ) ); ?></p>

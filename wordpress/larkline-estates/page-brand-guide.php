@@ -38,6 +38,8 @@ $colours = array(
 	'Brand' => $pick( '--pcl-primary-brand' ) + $pick( '--pcl-primary-transparent' ),
 	'Light' => $pick( '--pcl-primary-light' ),
 	'Dark'  => $pick( '--pcl-primary-dark' ),
+	'City'  => $pick( '--pcl-secondary' ),
+	'Neighbourhoods' => $pick( '--pcl-hood' ),
 );
 
 get_header();
@@ -187,6 +189,10 @@ get_header();
 			<dt class="code">pcl-title-1 to 6, pcl-body-l/m/s, pcl-sub-title</dt><dd>Text size, weight and line height</dd>
 			<dt class="code">pcl-heading/body/detail/subtitle/link-on-light/dark</dt><dd>Text colour role</dd>
 			<dt class="code">pcl-bg-light-1 to 3, pcl-bg-dark-1 to 3, pcl-bg-brand-1/2</dt><dd>Background colour</dd>
+			<dt class="code">pcl-bg-harbour, pcl-bg-cedar, pcl-bg-sage, pcl-bg-blossom</dt><dd>City colour backgrounds</dd>
+			<dt class="code">has-pattern</dt><dd>The logo's houses as a quiet pattern behind a band</dd>
+			<dt class="code">display-title + data-accent</dt><dd>Capital heading with one word in italics</dd>
+			<dt class="code">hood-{slug}</dt><dd>Sets the neighbourhood colour (--hood)</dd>
 			<dt class="code">pcl-boxed-s/m/l/full</dt><dd>Left and right padding that centres and caps the content</dd>
 			<dt class="code">pcl-pad-{n}, pcl-pad-tb-{n}, pcl-pad-lr-{n}</dt><dd>Padding from the size scale</dd>
 			<dt class="code">pcl-flex-row/column/wrap, pcl-flex-align-*, pcl-flex-justify-*</dt><dd>Flex direction, wrap and alignment</dd>
