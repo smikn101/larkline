@@ -528,10 +528,10 @@ a{color:inherit}
 
 /* The logo's three houses as a quiet repeating pattern behind a band */
 .has-pattern{position:relative;isolation:isolate}
-.has-pattern::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("../img/pattern-light.svg");background-size:168px 120px;opacity:0.05}
+.has-pattern::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("../img/pattern-light.svg");background-size:168px 120px;opacity:0.04}
 .pcl-bg-sage.has-pattern::before,.pcl-bg-blossom.has-pattern::before{background-image:url("../img/pattern-dark.svg");opacity:0.04}
 .site-footer{isolation:isolate}
-.site-footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("../img/pattern-light.svg");background-size:168px 120px;opacity:0.035}
+.site-footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("../img/pattern-light.svg");background-size:168px 120px;opacity:0.03}
 
 /* The tall house from the logo, as a small marker */
 .house-mark{display:inline-block;width:0.62em;height:1.15em;background-color:currentColor;-webkit-mask:url("../img/larkline-house.svg") center / contain no-repeat;mask:url("../img/larkline-house.svg") center / contain no-repeat;vertical-align:-0.1em}
@@ -552,7 +552,8 @@ a{color:inherit}
 .display-title.pcl-title-2{font-size:clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem)}
 
 /* Journal: the heading runs over the top of the photo */
-.heading-overlap .section-head{position:relative;z-index:2}
+.heading-overlap .section-head{position:relative;z-index:2;padding-right:10rem}
+.heading-overlap .section-head > .pcl-text-link{position:absolute;top:0;right:0}
 .heading-overlap .journal-wrap{margin-top:calc(clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem) * -0.9)}
 .heading-overlap .journal-list{padding-top:calc(clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem) * 1.1)}
 .heading-overlap .journal-preview{margin-left:var(--pcl-size-48)}
@@ -657,6 +658,8 @@ a{color:inherit}
   .heading-overlap .journal-wrap{margin-top:0}
   .heading-overlap .journal-list{padding-top:0}
   .heading-overlap .journal-preview{margin-left:0}
+  .heading-overlap .section-head{padding-right:0}
+  .heading-overlap .section-head > .pcl-text-link{position:static}
 }
 @media (max-width:36rem){
   .listing-grid,.grid-3,.filters{grid-template-columns:minmax(0,1fr)}
