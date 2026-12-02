@@ -543,6 +543,8 @@ a{color:inherit}
 /* Gable-topped portraits, like the houses in the logo */
 .agent-media,.agent-hero-photo{clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%);border-radius:0}
 .agent-media img,.agent-hero-photo img{border-radius:0}
+.agent-hero-photo{animation-name:gable-in}
+@keyframes gable-in{from{clip-path:polygon(0 100%,50% 100%,100% 100%,100% 100%,0 100%)}to{clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%)}}
 
 /* Display headings: capitals, with one word in italic serif */
 .display-title{text-transform:uppercase;letter-spacing:0.01em;line-height:1.02}
