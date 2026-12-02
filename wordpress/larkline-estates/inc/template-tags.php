@@ -296,3 +296,39 @@ function larkline_hood_coords( $slug ) {
 function larkline_hood_class( $slug ) {
 	return 'hood-' . sanitize_html_class( $slug );
 }
+
+/**
+ * The office phone, email and address from Settings > Business details
+ * (the larkline_business option). The values below are only used until it is saved.
+ *
+ * @param string $key phone, email, street, city, postcode or map_url.
+ * @return string
+ */
+function larkline_business( $key ) {
+	$defaults = array(
+		'phone'    => '604-555-0100',
+		'email'    => 'hello@larkline.example',
+		'street'   => 'Water Street, Gastown',
+		'city'     => 'Vancouver, BC, Canada',
+		'postcode' => '',
+		'map_url'  => '',
+	);
+	$values   = wp_parse_args( (array) get_option( 'larkline_business', array() ), $defaults );
+	return isset( $values[ $key ] ) ? (string) $values[ $key ] : '';
+}
+
+/**
+ * Marks business details as managed in Settings > Business details, so Pencilino sends editors there.
+ *
+ * @param string $fields Comma-separated keys, such as 'phone' or 'street,city,postcode'.
+ * @param string $class  Extra class for the wrapper.
+ */
+function larkline_business_region_open( $fields, $class = '' ) {
+	$names = array_map(
+		function ( $key ) {
+			return 'name:larkline_business[' . trim( $key ) . ']';
+		},
+		explode( ',', $fields )
+	);
+	larkline_region_open( 'wordpress', admin_url( 'options-general.php?page=larkline-business' ), implode( ',', $names ), __( 'Edit in Settings > Business details', 'larkline-estates' ), $class );
+}

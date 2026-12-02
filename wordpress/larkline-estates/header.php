@@ -48,17 +48,11 @@ defined( 'ABSPATH' ) || exit;
 		);
 		larkline_region_close();
 
-		larkline_button(
-			'global.header.phone',
-			array(
-				'label'   => 'Header phone number',
-				'default' => array(
-					'text' => '604-555-0100',
-					'url'  => 'tel:6045550100',
-				),
-				'class'   => 'nav-phone',
-			)
-		);
+		if ( larkline_business( 'phone' ) ) {
+			larkline_business_region_open( 'phone', 'nav-phone-region' );
+			printf( '<a class="nav-phone" href="%s">%s</a>', esc_url( larkline_tel( larkline_business( 'phone' ) ) ), esc_html( larkline_business( 'phone' ) ) );
+			larkline_region_close();
+		}
 		larkline_button(
 			'global.header.cta',
 			array(

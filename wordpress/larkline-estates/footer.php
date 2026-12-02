@@ -40,60 +40,38 @@ defined( 'ABSPATH' ) || exit;
 							'class'   => 'pcl-btn-solid-on-dark arrow',
 						)
 					);
-					larkline_button(
-						'global.footer.call',
-						array(
-							'label'   => 'Footer call button',
-							'default' => array(
-								'text' => 'Call the office',
-								'url'  => 'tel:6045550100',
-							),
-							'class'   => 'pcl-btn-outline-on-dark',
-						)
-					);
 					?>
+					<?php if ( larkline_business( 'phone' ) ) : ?>
+						<a class="pcl-btn-outline-on-dark" href="<?php echo esc_url( larkline_tel( larkline_business( 'phone' ) ) ); ?>"><?php larkline_text( 'global.footer.call_label', array( 'label' => 'Footer call button (the number comes from Settings > Business details)', 'default' => 'Call the office' ) ); ?></a>
+					<?php endif; ?>
 				</div>
 			</div>
 		</div>
 		<div class="footer-grid pcl-gap-32">
 			<div class="pcl-flex-column pcl-gap-12">
 				<p class="pcl-sub-title pcl-subtitle-on-dark"><?php larkline_text( 'global.footer.visit_label', array( 'label' => 'Address heading', 'default' => 'Visit' ) ); ?></p>
-				<?php
-				larkline_richtext(
-					'global.footer.address',
-					array(
-						'label'   => 'Office address',
-						'default' => '<p>Water Street, Gastown<br>Vancouver, BC, Canada</p>',
-						'class'   => 'pcl-body-s pcl-body-on-dark',
-					)
-				);
-				?>
+				<?php larkline_business_region_open( 'street,city,postcode,map_url' ); ?>
+					<address class="footer-address pcl-body-s pcl-body-on-dark">
+						<?php if ( larkline_business( 'map_url' ) ) : ?><a href="<?php echo esc_url( larkline_business( 'map_url' ) ); ?>" target="_blank" rel="noopener"><?php endif; ?>
+						<?php echo esc_html( larkline_business( 'street' ) ); ?><br>
+						<?php echo esc_html( trim( larkline_business( 'city' ) . ' ' . larkline_business( 'postcode' ) ) ); ?>
+						<?php if ( larkline_business( 'map_url' ) ) : ?></a><?php endif; ?>
+					</address>
+				<?php larkline_region_close(); ?>
 			</div>
 			<div class="pcl-flex-column pcl-gap-12">
 				<p class="pcl-sub-title pcl-subtitle-on-dark"><?php larkline_text( 'global.footer.contact_label', array( 'label' => 'Contact heading', 'default' => 'Contact' ) ); ?></p>
 				<div class="footer-links">
-					<?php
-					larkline_button(
-						'global.footer.phone',
-						array(
-							'label'   => 'Office phone',
-							'default' => array(
-								'text' => '604-555-0100',
-								'url'  => 'tel:6045550100',
-							),
-						)
-					);
-					larkline_button(
-						'global.footer.email',
-						array(
-							'label'   => 'Office email',
-							'default' => array(
-								'text' => 'hello@larkline.example',
-								'url'  => 'mailto:hello@larkline.example',
-							),
-						)
-					);
-					?>
+					<?php if ( larkline_business( 'phone' ) ) : ?>
+						<?php larkline_business_region_open( 'phone' ); ?>
+							<a href="<?php echo esc_url( larkline_tel( larkline_business( 'phone' ) ) ); ?>"><?php echo esc_html( larkline_business( 'phone' ) ); ?></a>
+						<?php larkline_region_close(); ?>
+					<?php endif; ?>
+					<?php if ( larkline_business( 'email' ) ) : ?>
+						<?php larkline_business_region_open( 'email' ); ?>
+							<a href="<?php echo esc_url( 'mailto:' . antispambot( larkline_business( 'email' ) ) ); ?>"><?php echo esc_html( antispambot( larkline_business( 'email' ) ) ); ?></a>
+						<?php larkline_region_close(); ?>
+					<?php endif; ?>
 				</div>
 			</div>
 			<div class="pcl-flex-column pcl-gap-12">
