@@ -592,6 +592,8 @@ a{color:inherit}
 /* ---------- Colour pass ---------- */
 /* Hero titles in capitals are set a little smaller so they stay inside their panels */
 .hero-panel .display-title.pcl-title-1{font-size:clamp(2.1rem, 1.3rem + 2.6vw, 3.9rem);overflow-wrap:break-word;hyphens:auto}
+.display-title{overflow-wrap:break-word;hyphens:auto}
+.display-title .w,.display-title .w > span{max-width:100%}
 .hero-cta{background-color:var(--pcl-secondary-cedar-1)}
 .page-hero .hero-panel{border-top:6px solid var(--hood, var(--pcl-secondary-harbour-2))}
 /* Labels and italic words take the colour of the band they sit on */
@@ -689,6 +691,8 @@ a{color:inherit}
   .feature-body{padding:var(--pcl-size-24)}
   .office-card,.valuation-card{padding:var(--pcl-size-24)}
   .form-step-fields{grid-template-columns:minmax(0,1fr)}
+  .hero-panel .display-title.pcl-title-1{font-size:clamp(1.6rem, 7vw, 2.4rem)}
+  .display-title.pcl-title-2{font-size:clamp(1.8rem, 8vw, 2.6rem)}
   .scale-row{grid-template-columns:minmax(0,1fr)}
 }
 @media (hover:none){
