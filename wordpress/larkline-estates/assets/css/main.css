@@ -625,7 +625,7 @@ a{color:inherit}
 /* ---------- Sub pages ---------- */
 .agent-role{font-weight:600}
 .page-hero-band .hero-panel{background-color:var(--pcl-primary-light-1);box-shadow:var(--pcl-shadow-m)}
-.page-hero-band .hero-panel .display-title,.agent-hero-card .display-title{--accent:var(--pcl-primary-brand-2)}
+.page-hero-band .hero-panel .display-title,.agent-hero-card .display-title,.office-card .display-title{--accent:var(--pcl-primary-brand-2)}
 .page-hero-band .photo-badge{box-shadow:var(--pcl-shadow-s)}
 .agent-hero-card{padding:var(--pcl-size-48);background-color:var(--pcl-primary-light-1);border-radius:var(--pcl-radius-m);box-shadow:var(--pcl-shadow-m)}
 .office-section{padding-top:var(--pcl-size-80);padding-bottom:calc(var(--pcl-size-48) + var(--pcl-size-80))}
