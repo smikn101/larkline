@@ -530,8 +530,10 @@ a{color:inherit}
 /* The logo's three houses as a quiet repeating pattern behind a band */
 .has-pattern{position:relative;isolation:isolate}
 .has-pattern::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("../img/pattern-light.svg");background-size:168px 120px;opacity:0.04}
+.has-houses{position:relative;isolation:isolate}
+.has-houses::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/pattern-houses-soft.svg") 0 0 / 260px 190px;opacity:0.035}
 .has-grid{position:relative;isolation:isolate}
-.has-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/pattern-grid-light.svg") 0 0 / 240px 240px;opacity:0.06}
+.has-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/pattern-grid-light.svg") 0 0 / 240px 240px;opacity:0.07}
 .pcl-bg-sage.has-pattern::before,.pcl-bg-blossom.has-pattern::before{background-image:url("../img/pattern-dark.svg");opacity:0.04}
 .site-footer{isolation:isolate}
 .site-footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/larkline-houses.svg") right -3% bottom -9% / min(46rem, 62vw) auto no-repeat;opacity:0.05}
@@ -578,12 +580,39 @@ a{color:inherit}
 .name-strip{overflow:hidden;padding:var(--pcl-size-12) 0;color:var(--pcl-primary-light-1)}
 .name-strip-track{display:flex;width:max-content;animation:strip 60s linear infinite}
 .name-strip-row{display:flex;flex-shrink:0;margin:0;padding:0;list-style:none}
-.name-strip-row li{display:flex;align-items:center;gap:var(--pcl-size-24);padding-right:var(--pcl-size-24);font-size:var(--pcl-body-size-l);font-style:italic;white-space:nowrap}
-.name-strip-row .house-mark{color:var(--pcl-secondary-blossom-1);font-size:0.55em;opacity:0.7}
+.name-strip-row li{display:flex;align-items:center;line-height:1;gap:var(--pcl-size-24);padding-right:var(--pcl-size-24);font-size:var(--pcl-body-size-l);font-style:italic;white-space:nowrap}
+.name-strip-row .house-mark{display:block;color:var(--pcl-secondary-blossom-1);font-size:0.55em;opacity:0.7;transform:translateY(-0.12em)}
+.name-strip-row li > span:first-child{padding-bottom:0.08em}
 .name-strip:hover .name-strip-track{animation-play-state:paused}
 @keyframes strip{to{transform:translateX(-50%)}}
 .pencil-selection-active .name-strip-track{animation:none}
 
+
+
+/* ---------- Colour pass ---------- */
+/* Hero titles in capitals are set a little smaller so they stay inside their panels */
+.hero-panel .display-title.pcl-title-1{font-size:clamp(2.1rem, 1.3rem + 2.6vw, 3.9rem);overflow-wrap:break-word;hyphens:auto}
+.hero-cta{background-color:var(--pcl-secondary-cedar-1)}
+.page-hero .hero-panel{border-top:6px solid var(--hood, var(--pcl-secondary-harbour-2))}
+/* Labels and italic words take the colour of the band they sit on */
+.pcl-bg-sage .pcl-subtitle-on-light,.pcl-bg-sage .display-title{--accent:var(--pcl-secondary-cedar-1)}
+.pcl-bg-sage .pcl-subtitle-on-light{color:var(--pcl-secondary-cedar-1)}
+.pcl-bg-blossom .pcl-subtitle-on-light{color:#a3405a}
+.pcl-bg-blossom .display-title{--accent:#a3405a}
+.pcl-bg-harbour .stats [data-count]{color:var(--pcl-secondary-blossom-1)}
+/* Photo bands are tinted with the city colours instead of plain black */
+.tint-harbour::before{background:linear-gradient(90deg,color-mix(in srgb, var(--pcl-secondary-harbour-1) 92%, transparent) 35%,color-mix(in srgb, var(--pcl-secondary-harbour-1) 50%, transparent))}
+.tint-cedar::before{background:linear-gradient(90deg,color-mix(in srgb, var(--pcl-secondary-cedar-1) 92%, transparent) 35%,color-mix(in srgb, var(--pcl-secondary-cedar-1) 50%, transparent))}
+.tint-harbour .pcl-subtitle-on-dark,.tint-cedar .pcl-subtitle-on-dark,.tint-harbour .display-title,.tint-cedar .display-title{--accent:var(--pcl-secondary-blossom-1)}
+.tint-harbour .pcl-subtitle-on-dark,.tint-cedar .pcl-subtitle-on-dark{color:var(--pcl-secondary-blossom-1)}
+/* Status badges in the city colours */
+.badge-sale{background-color:var(--pcl-secondary-cedar-1);color:var(--pcl-primary-light-1)}
+.badge-contract{background-color:var(--pcl-secondary-blossom-1);color:#7a2a3d}
+.badge-sold{background-color:var(--pcl-secondary-harbour-1);color:var(--pcl-primary-light-1)}
+/* Pressed filters and the featured card */
+.pill[aria-pressed=true]{background-color:var(--pcl-secondary-harbour-1);border-color:var(--pcl-secondary-harbour-1)}
+.pcl-bg-blossom .feature{background-color:var(--pcl-primary-light-1)}
+.pcl-bg-blossom .pill,.pcl-bg-sage .pill{background-color:color-mix(in srgb, var(--pcl-primary-light-1) 60%, transparent)}
 
 @media (max-width:75rem){
   /* Mobile menu: a full-height drawer that slides in from the right */
@@ -596,7 +625,7 @@ a{color:inherit}
   .menu-toggle:checked + .menu-btn .menu-icon span:first-child{transform:translateY(5px) rotate(45deg)}
   .menu-toggle:checked + .menu-btn .menu-icon span:last-child{transform:translateY(-5px) rotate(-45deg)}
   .site-logo{position:relative;z-index:2}
-  .nav{position:fixed;top:var(--wp-admin--admin-bar--height, 0px);right:0;bottom:0;left:0;z-index:1;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--pcl-size-24);padding:calc(var(--pcl-size-96) + var(--pcl-size-24)) 5% var(--pcl-size-48);overflow-y:auto;background-color:var(--pcl-primary-light-1);transform:translateX(100%);visibility:hidden;transition:transform 0.55s cubic-bezier(.7,0,.2,1),visibility 0s linear 0.55s}
+  .nav{position:fixed;top:var(--wp-admin--admin-bar--height, 0px);right:0;bottom:0;left:0;z-index:1;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:var(--pcl-size-24);padding:calc(var(--pcl-size-96) + var(--pcl-size-24)) 5% var(--pcl-size-48);overflow-y:auto;background-color:var(--pcl-secondary-blossom-1);transform:translateX(100%);visibility:hidden;transition:transform 0.55s cubic-bezier(.7,0,.2,1),visibility 0s linear 0.55s}
   .menu-toggle:checked ~ .nav{transform:none;visibility:visible;transition:transform 0.55s cubic-bezier(.7,0,.2,1)}
   .nav-list{flex-direction:column;align-items:flex-start;gap:var(--pcl-size-8)}
   .nav > :first-child{margin-bottom:auto}
@@ -632,6 +661,8 @@ a{color:inherit}
   .feature{grid-column:1 / -1}
   .valuation,.split,.hood,.footer-top,.article-feature,.grid-2{grid-template-columns:minmax(0,1fr)}
   .photo-section::before{background:var(--overlay-strong)}
+  .tint-harbour::before{background:color-mix(in srgb, var(--pcl-secondary-harbour-1) 88%, transparent)}
+  .tint-cedar::before{background:color-mix(in srgb, var(--pcl-secondary-cedar-1) 88%, transparent)}
   .team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:var(--pcl-size-16)}
   .team::-webkit-scrollbar{display:none}
   .team .agent{flex:0 0 72%;scroll-snap-align:start;display:flex;flex-direction:column}

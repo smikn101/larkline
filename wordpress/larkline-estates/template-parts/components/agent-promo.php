@@ -14,7 +14,7 @@ if ( ! $args['id'] ) {
 }
 $a = larkline_agent( $args['id'] );
 ?>
-<article class="agent-promo pcl-bg-dark-1">
+<article class="agent-promo pcl-bg-cedar">
 	<?php larkline_post_region_open( $a['id'], 'featured_image', '', 'agent-promo-photo' ); ?>
 		<?php echo get_the_post_thumbnail( $a['id'], 'medium', array( 'loading' => 'lazy' ) ); ?>
 	<?php larkline_region_close(); ?>

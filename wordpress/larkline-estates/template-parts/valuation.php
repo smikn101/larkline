@@ -20,7 +20,7 @@ $sold    = larkline_listings(
 	)
 );
 ?>
-<section id="valuation" class="photo-section pcl-bg-dark-1 pcl-boxed-l pcl-pad-tb-128 pcl-body-on-dark" aria-labelledby="val-title">
+<section id="valuation" class="photo-section tint-harbour pcl-bg-dark-1 pcl-boxed-l pcl-pad-tb-128 pcl-body-on-dark" aria-labelledby="val-title">
 	<div class="section-bg">
 		<?php
 		larkline_image(

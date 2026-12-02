@@ -100,12 +100,12 @@ function larkline_price( $amount ) {
  */
 function larkline_status_class( $status ) {
 	if ( 'Sold' === $status ) {
-		return 'pcl-badge-3';
+		return 'pcl-badge-3 badge-sold';
 	}
 	if ( 'Under contract' === $status ) {
-		return 'pcl-badge-4';
+		return 'pcl-badge-4 badge-contract';
 	}
-	return 'pcl-badge-2';
+	return 'pcl-badge-2 badge-sale';
 }
 
 /**

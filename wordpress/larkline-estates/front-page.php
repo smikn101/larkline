@@ -86,7 +86,7 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 	</div>
 </section>
 
-<section id="numbers" class="pcl-bg-harbour has-pattern pcl-boxed-l pcl-pad-tb-80" aria-label="<?php esc_attr_e( 'Larkline in numbers', 'larkline-estates' ); ?>">
+<section id="numbers" class="pcl-bg-harbour has-grid pcl-boxed-l pcl-pad-tb-80" aria-label="<?php esc_attr_e( 'Larkline in numbers', 'larkline-estates' ); ?>">
 	<div class="stats pcl-pad-tb-48 pcl-text-center pcl-gap-24">
 		<?php
 		$stats = array(
@@ -158,7 +158,7 @@ $home_listings = larkline_listings(
 );
 if ( $home_listings ) :
 	?>
-<section id="homes" class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
+<section id="homes" class="pcl-bg-blossom pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
 	<?php
 	get_template_part(
 		'template-parts/components/section-head',
@@ -194,7 +194,7 @@ if ( $home_listings ) :
 
 <?php $guides = larkline_guides(); ?>
 <?php if ( $guides ) : ?>
-<section id="streets" class="streets-pin pcl-bg-harbour has-grid" data-pin>
+<section id="streets" class="streets-pin pcl-bg-harbour" data-pin>
 	<div class="streets-sticky pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<?php
 		ob_start();
@@ -281,7 +281,7 @@ if ( $home_listings ) :
 
 <?php $agents = larkline_agents(); ?>
 <?php if ( $agents ) : ?>
-<section id="team" class="pcl-bg-cedar pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
+<section id="team" class="pcl-bg-cedar has-houses pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
 	<?php
 	get_template_part(
 		'template-parts/components/section-head',

@@ -13,7 +13,7 @@ $d     = wp_parse_args( $args['defaults'], array( 'subtitle' => '', 'title' => '
 $scope = $args['scope'] ? array( 'scope' => $args['scope'] ) : array();
 $p     = $args['prefix'];
 ?>
-<section class="photo-section pcl-bg-dark-1 pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-20 pcl-body-on-dark">
+<section class="photo-section tint-cedar pcl-bg-dark-1 pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-20 pcl-body-on-dark">
 	<div class="section-bg">
 		<?php
 		larkline_image(
