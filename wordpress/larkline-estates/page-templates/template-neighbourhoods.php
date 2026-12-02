@@ -28,6 +28,7 @@ if ( taxonomy_exists( 'neighbourhood' ) ) {
 		'template-parts/components/page-hero',
 		null,
 		array(
+			'band'     => 'pcl-bg-cedar has-houses',
 			'prefix'   => 'streets.hero.',
 			'position' => '50% 70%',
 			'defaults' => array(
@@ -76,7 +77,7 @@ if ( taxonomy_exists( 'neighbourhood' ) ) {
 		<?php larkline_region_open( 'wordpress', admin_url( 'edit-tags.php?taxonomy=neighbourhood&post_type=listing' ), 'name:name', __( 'Neighbourhoods are managed under Listings', 'larkline-estates' ) ); ?>
 			<div class="pills">
 				<?php foreach ( $other_hoods as $term ) : ?>
-					<a class="pill" href="<?php echo esc_url( larkline_hood_url( $term ) ); ?>"><?php echo esc_html( $term->name ); ?></a>
+					<a class="pill <?php echo esc_attr( larkline_hood_class( $term->slug ) ); ?>" href="<?php echo esc_url( larkline_hood_url( $term ) ); ?>"><?php echo esc_html( $term->name ); ?></a>
 				<?php endforeach; ?>
 			</div>
 		<?php larkline_region_close(); ?>

@@ -29,7 +29,7 @@ while ( have_posts() ) :
 	) : array();
 	?>
 <main id="main">
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-32 pcl-flex-column pcl-gap-24">
+	<section class="hood-band has-grid <?php echo esc_attr( $l['hood'] ? larkline_hood_class( $l['hood']->slug ) : '' ); ?> pcl-boxed-l pcl-pad-tb-48 pcl-flex-column pcl-gap-24">
 		<p class="pcl-body-s">
 			<?php
 			larkline_button(
@@ -40,7 +40,7 @@ while ( have_posts() ) :
 						'text' => 'Back to all properties',
 						'url'  => larkline_page_url( 'properties' ),
 					),
-					'class'   => 'pcl-text-link pcl-link-on-light',
+					'class'   => 'pcl-text-link on-hood-link',
 				)
 			);
 			?>

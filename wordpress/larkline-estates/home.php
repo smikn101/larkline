@@ -15,6 +15,7 @@ get_header();
 		'template-parts/components/page-hero',
 		null,
 		array(
+			'band'     => 'pcl-bg-rose has-houses',
 			'prefix'   => 'journal.hero.',
 			'position' => '50% 45%',
 			'defaults' => array(
@@ -44,7 +45,7 @@ get_header();
 		}
 		?>
 		<?php if ( ! empty( $feature ) ) : ?>
-			<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-48">
+			<section class="pcl-bg-blossom pcl-boxed-l pcl-pad-tb-48">
 				<?php get_template_part( 'template-parts/components/article-card', null, array( 'id' => $feature, 'variant' => 'feature', 'heading' => 'h2' ) ); ?>
 			</section>
 		<?php endif; ?>

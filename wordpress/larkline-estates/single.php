@@ -42,6 +42,7 @@ while ( have_posts() ) :
 			'template-parts/components/page-hero',
 			null,
 			array(
+				'band'     => 'pcl-bg-harbour-2 has-grid',
 				'post_id'  => get_the_ID(),
 				'subtitle' => $cats ? esc_html( $cats[0]->name ) : '',
 				'position' => '50% 40%',

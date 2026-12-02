@@ -22,6 +22,7 @@ $args = wp_parse_args(
 		'subtitle_id' => '',    // Or a Pencilino field for the subtitle of a post hero.
 		'before'    => '',      // Extra markup at the top of the panel.
 		'position'  => '50% 55%',
+		'band'      => 'pcl-bg-harbour has-grid', // Colour and pattern of the band behind the hero.
 		'coords_id' => '',      // Pencilino field for a coordinates label under the subtitle.
 		'coords'    => '',      // Its first value.
 	)
@@ -30,7 +31,7 @@ $d     = wp_parse_args( $args['defaults'], array( 'caption' => '', 'subtitle' =>
 $scope = $args['scope'] ? array( 'scope' => $args['scope'] ) : array();
 $p     = $args['prefix'];
 ?>
-<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-32">
+<section class="page-hero-band <?php echo esc_attr( $args['band'] ); ?> pcl-boxed-l pcl-pad-tb-48">
 	<div class="page-hero">
 		<figure class="page-hero-photo">
 			<?php

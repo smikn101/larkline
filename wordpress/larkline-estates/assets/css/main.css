@@ -134,6 +134,8 @@ a{color:inherit}
 .pcl-bg-cedar{background-color:var(--pcl-secondary-cedar-1)}
 .pcl-bg-sage{background-color:var(--pcl-secondary-cedar-2)}
 .pcl-bg-blossom{background-color:var(--pcl-secondary-blossom-1)}
+.pcl-bg-harbour-2{background-color:var(--pcl-secondary-harbour-2)}
+.pcl-bg-rose{background-color:var(--pcl-secondary-blossom-2)}
 .pcl-btn-solid,.pcl-btn-outline,.pcl-btn-solid-on-dark,.pcl-btn-outline-on-dark{display:inline-block;font-family:inherit;font-size:var(--pcl-body-size-m);font-weight:600;line-height:1;text-align:center;text-decoration:none;cursor:pointer;border-width:1px;border-style:solid;border-radius:var(--pcl-button-radius);padding:var(--pcl-size-16) var(--pcl-size-24);transition:background-color var(--ease),border-color var(--ease),color var(--ease)}
 .pcl-btn-solid{color:var(--pcl-primary-light-1);background-color:var(--pcl-primary-brand-2);border-color:var(--pcl-primary-brand-2)}
 .pcl-btn-solid:hover{background-color:var(--pcl-primary-dark-1);border-color:var(--pcl-primary-dark-1)}
@@ -533,7 +535,9 @@ a{color:inherit}
 .has-houses{position:relative;isolation:isolate}
 .has-houses::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/pattern-houses-soft.svg") 0 0 / 260px 190px;opacity:0.035}
 .has-grid{position:relative;isolation:isolate}
-.has-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/pattern-grid-light.svg") 0 0 / 240px 240px;opacity:0.07}
+.has-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--band-grid, url("../img/pattern-grid-light.svg")) 0 0 / 240px 240px;opacity:0.07}
+.pcl-bg-blossom.has-grid,.pcl-bg-sage.has-grid{--band-grid:url("../img/pattern-grid-dark.svg")}
+.pcl-bg-blossom.has-houses::before,.pcl-bg-sage.has-houses::before{background-image:url("../img/pattern-houses-soft-dark.svg")}
 .pcl-bg-sage.has-pattern::before,.pcl-bg-blossom.has-pattern::before{background-image:url("../img/pattern-dark.svg");opacity:0.04}
 .site-footer{isolation:isolate}
 .site-footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/larkline-houses.svg") right -3% bottom -9% / min(46rem, 62vw) auto no-repeat;opacity:0.05}
@@ -564,16 +568,24 @@ a{color:inherit}
 .tile-coords{margin:0 0 auto;color:var(--pcl-primary-light-1);opacity:0.9}
 
 /* Neighbourhood colours */
-.hood-gastown{--hood:var(--pcl-hood-gastown)}
-.hood-yaletown{--hood:var(--pcl-hood-yaletown)}
-.hood-west-end{--hood:var(--pcl-hood-west-end)}
-.hood-strathcona{--hood:var(--pcl-hood-strathcona)}
-.hood-kitsilano{--hood:var(--pcl-hood-kitsilano)}
-.hood-mount-pleasant{--hood:var(--pcl-hood-mount-pleasant)}
+.hood-gastown{--hood:var(--pcl-hood-gastown);--hood-ink:var(--pcl-primary-light-1)}
+.hood-yaletown{--hood:var(--pcl-hood-yaletown);--hood-ink:var(--pcl-primary-light-1)}
+.hood-west-end{--hood:var(--pcl-hood-west-end);--hood-ink:var(--pcl-primary-dark-1);--band-grid:url("../img/pattern-grid-dark.svg")}
+.hood-strathcona{--hood:var(--pcl-hood-strathcona);--hood-ink:var(--pcl-primary-light-1)}
+.hood-kitsilano{--hood:var(--pcl-hood-kitsilano);--hood-ink:var(--pcl-primary-dark-1);--band-grid:url("../img/pattern-grid-dark.svg")}
+.hood-mount-pleasant{--hood:var(--pcl-hood-mount-pleasant);--hood-ink:var(--pcl-primary-dark-1);--band-grid:url("../img/pattern-grid-dark.svg")}
+/* A band in the neighbourhood's own colour */
+.hood-band{background-color:var(--hood, var(--pcl-secondary-harbour-2));color:var(--hood-ink, var(--pcl-primary-light-1))}
+.on-hood-link{color:var(--hood-ink, var(--pcl-primary-light-1))}
+.on-hood-link:hover{opacity:0.8}
+/* The neighbourhood colour wherever a neighbourhood is named */
+.pill[class*="hood-"]::before{content:"";display:inline-block;width:0.6em;height:0.6em;margin-right:0.5em;border-radius:50%;background-color:var(--hood, var(--pcl-secondary-harbour-2));vertical-align:0.02em}
+.listing[class*="hood-"] .photo{border-bottom:5px solid var(--hood, var(--pcl-secondary-harbour-2))}
+.feature[class*="hood-"] .feature-body{border-left:6px solid var(--hood, var(--pcl-secondary-harbour-2))}
 .tile{border-bottom:6px solid var(--hood, var(--pcl-primary-brand-1))}
 .tile::before{background:linear-gradient(color-mix(in srgb, var(--hood, var(--pcl-primary-dark-1)) 18%, transparent),transparent 30%,var(--overlay-strong))}
-.is-guide .page-hero .hero-panel{border-top:6px solid var(--hood, var(--pcl-primary-brand-1))}
-.guide-intro,.hood-tint{background-color:color-mix(in srgb, var(--hood, var(--pcl-secondary-blossom-2)) 12%, var(--pcl-primary-light-1))}
+.guide-intro,.hood-tint{background-color:color-mix(in srgb, var(--hood, var(--pcl-secondary-blossom-2)) 30%, var(--pcl-primary-light-1))}
+.guide-intro .agent-card,.hood-tint .agent-card{background-color:var(--pcl-primary-light-1)}
 .prose thead th{background-color:var(--pcl-secondary-blossom-1)}
 
 /* A slow strip of neighbourhood names */
@@ -595,7 +607,6 @@ a{color:inherit}
 .display-title{overflow-wrap:break-word;hyphens:auto}
 .display-title .w,.display-title .w > span{max-width:100%}
 .hero-cta{background-color:var(--pcl-secondary-cedar-1)}
-.page-hero .hero-panel{border-top:6px solid var(--hood, var(--pcl-secondary-harbour-2))}
 /* Labels and italic words take the colour of the band they sit on */
 .pcl-bg-sage .pcl-subtitle-on-light,.pcl-bg-sage .display-title{--accent:var(--pcl-secondary-cedar-1)}
 .pcl-bg-sage .pcl-subtitle-on-light{color:var(--pcl-secondary-cedar-1)}
@@ -615,6 +626,14 @@ a{color:inherit}
 .pill[aria-pressed=true]{background-color:var(--pcl-secondary-harbour-1);border-color:var(--pcl-secondary-harbour-1)}
 .pcl-bg-blossom .feature{background-color:var(--pcl-primary-light-1)}
 .pcl-bg-blossom .pill,.pcl-bg-sage .pill{background-color:color-mix(in srgb, var(--pcl-primary-light-1) 60%, transparent)}
+
+
+/* ---------- Sub pages ---------- */
+.page-hero-band .hero-panel{background-color:var(--pcl-primary-light-1);box-shadow:var(--pcl-shadow-m)}
+.page-hero-band .photo-badge{box-shadow:var(--pcl-shadow-s)}
+.agent-hero-card{padding:var(--pcl-size-48);background-color:var(--pcl-primary-light-1);border-radius:var(--pcl-radius-m);box-shadow:var(--pcl-shadow-m)}
+.office-section{padding-bottom:calc(var(--pcl-size-48) + var(--pcl-size-80))}
+.stats,.pcl-bg-harbour .stats{border-top:0;border-bottom:0}
 
 @media (max-width:75rem){
   /* Mobile menu: a full-height drawer that slides in from the right */
@@ -691,6 +710,7 @@ a{color:inherit}
   .feature-body{padding:var(--pcl-size-24)}
   .office-card,.valuation-card{padding:var(--pcl-size-24)}
   .form-step-fields{grid-template-columns:minmax(0,1fr)}
+  .agent-hero-card{padding:var(--pcl-size-24)}
   .hero-panel .display-title.pcl-title-1{font-size:clamp(1.6rem, 7vw, 2.4rem)}
   .display-title.pcl-title-2{font-size:clamp(1.8rem, 8vw, 2.6rem)}
   .scale-row{grid-template-columns:minmax(0,1fr)}

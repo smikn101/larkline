@@ -25,6 +25,7 @@ $all      = __( 'All', 'larkline-estates' );
 		null,
 		array(
 			'prefix'   => 'homes.hero.',
+			'band'     => 'pcl-bg-harbour has-grid',
 			'position' => '50% 62%',
 			'defaults' => array(
 				'caption'  => 'The West End',

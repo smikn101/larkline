@@ -32,12 +32,12 @@ while ( have_posts() ) :
 	}
 	?>
 <main id="main">
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-64">
+	<section class="pcl-bg-cedar has-houses pcl-boxed-l pcl-pad-tb-64">
 		<div class="agent-hero pcl-gap-40">
 			<?php larkline_post_region_open( $a['id'], 'featured_image', '', 'agent-hero-photo' ); ?>
 				<?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high' ) ); ?>
 			<?php larkline_region_close(); ?>
-			<div class="pcl-flex-column pcl-gap-24 pcl-flex-justify-center">
+			<div class="agent-hero-card pcl-flex-column pcl-gap-24 pcl-flex-justify-center">
 				<p class="pcl-body-s">
 					<?php
 					larkline_button(
@@ -68,7 +68,7 @@ while ( have_posts() ) :
 					<?php larkline_post_region_open( $a['id'], 'name:agent_neighbourhoods[]' ); ?>
 						<div class="pills">
 							<?php foreach ( $a['hoods'] as $hood ) : ?>
-								<a class="pill" href="<?php echo esc_url( larkline_hood_url( $hood ) ); ?>"><?php echo esc_html( $hood->name ); ?></a>
+								<a class="pill <?php echo esc_attr( larkline_hood_class( $hood->slug ) ); ?>" href="<?php echo esc_url( larkline_hood_url( $hood ) ); ?>"><?php echo esc_html( $hood->name ); ?></a>
 							<?php endforeach; ?>
 						</div>
 					<?php larkline_region_close(); ?>

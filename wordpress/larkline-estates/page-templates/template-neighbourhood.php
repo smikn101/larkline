@@ -36,6 +36,7 @@ $homes    = $term ? larkline_listings(
 		null,
 		array(
 			'post_id'     => $page_id,
+			'band'        => 'hood-band has-grid',
 			'subtitle_id' => 'guide.hero.subtitle',
 			'coords_id'   => 'global.coords.' . get_post_field( 'post_name', $page_id ),
 			'coords'      => larkline_hood_coords( get_post_field( 'post_name', $page_id ) ),
@@ -135,7 +136,7 @@ $homes    = $term ? larkline_listings(
 			<div class="pills">
 				<?php foreach ( $agent['hoods'] as $hood ) : ?>
 					<?php if ( ! $term || $hood->term_id !== $term->term_id ) : ?>
-						<a class="pill" href="<?php echo esc_url( larkline_hood_url( $hood ) ); ?>"><?php echo esc_html( $hood->name ); ?></a>
+						<a class="pill <?php echo esc_attr( larkline_hood_class( $hood->slug ) ); ?>" href="<?php echo esc_url( larkline_hood_url( $hood ) ); ?>"><?php echo esc_html( $hood->name ); ?></a>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</div>

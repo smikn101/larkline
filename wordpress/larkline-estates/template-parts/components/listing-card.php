@@ -42,7 +42,7 @@ if ( $args['archive'] ) {
 	);
 }
 ?>
-<a class="<?php echo $feature ? 'feature' : 'listing'; ?>" href="<?php echo esc_url( $l['url'] ); ?>"<?php echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>>
+<a class="<?php echo $feature ? 'feature' : 'listing'; ?><?php echo $l['hood'] ? ' ' . esc_attr( larkline_hood_class( $l['hood']->slug ) ) : ''; ?>" href="<?php echo esc_url( $l['url'] ); ?>"<?php echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>>
 	<div class="<?php echo $feature ? 'feature-photo' : 'photo'; ?>">
 		<?php
 		larkline_post_region_open( $l['id'], 'featured_image' );
