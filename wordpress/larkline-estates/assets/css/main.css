@@ -628,7 +628,7 @@ a{color:inherit}
 .page-hero-band .hero-panel .display-title,.agent-hero-card .display-title{--accent:var(--pcl-primary-brand-2)}
 .page-hero-band .photo-badge{box-shadow:var(--pcl-shadow-s)}
 .agent-hero-card{padding:var(--pcl-size-48);background-color:var(--pcl-primary-light-1);border-radius:var(--pcl-radius-m);box-shadow:var(--pcl-shadow-m)}
-.office-section{padding-bottom:calc(var(--pcl-size-48) + var(--pcl-size-80))}
+.office-section{padding-top:var(--pcl-size-80);padding-bottom:calc(var(--pcl-size-48) + var(--pcl-size-80))}
 .stats,.pcl-bg-harbour .stats{border-top:0;border-bottom:0}
 
 @media (max-width:75rem){
