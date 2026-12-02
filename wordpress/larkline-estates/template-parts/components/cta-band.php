@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $args  = wp_parse_args( $args, array( 'prefix' => '', 'scope' => '', 'defaults' => array(), 'image_post' => 0 ) );
-$d     = wp_parse_args( $args['defaults'], array( 'subtitle' => '', 'title' => '', 'intro' => '', 'button' => 'Request a free valuation', 'image' => 0 ) );
+$d     = wp_parse_args( $args['defaults'], array( 'subtitle' => '', 'title' => '', 'accent' => 'worth', 'intro' => '', 'button' => 'Request a free valuation', 'image' => 0 ) );
 $scope = $args['scope'] ? array( 'scope' => $args['scope'] ) : array();
 $p     = $args['prefix'];
 ?>
@@ -33,7 +33,8 @@ $p     = $args['prefix'];
 		?>
 	</div>
 	<p class="pcl-sub-title pcl-subtitle-on-dark"><?php larkline_text( $p . 'subtitle', array_merge( $scope, array( 'label' => 'Band label', 'default' => $d['subtitle'] ) ) ); ?></p>
-	<h2 class="pcl-title-2 pcl-heading-on-dark reveal-words on-scroll"><?php larkline_text( $p . 'title', array_merge( $scope, array( 'label' => 'Band heading', 'default' => $d['title'], 'max_length' => 90 ) ) ); ?></h2>
+	<h2 class="display-title pcl-title-2 pcl-heading-on-dark reveal-words on-scroll"><?php larkline_text( $p . 'title', array_merge( $scope, array( 'label' => 'Band heading', 'default' => $d['title'], 'max_length' => 90 ) ) ); ?></h2>
+	<?php larkline_accent( $p . 'accent', $d['accent'], $scope ); ?>
 	<?php larkline_richtext( $p . 'intro', array_merge( $scope, array( 'label' => 'Band text', 'default' => $d['intro'], 'class' => 'pcl-body-l pcl-body-on-dark' ) ) ); ?>
 	<div class="btn-row">
 		<?php

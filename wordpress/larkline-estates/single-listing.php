@@ -64,7 +64,7 @@ while ( have_posts() ) :
 						<span class="<?php echo esc_attr( larkline_status_class( $l['status'] ) ); ?>"><?php echo esc_html( $l['status'] ); ?></span>
 					<?php larkline_region_close(); ?>
 					<?php larkline_post_region_open( get_the_ID(), 'title' ); ?>
-						<h1 class="pcl-title-1 pcl-heading-on-light reveal-words"><?php the_title(); ?></h1>
+						<h1 class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php the_title(); ?></h1>
 					<?php larkline_region_close(); ?>
 					<?php larkline_post_region_open( get_the_ID(), 'name:listing_cross_streets,name:listing_neighbourhood' ); ?>
 						<p class="pcl-body-m pcl-detail-on-light"><?php echo esc_html( $l['cross'] . ( $l['hood'] ? ', ' . $l['hood']->name : '' ) ); ?></p>
@@ -127,14 +127,15 @@ while ( have_posts() ) :
 	</section>
 
 	<?php if ( $guide ) : ?>
-	<section class="pcl-bg-light-2 pcl-boxed-l pcl-pad-tb-96">
+	<section class="hood-tint <?php echo esc_attr( $l['hood'] ? larkline_hood_class( $l['hood']->slug ) : '' ); ?> pcl-boxed-l pcl-pad-tb-96">
 		<div class="hood pcl-gap-40">
 			<?php larkline_post_region_open( $guide->ID, 'featured_image', '', 'hood-photo' ); ?>
 				<?php echo get_the_post_thumbnail( $guide->ID, 'large', array( 'loading' => 'lazy' ) ); ?>
 			<?php larkline_region_close(); ?>
 			<div class="pcl-flex-column pcl-gap-16">
 				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'listing.hood.subtitle', array( 'label' => 'Neighbourhood label', 'default' => 'The neighbourhood' ) ); ?></p>
-				<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.hood.title_prefix', array( 'label' => 'Word before the neighbourhood name', 'default' => 'Living in' ) ); ?> <?php echo esc_html( get_the_title( $guide ) ); ?></h2>
+				<h2 class="display-title pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.hood.title_prefix', array( 'label' => 'Word before the neighbourhood name', 'default' => 'Living in' ) ); ?> <?php echo esc_html( get_the_title( $guide ) ); ?></h2>
+				<?php larkline_accent_word( get_the_title( $guide ) ); ?>
 				<?php if ( has_excerpt( $guide->ID ) ) : ?>
 					<?php larkline_post_region_open( $guide->ID, 'excerpt' ); ?>
 						<p class="pcl-body-l pcl-body-on-light"><?php echo esc_html( get_the_excerpt( $guide ) ); ?></p>
@@ -147,10 +148,11 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php if ( $more ) : ?>
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
+	<section class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-column pcl-gap-12">
 			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'listing.more.subtitle', array( 'label' => 'More properties label', 'default' => 'Same agent' ) ); ?></p>
-			<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.more.title', array( 'label' => 'Words before the agent name', 'default' => 'More properties with' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></h2>
+			<h2 class="display-title pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.more.title', array( 'label' => 'Words before the agent name', 'default' => 'More properties with' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></h2>
+			<?php larkline_accent_word( $agent['first'] ); ?>
 		</div>
 		<div class="grid-3 pcl-gap-32">
 			<?php

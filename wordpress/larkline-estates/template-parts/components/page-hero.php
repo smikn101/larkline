@@ -26,7 +26,7 @@ $args = wp_parse_args(
 		'coords'    => '',      // Its first value.
 	)
 );
-$d     = wp_parse_args( $args['defaults'], array( 'caption' => '', 'subtitle' => '', 'title' => '', 'intro' => '', 'image' => 0 ) );
+$d     = wp_parse_args( $args['defaults'], array( 'caption' => '', 'subtitle' => '', 'title' => '', 'accent' => '', 'intro' => '', 'image' => 0 ) );
 $scope = $args['scope'] ? array( 'scope' => $args['scope'] ) : array();
 $p     = $args['prefix'];
 ?>
@@ -76,7 +76,7 @@ $p     = $args['prefix'];
 					<p class="pcl-sub-title pcl-subtitle-on-light"><?php echo $args['subtitle']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the caller. ?></p>
 				<?php endif; ?>
 				<?php larkline_post_region_open( $args['post_id'], 'title' ); ?>
-					<h1 class="pcl-title-1 pcl-heading-on-light reveal-words"><?php echo esc_html( get_the_title( $args['post_id'] ) ); ?></h1>
+					<h1 class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php echo esc_html( get_the_title( $args['post_id'] ) ); ?></h1>
 				<?php larkline_region_close(); ?>
 				<?php if ( has_excerpt( $args['post_id'] ) ) : ?>
 					<?php larkline_post_region_open( $args['post_id'], 'excerpt' ); ?>
@@ -85,7 +85,8 @@ $p     = $args['prefix'];
 				<?php endif; ?>
 			<?php else : ?>
 				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( $p . 'subtitle', array_merge( $scope, array( 'label' => 'Hero label', 'default' => $d['subtitle'] ) ) ); ?></p>
-				<h1 class="pcl-title-1 pcl-heading-on-light reveal-words"><?php larkline_text( $p . 'title', array_merge( $scope, array( 'label' => 'Hero heading', 'default' => $d['title'], 'max_length' => 90 ) ) ); ?></h1>
+				<h1 class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php larkline_text( $p . 'title', array_merge( $scope, array( 'label' => 'Hero heading', 'default' => $d['title'], 'max_length' => 90 ) ) ); ?></h1>
+				<?php if ( $d['accent'] ) { larkline_accent( $p . 'accent', $d['accent'], $scope ); } ?>
 				<?php
 				larkline_richtext(
 					$p . 'intro',

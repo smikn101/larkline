@@ -54,8 +54,9 @@ while ( have_posts() ) :
 	</article>
 
 	<?php if ( $agents ) : ?>
-	<section class="pcl-bg-light-2 pcl-boxed-s pcl-pad-tb-80 pcl-flex-column pcl-gap-24">
-		<h2 class="pcl-title-3 pcl-heading-on-light"><?php larkline_text( 'article.agents.title', array( 'label' => 'Agents heading', 'default' => 'Talk to the agent for each neighbourhood' ) ); ?></h2>
+	<section class="pcl-bg-blossom pcl-boxed-s pcl-pad-tb-80 pcl-flex-column pcl-gap-24">
+		<h2 class="display-title pcl-title-3 pcl-heading-on-light"><?php larkline_text( 'article.agents.title', array( 'label' => 'Agents heading', 'default' => 'Talk to the agent for each neighbourhood' ) ); ?></h2>
+		<?php larkline_accent( 'article.agents.accent', 'each' ); ?>
 		<div class="grid-2 pcl-gap-16">
 			<?php
 			foreach ( $agents as $agent ) {
@@ -74,7 +75,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php if ( $related ) : ?>
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
+	<section class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<?php
 		get_template_part(
 			'template-parts/components/section-head',

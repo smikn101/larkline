@@ -35,7 +35,8 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 		</figure>
 		<div class="hero-panel">
 			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'home.hero.subtitle', array( 'label' => 'Hero label', 'default' => 'Larkline Estates, Vancouver' ) ); ?></p>
-			<h1 class="pcl-title-1 pcl-heading-on-light reveal-words"><?php larkline_text( 'home.hero.title', array( 'label' => 'Hero heading', 'default' => 'One agent, from the first coffee to the closing.', 'max_length' => 80 ) ); ?></h1>
+			<h1 class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php larkline_text( 'home.hero.title', array( 'label' => 'Hero heading', 'default' => 'One agent, from the first coffee to the closing.', 'max_length' => 80 ) ); ?></h1>
+			<?php larkline_accent( 'home.hero.accent', 'first' ); ?>
 			<?php
 			larkline_richtext(
 				'home.hero.intro',
@@ -127,7 +128,8 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 		</div>
 		<div class="office-card rise-in">
 			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'home.office.subtitle', array( 'label' => 'Office label', 'default' => 'Small on purpose' ) ); ?></p>
-			<h2 class="pcl-title-3 pcl-heading-on-light"><?php larkline_text( 'home.office.title', array( 'label' => 'Office heading', 'default' => 'Clients should not be passed around.' ) ); ?></h2>
+			<h2 class="display-title pcl-title-3 pcl-heading-on-light"><?php larkline_text( 'home.office.title', array( 'label' => 'Office heading', 'default' => 'Clients should not be passed around.' ) ); ?></h2>
+			<?php larkline_accent( 'home.office.accent', 'passed' ); ?>
 			<?php
 			larkline_richtext(
 				'home.office.text',
@@ -192,7 +194,7 @@ if ( $home_listings ) :
 
 <?php $guides = larkline_guides(); ?>
 <?php if ( $guides ) : ?>
-<section id="streets" class="streets-pin pcl-bg-harbour has-pattern" data-pin>
+<section id="streets" class="streets-pin pcl-bg-harbour has-grid" data-pin>
 	<div class="streets-sticky pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<?php
 		ob_start();
@@ -279,7 +281,7 @@ if ( $home_listings ) :
 
 <?php $agents = larkline_agents(); ?>
 <?php if ( $agents ) : ?>
-<section id="team" class="pcl-bg-cedar has-pattern pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
+<section id="team" class="pcl-bg-cedar pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
 	<?php
 	get_template_part(
 		'template-parts/components/section-head',
@@ -310,7 +312,7 @@ if ( $home_listings ) :
 $latest = get_posts( array( 'posts_per_page' => 3 ) );
 if ( $latest ) :
 	?>
-<section id="journal" class="pcl-bg-sage heading-overlap pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
+<section id="journal" class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-128 pcl-flex-column pcl-gap-40">
 	<?php
 	get_template_part(
 		'template-parts/components/section-head',

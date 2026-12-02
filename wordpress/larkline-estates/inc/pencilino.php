@@ -215,3 +215,28 @@ function larkline_region_close() {
 function larkline_post_region_open( $post_id, $field, $label = '', $class = '' ) {
 	larkline_region_open( 'wordpress', (string) get_edit_post_link( $post_id, 'raw' ), $field, $label, $class );
 }
+
+/**
+ * The word of a display heading that is set in italics, as its own small field.
+ * It sits hidden right after the heading; the theme script finds the word in the heading.
+ *
+ * @param string $id      Field ID.
+ * @param string $default First value.
+ * @param array  $args    Extra field arguments, such as scope.
+ */
+function larkline_accent( $id, $default, $args = array() ) {
+	echo '<span class="pencil-reveal" data-accent hidden>';
+	larkline_text( $id, array_merge( $args, array( 'label' => 'Word of the heading in italics', 'default' => $default, 'max_length' => 30 ) ) );
+	echo '</span>';
+}
+
+/**
+ * An italic word that comes from the content itself, such as an agent or neighbourhood name.
+ *
+ * @param string $word The word.
+ */
+function larkline_accent_word( $word ) {
+	if ( '' !== trim( (string) $word ) ) {
+		echo '<span data-accent hidden>' . esc_html( $word ) . '</span>';
+	}
+}

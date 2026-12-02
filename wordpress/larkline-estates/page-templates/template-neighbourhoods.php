@@ -34,6 +34,7 @@ if ( taxonomy_exists( 'neighbourhood' ) ) {
 				'caption'  => 'Hamilton Street, Yaletown',
 				'subtitle' => 'Neighbourhoods',
 				'title'    => 'Choose the street, then the home.',
+				'accent'   => 'street,',
 				'intro'    => 'Each of our agents covers three neighbourhoods and knows them street by street. Start with the one that fits the way you live.',
 				'image'    => larkline_media( 'yaletown' ),
 			),
@@ -42,7 +43,7 @@ if ( taxonomy_exists( 'neighbourhood' ) ) {
 	?>
 
 	<?php if ( $guides ) : ?>
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-40">
+	<section class="pcl-bg-harbour pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-40">
 		<?php
 		get_template_part(
 			'template-parts/components/section-head',
@@ -52,6 +53,7 @@ if ( taxonomy_exists( 'neighbourhood' ) ) {
 				'subtitle' => 'Neighbourhood guides',
 				'title'    => 'What it is like to live there',
 				'accent'   => 'live',
+				'tone'     => 'dark',
 			)
 		);
 		?>
@@ -67,9 +69,10 @@ if ( taxonomy_exists( 'neighbourhood' ) ) {
 	<?php get_template_part( 'template-parts/components/name-strip' ); ?>
 
 	<?php if ( $other_hoods ) : ?>
-	<section class="pcl-bg-light-2 pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-24">
+	<section class="pcl-bg-blossom pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-24">
 		<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'streets.more.subtitle', array( 'label' => 'More neighbourhoods label', 'default' => 'Also covered' ) ); ?></p>
-		<h2 class="pcl-title-3 pcl-heading-on-light"><?php larkline_text( 'streets.more.title', array( 'label' => 'More neighbourhoods heading', 'default' => 'We also sell properties in these neighbourhoods' ) ); ?></h2>
+		<h2 class="display-title pcl-title-3 pcl-heading-on-light"><?php larkline_text( 'streets.more.title', array( 'label' => 'More neighbourhoods heading', 'default' => 'We also sell properties in these neighbourhoods' ) ); ?></h2>
+		<?php larkline_accent( 'streets.more.accent', 'also' ); ?>
 		<?php larkline_region_open( 'wordpress', admin_url( 'edit-tags.php?taxonomy=neighbourhood&post_type=listing' ), 'name:name', __( 'Neighbourhoods are managed under Listings', 'larkline-estates' ) ); ?>
 			<div class="pills">
 				<?php foreach ( $other_hoods as $term ) : ?>

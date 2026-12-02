@@ -84,11 +84,12 @@ $homes    = $term ? larkline_listings(
 		</div>
 	</section>
 
-	<section class="pcl-bg-light-2 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
+	<section class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-row pcl-flex-justify-between pcl-flex-align-end pcl-flex-wrap pcl-gap-20">
 			<div class="pcl-flex-column pcl-gap-12">
 				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'guide.homes_list.subtitle', array_merge( $scope, array( 'label' => 'Homes section label', 'default' => 'Properties in ' . $name ) ) ); ?></p>
-				<h2 class="pcl-title-2 pcl-heading-on-light reveal-words on-scroll"><?php larkline_text( 'guide.homes_list.title', array_merge( $scope, array( 'label' => 'Homes section heading', 'default' => 'What we are selling in ' . $name ) ) ); ?></h2>
+				<h2 class="display-title pcl-title-2 pcl-heading-on-light reveal-words on-scroll"><?php larkline_text( 'guide.homes_list.title', array_merge( $scope, array( 'label' => 'Homes section heading', 'default' => 'What we are selling in ' . $name ) ) ); ?></h2>
+				<?php larkline_accent_word( $name ); ?>
 			</div>
 			<?php if ( $term ) : ?>
 				<?php
@@ -126,9 +127,10 @@ $homes    = $term ? larkline_listings(
 	</section>
 
 	<?php if ( $agent && count( $agent['hoods'] ) > 1 ) : ?>
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-20">
+	<section class="pcl-bg-blossom pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-20">
 		<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'guide.nearby.subtitle', array( 'label' => 'Nearby label', 'default' => 'Nearby' ) ); ?></p>
-		<h2 class="pcl-title-3 pcl-heading-on-light"><?php echo esc_html( $agent['first'] ); ?> <?php larkline_text( 'guide.nearby.title', array( 'label' => 'Words after the agent name', 'default' => 'also covers' ) ); ?></h2>
+		<h2 class="display-title pcl-title-3 pcl-heading-on-light"><?php echo esc_html( $agent['first'] ); ?> <?php larkline_text( 'guide.nearby.title', array( 'label' => 'Words after the agent name', 'default' => 'also covers' ) ); ?></h2>
+		<?php larkline_accent_word( $agent['first'] ); ?>
 		<?php larkline_post_region_open( $agent['id'], 'name:agent_neighbourhoods[]' ); ?>
 			<div class="pills">
 				<?php foreach ( $agent['hoods'] as $hood ) : ?>

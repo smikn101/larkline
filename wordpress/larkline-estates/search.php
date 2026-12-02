@@ -13,7 +13,7 @@ get_header();
 	<section class="pcl-bg-light-1 pcl-boxed-m pcl-pad-tb-80 pcl-flex-column pcl-gap-32">
 		<div class="pcl-flex-column pcl-gap-12">
 			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'search.subtitle', array( 'label' => 'Search label', 'default' => 'Search' ) ); ?></p>
-			<h1 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'search.title', array( 'label' => 'Search heading', 'default' => 'Results for' ) ); ?> &ldquo;<?php echo esc_html( get_search_query() ); ?>&rdquo;</h1>
+			<h1 class="display-title pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'search.title', array( 'label' => 'Search heading', 'default' => 'Results for' ) ); ?> &ldquo;<?php echo esc_html( get_search_query() ); ?>&rdquo;</h1>
 		</div>
 		<?php get_search_form(); ?>
 		<?php if ( have_posts() ) : ?>

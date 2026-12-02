@@ -30,6 +30,7 @@ $all      = __( 'All', 'larkline-estates' );
 				'caption'  => 'The West End',
 				'subtitle' => 'Properties',
 				'title'    => 'Every property we sell, with the agent who knows the street.',
+				'accent'   => 'knows',
 				'intro'    => 'Twelve properties across Vancouver, for sale and recently sold. Each one has a single agent you can call directly.',
 				'image'    => larkline_media( 'west_end' ),
 			),
@@ -37,7 +38,7 @@ $all      = __( 'All', 'larkline-estates' );
 	);
 	?>
 
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-32 pcl-flex-column pcl-gap-24" aria-label="<?php esc_attr_e( 'Filter properties', 'larkline-estates' ); ?>">
+	<section class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-32 pcl-flex-column pcl-gap-24" aria-label="<?php esc_attr_e( 'Filter properties', 'larkline-estates' ); ?>">
 		<div class="filters pcl-gap-16">
 			<label class="field">
 				<?php larkline_text( 'homes.filters.hood_label', array( 'label' => 'Neighbourhood filter label', 'default' => 'Neighbourhood' ) ); ?>
@@ -143,6 +144,7 @@ $all      = __( 'All', 'larkline-estates' );
 			'defaults' => array(
 				'subtitle' => 'Selling instead?',
 				'title'    => 'Own a home in one of these neighbourhoods?',
+				'accent'   => 'home',
 				'intro'    => 'Tell us about it in three short steps. The agent who sells on your street will call you back.',
 				'image'    => larkline_media( 'gastown' ),
 			),

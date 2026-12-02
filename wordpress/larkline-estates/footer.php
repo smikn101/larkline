@@ -10,11 +10,11 @@ defined( 'ABSPATH' ) || exit;
 </div><!-- .curtain -->
 <footer class="site-footer pcl-bg-dark-1 pcl-body-on-dark">
 	<div class="footer-inner pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-40">
-		<div class="north-shore" aria-hidden="true"></div>
 		<div class="footer-top pcl-gap-40">
 			<div class="pcl-flex-column pcl-gap-16">
 				<p class="pcl-sub-title pcl-subtitle-on-dark"><?php larkline_text( 'global.footer.subtitle', array( 'label' => 'Footer label', 'default' => 'Larkline Estates' ) ); ?></p>
-				<p class="pcl-title-2 pcl-heading-on-dark pcl-use-heading-font"><?php larkline_text( 'global.footer.title', array( 'label' => 'Footer heading', 'default' => 'One agent, from the first coffee to the closing.' ) ); ?></p>
+				<p class="display-title pcl-title-2 pcl-heading-on-dark pcl-use-heading-font"><?php larkline_text( 'global.footer.title', array( 'label' => 'Footer heading', 'default' => 'One agent, from the first coffee to the closing.' ) ); ?></p>
+				<?php larkline_accent( 'global.footer.accent', 'first' ); ?>
 			</div>
 			<div class="pcl-flex-column pcl-gap-20 pcl-flex-align-start">
 				<?php

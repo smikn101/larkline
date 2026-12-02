@@ -21,10 +21,9 @@
 
   /* ---------- Display headings: one word in italics ----------
      The word comes from its own field next to the heading (data-accent), so editors choose it. */
-  var wrapAccent = function (group) {
-    var src = group.querySelector('[data-accent]');
-    var heading = group.querySelector('.display-title');
-    var word = src ? src.textContent.trim() : '';
+  var wrapAccent = function (src) {
+    var heading = src.parentElement ? src.parentElement.querySelector('.display-title') : null;
+    var word = src.textContent.trim();
     if (!heading || !word || heading.querySelector('.accent-word')) { return; }
     var walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
     var lower = word.toLowerCase();
@@ -55,7 +54,7 @@
       parent.normalize();
     });
   };
-  if (!isEditing()) { document.querySelectorAll('[data-accent-group]').forEach(wrapAccent); }
+  if (!isEditing()) { document.querySelectorAll('[data-accent]').forEach(wrapAccent); }
 
   /* ---------- Words that rise in ---------- */
   /* Only the text is wrapped, word by word, inside the elements that are already there,

@@ -57,7 +57,7 @@ while ( have_posts() ) :
 					<p class="pcl-sub-title pcl-subtitle-on-light"><?php echo esc_html( $a['role'] ); ?></p>
 				<?php larkline_region_close(); ?>
 				<?php larkline_post_region_open( $a['id'], 'title' ); ?>
-					<h1 class="pcl-title-1 pcl-heading-on-light reveal-words"><?php the_title(); ?></h1>
+					<h1 class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php the_title(); ?></h1>
 				<?php larkline_region_close(); ?>
 				<?php if ( $a['line'] ) : ?>
 					<?php larkline_post_region_open( $a['id'], 'name:agent_line' ); ?>
@@ -95,10 +95,11 @@ while ( have_posts() ) :
 	</section>
 
 	<?php if ( $a['hoods'] ) : ?>
-	<section class="pcl-bg-light-2 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
+	<section class="pcl-bg-harbour pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-column pcl-gap-12">
-			<p class="pcl-sub-title pcl-subtitle-on-light"><?php echo esc_html( $a['first'] ); ?> <?php larkline_text( 'agent.streets.subtitle', array( 'label' => 'Words after the agent name', 'default' => 'knows these streets' ) ); ?></p>
-			<h2 class="pcl-title-2 pcl-heading-on-light reveal-words on-scroll"><?php larkline_text( 'agent.streets.title', array( 'label' => 'Streets heading', 'default' => 'The neighbourhoods I know best' ) ); ?></h2>
+			<p class="pcl-sub-title pcl-subtitle-on-dark"><?php echo esc_html( $a['first'] ); ?> <?php larkline_text( 'agent.streets.subtitle', array( 'label' => 'Words after the agent name', 'default' => 'knows these streets' ) ); ?></p>
+			<h2 class="display-title pcl-title-2 pcl-heading-on-dark reveal-words on-scroll"><?php larkline_text( 'agent.streets.title', array( 'label' => 'Streets heading', 'default' => 'The neighbourhoods I know best' ) ); ?></h2>
+			<?php larkline_accent( 'agent.streets.accent', 'know' ); ?>
 		</div>
 		<div class="tile-grid pcl-gap-24">
 			<?php
@@ -116,11 +117,12 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php if ( $homes ) : ?>
-	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
+	<section class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-row pcl-flex-justify-between pcl-flex-align-end pcl-flex-wrap pcl-gap-20">
 			<div class="pcl-flex-column pcl-gap-12">
 				<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'agent.homes.subtitle', array( 'label' => 'Homes label', 'default' => 'Properties' ) ); ?></p>
-				<h2 class="pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'agent.homes.title', array( 'label' => 'Words before the agent name', 'default' => 'Properties with' ) ); ?> <?php echo esc_html( $a['first'] ); ?></h2>
+				<h2 class="display-title pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'agent.homes.title', array( 'label' => 'Words before the agent name', 'default' => 'Properties with' ) ); ?> <?php echo esc_html( $a['first'] ); ?></h2>
+				<?php larkline_accent_word( $a['first'] ); ?>
 			</div>
 			<a class="pcl-text-link pcl-link-on-light arrow" href="<?php echo esc_url( add_query_arg( 'agent', get_post_field( 'post_name', $a['id'] ), larkline_page_url( 'properties' ) ) ); ?>"><?php larkline_text( 'agent.homes.link', array( 'label' => 'All homes link', 'default' => 'See them on the properties page' ) ); ?></a>
 		</div>

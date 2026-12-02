@@ -13,7 +13,7 @@ get_header();
 	<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-column pcl-gap-12">
 			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'archive.subtitle', array( 'label' => 'Archive label', 'default' => 'Journal' ) ); ?></p>
-			<h1 class="pcl-title-1 pcl-heading-on-light"><?php echo esc_html( wp_strip_all_tags( get_the_archive_title() ) ); ?></h1>
+			<h1 class="display-title pcl-title-1 pcl-heading-on-light"><?php echo esc_html( wp_strip_all_tags( get_the_archive_title() ) ); ?></h1>
 		</div>
 		<?php if ( have_posts() ) : ?>
 			<div class="grid-2 pcl-gap-40">

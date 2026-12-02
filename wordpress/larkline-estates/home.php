@@ -21,6 +21,7 @@ get_header();
 				'caption'  => 'Strathcona',
 				'subtitle' => 'Journal',
 				'title'    => 'Advice from agents who live here.',
+				'accent'   => 'live',
 				'intro'    => 'Notes on buying, selling and choosing a neighbourhood, written by the people who walk these streets every week.',
 				'image'    => larkline_media( 'strathcona' ),
 			),
@@ -48,7 +49,7 @@ get_header();
 			</section>
 		<?php endif; ?>
 		<?php if ( $rest ) : ?>
-			<section class="pcl-bg-light-1 pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-40">
+			<section class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-80 pcl-flex-column pcl-gap-40">
 				<h2 class="visually-hidden"><?php larkline_text( 'journal.list.heading', array( 'label' => 'Heading for screen readers above the list', 'default' => 'More articles' ) ); ?></h2>
 				<div class="grid-2 pcl-gap-40">
 					<?php
