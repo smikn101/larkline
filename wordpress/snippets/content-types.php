@@ -266,7 +266,7 @@ function larkline_site_listing_box( $post ) {
 		</fieldset>
 		<fieldset class="lk-group">
 			<legend>Where it shows</legend>
-			<div class="lk-row" style="--cols:auto auto">
+			<div class="lk-row" style="--cols:max-content max-content">
 				<label class="lk-check"><input type="checkbox" name="listing_featured" value="1"<?php checked( $m( 'listing_featured' ) ); ?>> Featured (large card)</label>
 				<label class="lk-check"><input type="checkbox" name="listing_on_home" value="1"<?php checked( $m( 'listing_on_home' ) ); ?>> Show on the homepage</label>
 			</div>
@@ -324,8 +324,9 @@ function larkline_site_field_styles() {
 	<style>
 	.lk-fields{container-type:inline-size;display:flex;flex-direction:column;gap:16px;margin:4px 0}
 	.lk-group{margin:0;padding:0;border:0;min-width:0}
-	.lk-group legend{padding:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646970}
-	.lk-group + .lk-group{padding-top:16px;border-top:1px solid #f0f0f1}
+	.lk-group legend{float:left;width:100%;padding:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646970}
+	.lk-group + .lk-group{padding-top:14px;border-top:1px solid #f0f0f1}
+	.lk-group > legend + *{clear:both}
 	.lk-row{display:grid;grid-template-columns:var(--cols,1fr);gap:12px 20px;align-items:start}
 	.lk-row + .lk-row{margin-top:12px}
 	.lk-field{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -333,10 +334,11 @@ function larkline_site_field_styles() {
 	.lk-field input[type=text],.lk-field input[type=number],.lk-field input[type=tel],.lk-field input[type=email],.lk-field select,.lk-field textarea{width:100%;max-width:none;margin:0}
 	.lk-field--button{align-self:start;padding-top:22px}
 	.lk-hint{font-size:12px;color:#646970}
-	.lk-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:6px 16px}
+	.lk-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:6px 16px}
 	.lk-check{display:flex;align-items:center;gap:6px}
 	@container (max-width:36rem){
 		.lk-row{grid-template-columns:minmax(0,1fr)}
+		.lk-row[style*="max-content"]{grid-template-columns:max-content}
 		.lk-field--button{padding-top:0}
 	}
 	</style>
