@@ -101,7 +101,7 @@
     var show = function () { header.classList.remove('is-hidden'); };
     var updateHeader = function () {
       var y = window.scrollY;
-      header.classList.toggle('is-tinted', y > 40);
+      header.classList.toggle('is-tinted', y > 0);
       var locked = y < 100 || (menu && menu.checked) || header.matches(':focus-within');
       var delta = y - lastY;
       if (locked) { show(); lastY = y; }

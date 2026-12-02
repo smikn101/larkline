@@ -550,12 +550,6 @@ a{color:inherit}
 .prose ul > li::before{content:"";position:absolute;left:0;top:0.32em;width:0.7em;height:0.95em;background-color:var(--pcl-primary-brand-1);-webkit-mask:url("../img/larkline-house.svg") center / contain no-repeat;mask:url("../img/larkline-house.svg") center / contain no-repeat}
 .feature-body > .pcl-sub-title::before,.agent-promo .pcl-sub-title::before{content:"";display:inline-block;width:0.75em;height:1em;margin-right:0.5em;vertical-align:-0.12em;background-color:currentColor;-webkit-mask:url("../img/larkline-house.svg") center / contain no-repeat;mask:url("../img/larkline-house.svg") center / contain no-repeat}
 
-/* Gable-topped portraits, like the houses in the logo */
-.agent-hero-photo{clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%);border-radius:0}
-.agent-hero-photo img{border-radius:0}
-.agent-hero-photo{animation-name:gable-in}
-@keyframes gable-in{from{clip-path:polygon(0 100%,50% 100%,100% 100%,100% 100%,0 100%)}to{clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%)}}
-
 /* Display headings: capitals, with one word in italic serif */
 .display-title{text-transform:uppercase;letter-spacing:0.01em;line-height:1.02}
 .display-title .accent-word{font-style:italic;text-transform:none;letter-spacing:0;color:var(--accent, var(--pcl-primary-brand-2))}
