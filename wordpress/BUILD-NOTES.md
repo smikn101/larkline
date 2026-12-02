@@ -1,0 +1,33 @@
+# Larkline Estates: WordPress build notes
+
+Site: https://sierrak5.sg-host.com/ (theme "Larkline Estates by Pencilino", framework prefix `pcl-`)
+Source: github.com/smikn101/larkline, folder `wordpress/` (theme, theme zip, snippets, media)
+
+## What lives where
+- Theme: layout, design and motion. Editable text and images go through Pencilino; every page also renders with Pencilino off.
+- Motion (assets/js/site.js) runs for visitors and logged-in editors, and pauses only while Pencilino edit mode is on (`pencil-selection-active` on `<html>`).
+- FluentSnippets (source in `wordpress/snippets/`):
+  - "Larkline: listings, agents and neighbourhoods" (post types, taxonomies, Agent role, own-listings filter, and the `larkline_fields_*` helpers the field snippets share). Listings live under /properties/.
+  - One snippet per field group. Each registers its meta (type, default, sanitize, auth, REST), draws its box first in the main column and saves only fields that were on screen: "Larkline: listing fields", "Larkline: agent fields" (also lists the agent's properties and guides), "Larkline: article fields", "Larkline: neighbourhood guide fields".
+  - "Larkline: fields admin style" (CSS, admin) and "Larkline: fields admin scripts" (JS, admin footer): the shared look, the sortable photo gallery and the searchable neighbourhood picker. The front end doesn't use them.
+  - "Larkline: valuation requests" (emails the agent for the chosen neighbourhood, adds a "Followed up" entry status).
+  - "Larkline: classic editor everywhere" (every post type uses the classic editor).
+  - "Larkline: business details" (its own admin menu item after Pages: office phone, email, street, city, postal code, map link in option `larkline_business`; shortcodes [larkline_phone], [larkline_email], [larkline_address]).
+- Field keys are unchanged from the first build (`listing_gallery` is still comma-separated attachment IDs), so no migration was needed.
+- The header, footer, Privacy Policy and the form's thank-you message all read the phone, email and address from Business details. In Pencilino they link to that page.
+- Fluent Forms (free): "Larkline valuation request" (ID in option `larkline_valuation_form`). The theme script turns each section break into a step. Step words are Pencilino fields under home.valuation.step_*.
+- Content: 4 agents (/team/), 12 listings (/properties/), 6 neighbourhood guides under /neighbourhoods/, Journal with 3 articles, Privacy Policy, private Brand guide page.
+
+## Brand layer
+- City colours: harbour (`--pcl-secondary-harbour-1/2`), cedar and sage (`--pcl-secondary-cedar-1/2`), blossom and rose (`--pcl-secondary-blossom-1/2`). Classes `pcl-bg-harbour`, `pcl-bg-harbour-2`, `pcl-bg-cedar`, `pcl-bg-sage`, `pcl-bg-blossom`, `pcl-bg-rose`.
+- Pale pink and pale green never sit next to each other.
+- Neighbourhood colours `--pcl-hood-{slug}` (Gastown brick, Yaletown plum, West End gold, Strathcona teal, Kitsilano pink, Mount Pleasant cobalt), applied with `hood-{slug}` on guide and listing bands, tiles, listing cards and neighbourhood pills.
+- Patterns: street grid (`has-grid`) and soft houses (`has-houses`), on the home page and the sub page hero bands. Large houses watermark in the footer.
+- Display headings: page and section titles in capitals with one italic word (its own Pencilino field `{section}.accent`, or a name). Card titles, quotes and article subheadings stay in sentence case.
+- City details: neighbourhood name strip, coordinates labels (`global.coords.*`).
+
+## Open items
+- Search engines are asked not to index the site until launch.
+- Stock photos are placeholders for the client's own photos.
+- Agent lines, listing descriptions and two articles are drafts for review.
+- No SEO plugin yet (it should use the share image). Email delivery may need SMTP.
