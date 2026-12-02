@@ -55,8 +55,8 @@ while ( have_posts() ) :
 	</article>
 
 	<?php if ( $agents ) : ?>
-	<section class="pcl-bg-blossom pcl-boxed-s pcl-pad-tb-80 pcl-flex-column pcl-gap-24">
-		<h2 class="display-title pcl-title-3 pcl-heading-on-light"><?php larkline_text( 'article.agents.title', array( 'label' => 'Agents heading', 'default' => 'Talk to the agent for each neighbourhood' ) ); ?></h2>
+	<section class="pcl-bg-cedar has-houses pcl-boxed-s pcl-pad-tb-80 pcl-flex-column pcl-gap-24">
+		<h2 class="display-title pcl-title-3 pcl-heading-on-dark"><?php larkline_text( 'article.agents.title', array( 'label' => 'Agents heading', 'default' => 'Talk to the agent for each neighbourhood' ) ); ?></h2>
 		<?php larkline_accent( 'article.agents.accent', 'each' ); ?>
 		<div class="grid-2 pcl-gap-16">
 			<?php

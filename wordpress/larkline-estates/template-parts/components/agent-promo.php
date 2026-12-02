@@ -25,7 +25,7 @@ $a = larkline_agent( $args['id'] );
 		<?php larkline_region_close(); ?>
 		<?php if ( $a['hoods'] ) : ?>
 			<?php larkline_post_region_open( $a['id'], 'name:agent_role,name:agent_neighbourhoods[]' ); ?>
-				<p class="pcl-body-s pcl-detail-on-dark"><?php echo esc_html( $a['role'] . ' · ' . implode( ', ', wp_list_pluck( $a['hoods'], 'name' ) ) ); ?></p>
+				<p class="pcl-body-s pcl-detail-on-dark"><span class="agent-role"><?php echo esc_html( $a['role'] ); ?></span><br><?php echo esc_html( implode( ', ', wp_list_pluck( $a['hoods'], 'name' ) ) ); ?></p>
 			<?php larkline_region_close(); ?>
 		<?php endif; ?>
 	</div>

@@ -148,7 +148,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php if ( $more ) : ?>
-	<section class="pcl-bg-sage pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
+	<section class="pcl-bg-light-1 has-houses pcl-boxed-l pcl-pad-tb-96 pcl-flex-column pcl-gap-40">
 		<div class="pcl-flex-column pcl-gap-12">
 			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'listing.more.subtitle', array( 'label' => 'More properties label', 'default' => 'Same agent' ) ); ?></p>
 			<h2 class="display-title pcl-title-2 pcl-heading-on-light"><?php larkline_text( 'listing.more.title', array( 'label' => 'Words before the agent name', 'default' => 'More properties with' ) ); ?> <?php echo esc_html( $agent['first'] ); ?></h2>

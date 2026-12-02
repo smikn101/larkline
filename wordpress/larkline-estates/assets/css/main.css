@@ -22,11 +22,11 @@
   --pcl-secondary-blossom-1: #f5dad4;
   --pcl-secondary-blossom-2: #d9737f;
   --pcl-hood-gastown: #b4540f;
-  --pcl-hood-yaletown: #66727a;
+  --pcl-hood-yaletown: #6b4a7a;
   --pcl-hood-west-end: #d49a2a;
   --pcl-hood-strathcona: #2f7a74;
   --pcl-hood-kitsilano: #d9737f;
-  --pcl-hood-mount-pleasant: #c7861b;
+  --pcl-hood-mount-pleasant: #3a5fa8;
   --pcl-size-0: 0rem;
   --pcl-size-4: 0.25rem;
   --pcl-size-8: 0.5rem;
@@ -536,8 +536,9 @@ a{color:inherit}
 .has-houses::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/pattern-houses-soft.svg") 0 0 / 260px 190px;opacity:0.035}
 .has-grid{position:relative;isolation:isolate}
 .has-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--band-grid, url("../img/pattern-grid-light.svg")) 0 0 / 240px 240px;opacity:0.07}
-.pcl-bg-blossom.has-grid,.pcl-bg-sage.has-grid{--band-grid:url("../img/pattern-grid-dark.svg")}
-.pcl-bg-blossom.has-houses::before,.pcl-bg-sage.has-houses::before{background-image:url("../img/pattern-houses-soft-dark.svg")}
+.pcl-bg-blossom.has-grid,.pcl-bg-sage.has-grid,.pcl-bg-light-1.has-grid{--band-grid:url("../img/pattern-grid-dark.svg")}
+.pcl-bg-light-1.has-grid::before{opacity:0.045}
+.pcl-bg-blossom.has-houses::before,.pcl-bg-sage.has-houses::before,.pcl-bg-light-1.has-houses::before{background-image:url("../img/pattern-houses-soft-dark.svg")}
 .pcl-bg-sage.has-pattern::before,.pcl-bg-blossom.has-pattern::before{background-image:url("../img/pattern-dark.svg");opacity:0.04}
 .site-footer{isolation:isolate}
 .site-footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("../img/larkline-houses.svg") right -3% bottom -9% / min(46rem, 62vw) auto no-repeat;opacity:0.05}
@@ -573,7 +574,7 @@ a{color:inherit}
 .hood-west-end{--hood:var(--pcl-hood-west-end);--hood-ink:var(--pcl-primary-dark-1);--band-grid:url("../img/pattern-grid-dark.svg")}
 .hood-strathcona{--hood:var(--pcl-hood-strathcona);--hood-ink:var(--pcl-primary-light-1)}
 .hood-kitsilano{--hood:var(--pcl-hood-kitsilano);--hood-ink:var(--pcl-primary-dark-1);--band-grid:url("../img/pattern-grid-dark.svg")}
-.hood-mount-pleasant{--hood:var(--pcl-hood-mount-pleasant);--hood-ink:var(--pcl-primary-dark-1);--band-grid:url("../img/pattern-grid-dark.svg")}
+.hood-mount-pleasant{--hood:var(--pcl-hood-mount-pleasant);--hood-ink:var(--pcl-primary-light-1)}
 /* A band in the neighbourhood's own colour */
 .hood-band{background-color:var(--hood, var(--pcl-secondary-harbour-2));color:var(--hood-ink, var(--pcl-primary-light-1))}
 .on-hood-link{color:var(--hood-ink, var(--pcl-primary-light-1))}
@@ -595,7 +596,6 @@ a{color:inherit}
 .name-strip-row li{display:flex;align-items:center;line-height:1;gap:var(--pcl-size-24);padding-right:var(--pcl-size-24);font-size:var(--pcl-body-size-l);font-style:italic;white-space:nowrap}
 .name-strip-row .house-mark{display:block;color:var(--pcl-secondary-blossom-1);font-size:0.55em;opacity:0.7;transform:translateY(-0.12em)}
 .name-strip-row li > span:first-child{padding-bottom:0.08em}
-.name-strip:hover .name-strip-track{animation-play-state:paused}
 @keyframes strip{to{transform:translateX(-50%)}}
 .pencil-selection-active .name-strip-track{animation:none}
 
@@ -629,6 +629,7 @@ a{color:inherit}
 
 
 /* ---------- Sub pages ---------- */
+.agent-role{font-weight:600}
 .page-hero-band .hero-panel{background-color:var(--pcl-primary-light-1);box-shadow:var(--pcl-shadow-m)}
 .page-hero-band .hero-panel .display-title,.agent-hero-card .display-title{--accent:var(--pcl-primary-brand-2)}
 .page-hero-band .photo-badge{box-shadow:var(--pcl-shadow-s)}
