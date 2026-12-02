@@ -1,7 +1,8 @@
 /**
  * Larkline: business details.
  *
- * One place for the office phone, email and address: Settings > Business details.
+ * One place for the office phone, email and address: Business details, in the
+ * admin menu straight after the content types.
  * The theme reads them from the larkline_business option, and these shortcodes put
  * them into pages and the form's thank-you message:
  * [larkline_phone], [larkline_email], [larkline_address]
@@ -51,7 +52,7 @@ function larkline_site_business_sanitize( $input ) {
 
 add_action( 'admin_menu', 'larkline_site_business_menu' );
 function larkline_site_business_menu() {
-	add_options_page( 'Business details', 'Business details', 'manage_options', 'larkline-business', 'larkline_site_business_page' );
+	add_menu_page( 'Business details', 'Business details', 'manage_options', 'larkline-business', 'larkline_site_business_page', 'dashicons-building', 21 );
 }
 
 function larkline_site_business_page() {
@@ -59,7 +60,9 @@ function larkline_site_business_page() {
 		return;
 	}
 	$v     = wp_parse_args( (array) get_option( 'larkline_business', array() ), larkline_site_business_defaults() );
-	$input = function ( $key, $type = 'text', $placeholder = '' ) use ( $v ) {
+	$input = function ( $key, $label, $type = 'text', $placeholder = '', $help = '', $required = false ) use ( $v ) {
+		echo '<div class="lkf-field">';
+		larkline_site_business_label( 'larkline_business_' . $key, $label, $required );
 		printf(
 			'<input type="%1$s" name="larkline_business[%2$s]" id="larkline_business_%2$s" value="%3$s" placeholder="%4$s">',
 			esc_attr( $type ),
@@ -67,52 +70,56 @@ function larkline_site_business_page() {
 			esc_attr( $v[ $key ] ),
 			esc_attr( $placeholder )
 		);
+		if ( $help ) {
+			printf( '<p class="lkf-help">%s</p>', esc_html( $help ) );
+		}
+		echo '</div>';
 	};
 	?>
 	<div class="wrap">
 		<h1>Business details</h1>
+		<?php settings_errors(); ?>
 		<p>Used across the website: the header, the footer, the Privacy Policy and the valuation form's thank-you message.</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'larkline_business' ); ?>
-			<div class="lk-fields lk-business">
-				<fieldset class="lk-group">
-					<legend>Contact</legend>
-					<div class="lk-row" style="--cols:minmax(10rem,14rem) minmax(16rem,24rem)">
-						<div class="lk-field"><label for="larkline_business_phone">Office phone</label><?php $input( 'phone', 'tel', '604-555-0100' ); ?><span class="lk-hint">Written the way it should appear</span></div>
-						<div class="lk-field"><label for="larkline_business_email">Email</label><?php $input( 'email', 'email', 'hello@example.com' ); ?></div>
+			<div class="lkf lkf-page">
+				<section class="lkf-section">
+					<h2 class="lkf-section-title">Contact</h2>
+					<div class="lkf-row" style="--cols:minmax(10rem,14rem) minmax(16rem,24rem)">
+						<?php
+						$input( 'phone', 'Office phone', 'tel', '604-555-0100', 'Written the way it should appear', true );
+						$input( 'email', 'Email', 'email', 'hello@example.com', '', true );
+						?>
 					</div>
-				</fieldset>
-				<fieldset class="lk-group">
-					<legend>Office address</legend>
-					<div class="lk-row" style="--cols:minmax(14rem,22rem) minmax(14rem,22rem) minmax(7rem,9rem)">
-						<div class="lk-field"><label for="larkline_business_street">Street</label><?php $input( 'street', 'text', 'Water Street, Gastown' ); ?></div>
-						<div class="lk-field"><label for="larkline_business_city">City, province, country</label><?php $input( 'city', 'text', 'Vancouver, BC, Canada' ); ?></div>
-						<div class="lk-field"><label for="larkline_business_postcode">Postal code</label><?php $input( 'postcode', 'text', 'V6B 1A1' ); ?></div>
+				</section>
+				<section class="lkf-section">
+					<h2 class="lkf-section-title">Office address</h2>
+					<div class="lkf-row" style="--cols:minmax(14rem,22rem) minmax(14rem,22rem) minmax(7rem,9rem)">
+						<?php
+						$input( 'street', 'Street', 'text', 'Water Street, Gastown', '', true );
+						$input( 'city', 'City, province, country', 'text', 'Vancouver, BC, Canada', '', true );
+						$input( 'postcode', 'Postal code', 'text', 'V6B 1A1' );
+						?>
 					</div>
-					<div class="lk-row" style="--cols:minmax(16rem,46rem)">
-						<div class="lk-field"><label for="larkline_business_map_url">Map link</label><?php $input( 'map_url', 'url', 'https://maps.google.com/...' ); ?><span class="lk-hint">Optional. When filled in, the address in the footer opens this map.</span></div>
+					<div class="lkf-row" style="--cols:minmax(16rem,46rem)">
+						<?php $input( 'map_url', 'Map link', 'url', 'https://maps.google.com/...', 'Optional. When filled in, the address in the footer opens this map.' ); ?>
 					</div>
-				</fieldset>
+				</section>
+				<?php submit_button(); ?>
 			</div>
-			<?php submit_button(); ?>
 		</form>
 	</div>
-	<style>
-	.lk-business{max-width:62rem;margin-top:16px;padding:20px;background:#fff;border:1px solid #c3c4c7}
-	.lk-fields{container-type:inline-size;display:flex;flex-direction:column;gap:16px}
-	.lk-group{margin:0;padding:0;border:0;min-width:0}
-	.lk-group legend{float:left;width:100%;padding:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#646970}
-	.lk-group > legend + *{clear:both}
-	.lk-group + .lk-group{padding-top:14px;border-top:1px solid #f0f0f1}
-	.lk-row{display:grid;grid-template-columns:var(--cols,1fr);gap:12px 20px;align-items:start}
-	.lk-row + .lk-row{margin-top:12px}
-	.lk-field{display:flex;flex-direction:column;gap:4px;min-width:0}
-	.lk-field label{font-weight:600}
-	.lk-field input{width:100%;max-width:none;margin:0}
-	.lk-hint{font-size:12px;color:#646970}
-	@container (max-width:36rem){.lk-row{grid-template-columns:minmax(0,1fr)}}
-	</style>
 	<?php
+}
+
+/* A label with an optional required mark, the same as on the edit screens. */
+function larkline_site_business_label( $for, $text, $required ) {
+	printf(
+		'<label class="lkf-label" for="%s">%s%s</label>',
+		esc_attr( $for ),
+		esc_html( $text ),
+		$required ? '<span class="lkf-req" aria-hidden="true">*</span><span class="screen-reader-text"> (required)</span>' : ''
+	);
 }
 
 /* Shortcodes for page content and the form's thank-you message. */

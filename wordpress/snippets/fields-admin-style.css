@@ -1,0 +1,77 @@
+/* Larkline: fields admin style. Shared look for every Larkline field group and the Business details page.
+   Admin colours only: the accent of the user's colour scheme and the standard admin greys. */
+.lkf{--lkf-h:36px;--lkf-r:4px;--lkf-icon:16px;--lkf-gap:20px;--lkf-muted:#646970;--lkf-border:#8c8f94;--lkf-line:#dcdcde;--lkf-soft:#f6f7f7;--lkf-accent:var(--wp-admin-theme-color,#2271b1);--lkf-danger:#d63638;margin:4px 0 0;color:#1d2327}
+.lkf *,.lkf *::before,.lkf *::after{box-sizing:border-box}
+
+/* Sections: a title with a thin line under it */
+.lkf-section + .lkf-section{margin-top:28px}
+.lkf-section-title{margin:0 0 16px;padding:0 0 8px;font-size:16px;font-weight:600;line-height:1.4;border-bottom:1px solid var(--lkf-line)}
+
+/* Rows: columns chosen per row from the content (--cols), one column below 782px */
+.lkf-row{display:grid;grid-template-columns:var(--cols,minmax(0,1fr));gap:16px var(--lkf-gap);align-items:start}
+.lkf-row + .lkf-row{margin-top:16px}
+
+/* Fields: label on top, input, help below */
+.lkf-field{display:flex;flex-direction:column;min-width:0}
+.lkf-label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lkf-req{margin-left:2px;color:var(--lkf-danger);font-weight:600}
+.lkf-help{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--lkf-muted)}
+.lkf-block > .lkf-help{margin:0 0 10px}
+
+.lkf input[type=text],.lkf input[type=number],.lkf input[type=email],.lkf input[type=tel],.lkf input[type=url],.lkf input[type=search],.lkf select,.lkf-picker-toggle{width:100%;max-width:none;height:var(--lkf-h);min-height:var(--lkf-h);margin:0;padding:0 10px;font-size:14px;line-height:1;border:1px solid var(--lkf-border);border-radius:var(--lkf-r);background-color:#fff;box-shadow:none}
+.lkf select{padding-right:28px}
+.lkf textarea{width:100%;min-height:96px;margin:0;padding:8px 10px;font-size:14px;line-height:1.5;border:1px solid var(--lkf-border);border-radius:var(--lkf-r)}
+.lkf input:focus,.lkf select:focus,.lkf textarea:focus,.lkf-picker-toggle:focus{border-color:var(--lkf-accent);box-shadow:0 0 0 1px var(--lkf-accent);outline:2px solid transparent}
+.lkf .button{height:var(--lkf-h);min-height:var(--lkf-h);padding:0 14px;line-height:calc(var(--lkf-h) - 2px);border-radius:var(--lkf-r)}
+.lkf .dashicons{width:var(--lkf-icon);height:var(--lkf-icon);font-size:var(--lkf-icon);line-height:1}
+
+/* Checkboxes in a row */
+.lkf-checks{display:flex;flex-wrap:wrap;gap:12px 28px}
+.lkf-check{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.lkf-check input{margin:0}
+
+/* Gallery: small thumbnails that can be dragged into order */
+.lkf-gallery{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;padding:0;list-style:none}
+.lkf-gallery[hidden],.lkf-empty[hidden],.lkf-picker-chosen[hidden],.lkf-picker-none[hidden],.lkf-picker-list li[hidden]{display:none}
+.lkf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lkf-gallery-item{position:relative;width:88px;height:88px;margin:0;border:1px solid var(--lkf-line);border-radius:var(--lkf-r);overflow:hidden;background:var(--lkf-soft);cursor:grab}
+.lkf-gallery-item img{display:block;width:100%;height:100%;object-fit:cover}
+.lkf-gallery-item.ui-sortable-helper{cursor:grabbing;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.lkf-gallery-placeholder{width:88px;height:88px;border:1px dashed var(--lkf-accent);border-radius:var(--lkf-r);background:transparent}
+.lkf-icon-button{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--lkf-line);border-radius:var(--lkf-r);background:#fff;color:#50575e;text-decoration:none;cursor:pointer}
+.lkf-icon-button:hover,.lkf-icon-button:focus{color:var(--lkf-danger);border-color:var(--lkf-danger)}
+.lkf-gallery-item .lkf-icon-button{position:absolute;top:4px;right:4px}
+.lkf-empty{margin:0 0 12px;padding:14px 16px;font-size:13px;color:var(--lkf-muted);border:1px dashed var(--lkf-line);border-radius:var(--lkf-r)}
+
+/* Searchable picker with checkboxes */
+.lkf-picker{position:relative}
+.lkf-picker-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;color:#1d2327;cursor:pointer}
+.lkf-picker-toggle .dashicons{color:var(--lkf-muted)}
+.lkf-picker-panel{position:absolute;top:calc(var(--lkf-h) + 4px);left:0;right:0;z-index:50;display:flex;flex-direction:column;max-height:320px;background:#fff;border:1px solid var(--lkf-border);border-radius:var(--lkf-r);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.lkf-picker-panel[hidden]{display:none}
+.lkf-picker-search{flex:none;padding:8px;border-bottom:1px solid var(--lkf-line)}
+.lkf-picker-list{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0;padding:4px 0;list-style:none}
+.lkf-picker-list li{margin:0}
+.lkf-picker-list label{display:flex;align-items:center;gap:8px;height:34px;padding:0 8px;font-size:13px;cursor:pointer}
+.lkf-picker-list label:hover{background:var(--lkf-soft)}
+.lkf-picker-list input{margin:0}
+.lkf-picker-meta{margin-left:auto;font-size:12px;color:var(--lkf-muted)}
+.lkf-picker-none{padding:8px;font-size:12px;color:var(--lkf-muted)}
+.lkf-picker-chosen{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.lkf-picker-chosen li{margin:0;padding:2px 8px;font-size:12px;border:1px solid var(--lkf-line);border-radius:var(--lkf-r);background:var(--lkf-soft)}
+
+/* A read-only list of related items */
+.lkf-related{margin:0;padding:0;list-style:none;border:1px solid var(--lkf-line);border-radius:var(--lkf-r)}
+.lkf-related li{display:flex;align-items:center;gap:12px;min-height:40px;margin:0;padding:6px 12px;font-size:13px}
+.lkf-related li + li{border-top:1px solid var(--lkf-line)}
+.lkf-related .lkf-picker-meta{margin-left:auto}
+
+/* The Business details page: one panel, fields directly on it */
+.lkf-page{max-width:960px;margin-top:16px;padding:24px;background:#fff;border:1px solid var(--lkf-line);border-radius:var(--lkf-r)}
+.lkf-page .submit{margin:24px 0 0;padding:0}
+
+@media (max-width:782px){
+  .lkf-row{grid-template-columns:minmax(0,1fr)}
+  .lkf-label{white-space:normal}
+  .lkf-page{padding:16px}
+}

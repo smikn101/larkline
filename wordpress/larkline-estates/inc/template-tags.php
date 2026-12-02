@@ -330,5 +330,5 @@ function larkline_business_region_open( $fields, $class = '' ) {
 		},
 		explode( ',', $fields )
 	);
-	larkline_region_open( 'wordpress', admin_url( 'options-general.php?page=larkline-business' ), implode( ',', $names ), __( 'Edit in Settings > Business details', 'larkline-estates' ), $class );
+	larkline_region_open( 'wordpress', admin_url( 'admin.php?page=larkline-business' ), implode( ',', $names ), __( 'Edit in Business details', 'larkline-estates' ), $class );
 }
