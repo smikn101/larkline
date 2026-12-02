@@ -108,7 +108,7 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 
 <?php get_template_part( 'template-parts/components/name-strip' ); ?>
 
-<section class="office-section pcl-bg-harbour-2 pcl-boxed-l pcl-pad-tb-48">
+<section class="office-section pcl-bg-cedar pcl-boxed-l pcl-pad-tb-48">
 	<div class="office">
 		<div class="office-frame wipe">
 			<?php
