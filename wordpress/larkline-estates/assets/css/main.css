@@ -621,9 +621,9 @@ a{color:inherit}
 .badge-contract{background-color:var(--pcl-secondary-blossom-1);color:#7a2a3d}
 .badge-sold{background-color:var(--pcl-secondary-harbour-1);color:var(--pcl-primary-light-1)}
 /* Pressed filters and the featured card */
-.pill[aria-pressed=true]{background-color:var(--pcl-secondary-harbour-1);border-color:var(--pcl-secondary-harbour-1)}
+.pill[aria-pressed=true]{background-color:var(--pcl-secondary-harbour-1);border-color:var(--pcl-secondary-harbour-1);color:var(--pcl-primary-light-1)}
 .pcl-bg-blossom .feature{background-color:var(--pcl-primary-light-1)}
-.pcl-bg-blossom .pill,.pcl-bg-sage .pill{background-color:color-mix(in srgb, var(--pcl-primary-light-1) 60%, transparent)}
+.pcl-bg-blossom .pill:not([aria-pressed=true]),.pcl-bg-sage .pill:not([aria-pressed=true]){background-color:color-mix(in srgb, var(--pcl-primary-light-1) 60%, transparent)}
 
 
 /* ---------- Sub pages ---------- */
