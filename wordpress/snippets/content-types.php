@@ -8,6 +8,49 @@
 
 add_action( 'init', 'larkline_site_register_content', 5 );
 function larkline_site_register_content() {
+	/* Taxonomies first, so /properties/area/{slug}/ and /properties/type/{slug}/ win over listing addresses. */
+	register_taxonomy(
+		'neighbourhood',
+		array( 'listing', 'agent', 'post' ),
+		array(
+			'labels'            => array(
+				'name'          => 'Neighbourhoods',
+				'singular_name' => 'Neighbourhood',
+			),
+			'public'            => true,
+			'hierarchical'      => false,
+			'show_admin_column' => true,
+			'show_in_rest'      => false,
+			'meta_box_cb'       => false,
+			'rewrite'           => array( 'slug' => 'properties/area', 'with_front' => false ),
+			'query_var'         => true,
+			'capabilities'      => array(
+				'manage_terms' => 'manage_categories',
+				'edit_terms'   => 'manage_categories',
+				'delete_terms' => 'manage_categories',
+				'assign_terms' => 'edit_posts',
+			),
+		)
+	);
+
+	register_taxonomy(
+		'home_type',
+		array( 'listing' ),
+		array(
+			'labels'            => array(
+				'name'          => 'Home types',
+				'singular_name' => 'Home type',
+			),
+			'public'            => true,
+			'hierarchical'      => false,
+			'show_admin_column' => true,
+			'show_in_rest'      => false,
+			'meta_box_cb'       => false,
+			'rewrite'           => array( 'slug' => 'properties/type', 'with_front' => false ),
+			'query_var'         => true,
+		)
+	);
+
 	register_post_type(
 		'listing',
 		array(
@@ -48,48 +91,6 @@ function larkline_site_register_content() {
 			'rewrite'       => array( 'slug' => 'team', 'with_front' => false ),
 			'supports'      => array( 'title', 'thumbnail', 'page-attributes', 'custom-fields' ),
 			'show_in_rest'  => true,
-		)
-	);
-
-	register_taxonomy(
-		'neighbourhood',
-		array( 'listing', 'agent', 'post' ),
-		array(
-			'labels'            => array(
-				'name'          => 'Neighbourhoods',
-				'singular_name' => 'Neighbourhood',
-			),
-			'public'            => true,
-			'hierarchical'      => false,
-			'show_admin_column' => true,
-			'show_in_rest'      => false,
-			'meta_box_cb'       => false,
-			'rewrite'           => false,
-			'query_var'         => false,
-			'capabilities'      => array(
-				'manage_terms' => 'manage_categories',
-				'edit_terms'   => 'manage_categories',
-				'delete_terms' => 'manage_categories',
-				'assign_terms' => 'edit_posts',
-			),
-		)
-	);
-
-	register_taxonomy(
-		'home_type',
-		array( 'listing' ),
-		array(
-			'labels'            => array(
-				'name'          => 'Home types',
-				'singular_name' => 'Home type',
-			),
-			'public'            => true,
-			'hierarchical'      => false,
-			'show_admin_column' => true,
-			'show_in_rest'      => false,
-			'meta_box_cb'       => false,
-			'rewrite'           => false,
-			'query_var'         => false,
 		)
 	);
 

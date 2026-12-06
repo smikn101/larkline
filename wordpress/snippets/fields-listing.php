@@ -19,6 +19,8 @@ function larkline_listing_fields_register() {
 		'listing_gallery'       => array( 'string', '', 'larkline_listing_fields_ids' ),
 		'listing_featured'      => array( 'boolean', false, 'rest_sanitize_boolean' ),
 		'listing_on_home'       => array( 'boolean', false, 'rest_sanitize_boolean' ),
+		'listing_lat'           => array( 'number', 0, 'larkline_listing_fields_coord' ),
+		'listing_lng'           => array( 'number', 0, 'larkline_listing_fields_coord' ),
 	);
 	foreach ( $fields as $key => $field ) {
 		register_post_meta(
@@ -44,6 +46,11 @@ function larkline_listing_fields_status( $value ) {
 function larkline_listing_fields_agent( $value ) {
 	$value = absint( $value );
 	return $value && 'agent' === get_post_type( $value ) ? $value : 0;
+}
+
+function larkline_listing_fields_coord( $value ) {
+	$value = trim( (string) $value );
+	return '' === $value || ! is_numeric( $value ) ? 0 : round( (float) $value, 5 );
 }
 
 function larkline_listing_fields_whole( $value ) {
@@ -77,6 +84,10 @@ function larkline_listing_fields_draw( $post ) {
 		$value = $m( $key );
 		printf( '<input type="number" min="0" step="%3$s" name="%1$s" id="%1$s" value="%2$s" placeholder="%4$s">', esc_attr( $key ), esc_attr( $value ? $value : '' ), esc_attr( $step ), esc_attr( $placeholder ) );
 	};
+	$coord  = function ( $key, $placeholder ) use ( $m ) {
+		$value = (float) $m( $key );
+		printf( '<input type="text" inputmode="decimal" name="%1$s" id="%1$s" value="%2$s" placeholder="%3$s">', esc_attr( $key ), esc_attr( $value ? $value : '' ), esc_attr( $placeholder ) );
+	};
 	$ids    = array_filter( array_map( 'absint', explode( ',', (string) $m( 'listing_gallery' ) ) ) );
 	?>
 	<div class="lkf">
@@ -95,6 +106,11 @@ function larkline_listing_fields_draw( $post ) {
 				<div class="lkf-field"><?php larkline_fields_label( 'listing_neighbourhood', 'Neighbourhood', true ); larkline_fields_select( 'listing_neighbourhood', larkline_fields_terms( 'neighbourhood' ), larkline_fields_term( 'neighbourhood', $post->ID ), 'Choose' ); ?></div>
 				<div class="lkf-field"><?php larkline_fields_label( 'listing_cross_streets', 'Cross streets' ); ?><input type="text" name="listing_cross_streets" id="listing_cross_streets" value="<?php echo esc_attr( $m( 'listing_cross_streets' ) ); ?>" placeholder="Water St &amp; Abbott St"><?php larkline_fields_help( 'Never a house number' ); ?></div>
 			</div>
+			<div class="lkf-row" style="--cols:minmax(9rem,12rem) minmax(9rem,12rem)">
+				<div class="lkf-field"><?php larkline_fields_label( 'listing_lat', 'Map pin latitude' ); $coord( 'listing_lat', '49.2840' ); ?></div>
+				<div class="lkf-field"><?php larkline_fields_label( 'listing_lng', 'Map pin longitude' ); $coord( 'listing_lng', '-123.1070' ); ?></div>
+			</div>
+			<p class="lkf-help">Put the pin on the cross streets, never on the house. In Google Maps or OpenStreetMap, right-click the corner to copy its two numbers. Leave both empty to keep it off the map.</p>
 		</section>
 
 		<section class="lkf-section">
@@ -150,7 +166,7 @@ function larkline_listing_fields_save( $post_id ) {
 	if ( ! function_exists( 'larkline_fields_can_save' ) || ! larkline_fields_can_save( $post_id, 'listing' ) ) {
 		return;
 	}
-	larkline_fields_save_meta( $post_id, array( 'listing_price', 'listing_status', 'listing_agent', 'listing_cross_streets', 'listing_beds', 'listing_baths', 'listing_sqft', 'listing_gallery', 'listing_featured', 'listing_on_home' ) );
+	larkline_fields_save_meta( $post_id, array( 'listing_price', 'listing_status', 'listing_agent', 'listing_cross_streets', 'listing_beds', 'listing_baths', 'listing_sqft', 'listing_gallery', 'listing_featured', 'listing_on_home', 'listing_lat', 'listing_lng' ) );
 	larkline_fields_save_terms( $post_id, 'listing_neighbourhood', 'neighbourhood' );
 	larkline_fields_save_terms( $post_id, 'listing_home_type', 'home_type' );
 }

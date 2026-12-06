@@ -102,7 +102,7 @@ $homes    = $term ? larkline_listings(
 							'label'   => 'Homes section link',
 							'default' => array(
 								'text' => 'All properties in ' . $name,
-								'url'  => add_query_arg( 'n', $term->slug, larkline_page_url( 'properties' ) ),
+								'url'  => is_wp_error( get_term_link( $term ) ) ? add_query_arg( 'area', $term->slug, larkline_page_url( 'properties' ) ) : get_term_link( $term ),
 							),
 							'class'   => 'pcl-text-link pcl-link-on-light arrow',
 						)

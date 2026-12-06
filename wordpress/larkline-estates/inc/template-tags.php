@@ -163,7 +163,7 @@ function larkline_term_for_guide( $page_id ) {
 }
 
 /**
- * Where a neighbourhood link goes: its guide, or the homes page filtered to it.
+ * Where a neighbourhood link goes: its guide, or its properties archive.
  *
  * @param WP_Term $term Term.
  * @return string
@@ -173,7 +173,8 @@ function larkline_hood_url( $term ) {
 	if ( $guide ) {
 		return get_permalink( $guide );
 	}
-	return add_query_arg( 'n', $term->slug, larkline_page_url( 'properties' ) );
+	$link = get_term_link( $term );
+	return is_wp_error( $link ) ? add_query_arg( 'area', $term->slug, larkline_page_url( 'properties' ) ) : $link;
 }
 
 /**

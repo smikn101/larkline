@@ -581,65 +581,6 @@
     card.classList.add('has-steps');
   });
 
-  /* ---------- Homes filters ---------- */
-  var grid = document.querySelector('[data-archive]');
-  if (grid) {
-    var cards = Array.prototype.slice.call(grid.children);
-    var state = { hood: 'all', type: 'all', agent: 'all', status: 'all' };
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('n')) { state.hood = params.get('n'); }
-    if (params.get('agent')) { state.agent = params.get('agent'); }
-    var countNum = document.querySelector('[data-count-num]');
-    var plural = document.querySelector('[data-plural]');
-    var singular = document.querySelector('[data-singular]');
-    var empty = document.querySelector('[data-empty]');
-    var apply = function () {
-      var shown = 0;
-      cards.forEach(function (c) {
-        var ok = ['hood', 'type', 'agent', 'status'].every(function (k) {
-          return state[k] === 'all' || c.getAttribute('data-' + k) === state[k];
-        });
-        c.hidden = !ok;
-        if (ok) { shown++; }
-      });
-      if (countNum) { countNum.textContent = shown; }
-      if (plural && singular) { plural.hidden = shown === 1; singular.hidden = shown !== 1; }
-      if (empty) { empty.hidden = shown !== 0; }
-    };
-    document.querySelectorAll('[data-filter]').forEach(function (el) {
-      var key = el.getAttribute('data-filter');
-      if (el.tagName === 'SELECT') {
-        el.value = state[key];
-        if (el.value !== state[key]) { state[key] = 'all'; el.value = 'all'; }
-        el.addEventListener('change', function () { state[key] = el.value; apply(); });
-      } else {
-        el.querySelectorAll('.pill').forEach(function (b) {
-          b.addEventListener('click', function () {
-            el.querySelectorAll('.pill').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-            b.setAttribute('aria-pressed', 'true');
-            state[key] = b.getAttribute('data-value');
-            apply();
-          });
-        });
-      }
-    });
-    var sort = document.querySelector('[data-sort]');
-    if (sort) {
-      sort.addEventListener('change', function () {
-        var v = sort.value;
-        cards.slice().sort(function (a, b) {
-          var pa = +a.getAttribute('data-price'), pb = +b.getAttribute('data-price');
-          if (v === 'high') { return pb - pa; }
-          if (v === 'low') { return pa - pb; }
-          return +a.getAttribute('data-order') - +b.getAttribute('data-order');
-        }).forEach(function (c) { grid.appendChild(c); });
-      });
-    }
-    var reset = document.querySelector('[data-reset]');
-    if (reset) { reset.addEventListener('click', function () { window.location.href = window.location.pathname; }); }
-    apply();
-  }
-
   /* ---------- Brand guide: copy the clean-up prompt ---------- */
   var copyBtn = document.querySelector('[data-copy-prompt]');
   var prompt = document.querySelector('[data-prompt]');

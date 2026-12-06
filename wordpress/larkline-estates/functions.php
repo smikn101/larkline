@@ -15,6 +15,7 @@ define( 'LARKLINE_VERSION', '1.0.0' );
 require get_template_directory() . '/inc/pencilino.php';
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/template-tags.php';
+require get_template_directory() . '/inc/properties.php';
 
 /**
  * The attachment ID of one of the theme's starting images, imported into the

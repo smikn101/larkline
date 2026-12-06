@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:1440,height:1000}});p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+await p.goto('http://localhost:8765/');await p.waitForTimeout(500);
+await p.click('#hoods input[value=gastown]');await p.click('#types .pill >> text=Loft');await p.waitForTimeout(300);
+await p.screenshot({path:'d-grid.png',fullPage:true});
+await p.click('[data-clear]');await p.click('#tab-map');await p.waitForTimeout(300);
+await p.click('.pin >> nth=0');await p.waitForTimeout(200);
+await p.screenshot({path:'d-map.png',fullPage:false,clip:{x:0,y:250,width:1440,height:950}});
+const m=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});m.on('pageerror',e=>errs.push(e.message));
+await m.goto('http://localhost:8765/');await m.waitForTimeout(400);
+await m.evaluate(()=>window.scrollTo(0,330));await m.screenshot({path:'m-grid.png'});
+await m.click('#open-f');await m.waitForTimeout(500);await m.screenshot({path:'m-drawer.png'});
+await m.click('.f-close');await m.click('#tab-map');await m.click('.pin >> nth=3');await m.waitForTimeout(300);await m.screenshot({path:'m-map.png'});
+console.log('overflow',await m.evaluate(()=>document.documentElement.scrollWidth));
+console.log('errors',JSON.stringify(errs));await b.close();})();
