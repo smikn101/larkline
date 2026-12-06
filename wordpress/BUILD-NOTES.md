@@ -15,6 +15,8 @@ Source: github.com/smikn101/larkline, folder `wordpress/` (theme, theme zip, sni
   - "Larkline: business details" (its own admin menu item after Pages: office phone, email, street, city, postal code, map link in option `larkline_business`; shortcodes [larkline_phone], [larkline_email], [larkline_address]).
 - Field keys are unchanged from the first build (`listing_gallery` is still comma-separated attachment IDs), so no migration was needed.
 - The header, footer, Privacy Policy and the form's thank-you message all read the phone, email and address from Business details. In Pencilino they link to that page.
+- Properties page (template "Properties", page-templates/template-homes.php): filters on the left, the homepage card grid, Grid and Map tabs. Filters live in the address (area, type, status, min, max, beds, baths, agent, sort, view), so filtered links can be shared. assets/js/properties.js updates results through /wp-json/larkline/v1/properties (inc/properties.php). The map is an illustrated Vancouver drawn in the brand colours; pins use each listing's "Map pin latitude/longitude" fields, set at the cross streets.
+- Archives: /properties/area/{neighbourhood}/ and /properties/type/{type}/ open the Properties page with that filter set. Blog categories keep their own archives. Listings and agents keep their single pages.
 - Fluent Forms (free): "Larkline valuation request" (ID in option `larkline_valuation_form`). The theme script turns each section break into a step. Step words are Pencilino fields under home.valuation.step_*.
 - Content: 4 agents (/team/), 12 listings (/properties/), 6 neighbourhood guides under /neighbourhoods/, Journal with 3 articles, Privacy Policy, private Brand guide page.
 
