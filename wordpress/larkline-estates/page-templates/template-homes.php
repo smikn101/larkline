@@ -177,7 +177,7 @@ $show_more   = count( $hoods ) > 6;
 			<div class="props-filters-foot">
 				<button type="submit" class="pcl-btn-solid" data-show-results>
 					<?php larkline_text( 'homes.filters.show', array( 'label' => 'Show results button', 'default' => 'Show' ) ); ?>
-					<span data-count><?php echo (int) count( $results ); ?></span>
+					<span data-props-count><?php echo (int) count( $results ); ?></span>
 					<span data-plural<?php echo 1 === count( $results ) ? ' hidden' : ''; ?>><?php larkline_text( 'homes.filters.homes_word', array( 'label' => 'Word after the number (several)', 'default' => 'properties' ) ); ?></span><span class="pencil-reveal" data-singular<?php echo 1 === count( $results ) ? '' : ' hidden'; ?>><?php larkline_text( 'homes.filters.home_word', array( 'label' => 'Word after the number (one)', 'default' => 'property' ) ); ?></span>
 				</button>
 			</div>
@@ -186,7 +186,7 @@ $show_more   = count( $hoods ) > 6;
 		<section class="props-results" aria-labelledby="props-count">
 			<div class="props-bar">
 				<h2 class="pcl-title-4 pcl-heading-on-light props-count" id="props-count" aria-live="polite">
-					<span data-count><?php echo (int) count( $results ); ?></span>
+					<span data-props-count><?php echo (int) count( $results ); ?></span>
 					<span data-plural<?php echo 1 === count( $results ) ? ' hidden' : ''; ?>><?php larkline_text( 'homes.filters.homes_word', array( 'label' => 'Word after the number (several)', 'default' => 'properties' ) ); ?></span><span class="pencil-reveal" data-singular<?php echo 1 === count( $results ) ? '' : ' hidden'; ?>><?php larkline_text( 'homes.filters.home_word', array( 'label' => 'Word after the number (one)', 'default' => 'property' ) ); ?></span>
 				</h2>
 				<button type="button" class="pcl-btn-outline props-open" aria-controls="props-filters" aria-expanded="false" data-open-filters>

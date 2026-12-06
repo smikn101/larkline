@@ -112,7 +112,7 @@
   /* ---------- Fetching new results ---------- */
   var timer, controller;
   function setCount(n) {
-    document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = n; });
+    document.querySelectorAll('[data-props-count]').forEach(function (el) { el.textContent = n; });
     document.querySelectorAll('[data-plural]').forEach(function (el) { el.hidden = n === 1; });
     document.querySelectorAll('[data-singular]').forEach(function (el) { el.hidden = n !== 1; });
   }

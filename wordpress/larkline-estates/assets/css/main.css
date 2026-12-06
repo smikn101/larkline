@@ -789,6 +789,7 @@ a{color:inherit}
 .props-clear{padding:6px 4px;border:0;background:none;font:inherit;font-size:var(--pcl-body-size-s);font-weight:700;color:var(--pcl-primary-brand-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .props-results [data-results],.props-stage{transition:opacity 0.15s ease}
 .props-results.is-loading [data-results],.props-results.is-loading .props-stage{opacity:0.45}
+.props-results [data-empty][hidden]{display:none}
 .props-results .empty-card .pcl-btn-solid{margin-top:var(--pcl-size-8)}
 .props-results .feature-body{padding:var(--pcl-size-32)}
 @container props (max-width:58rem){
