@@ -157,17 +157,57 @@ function larkline_properties_results( $f ) {
  */
 function larkline_properties_cards( $results ) {
 	ob_start();
-	foreach ( $results as $l ) {
+	foreach ( larkline_properties_layout( $results ) as $l ) {
 		get_template_part(
 			'template-parts/components/listing-card',
 			null,
 			array(
 				'id'      => $l['id'],
-				'variant' => $l['featured'] ? 'feature' : 'regular',
+				'variant' => $l['wide'] ? 'feature' : 'regular',
 			)
 		);
 	}
 	return ob_get_clean();
+}
+
+/**
+ * Arrange results in the homepage rhythm: a regular card then a wide featured
+ * card, a full row of regular cards, a featured card then a regular one, another
+ * full row, and again. Regular cards keep their sorted order; featured cards take
+ * the next wide spot. Without featured cards, every row is three regular cards.
+ *
+ * @param array[] $results Sorted listings.
+ * @return array[] The listings in grid order, each with a 'wide' flag.
+ */
+function larkline_properties_layout( $results ) {
+	$wide    = array_values( array_filter( $results, function ( $l ) { return $l['featured']; } ) );
+	$regular = array_values( array_filter( $results, function ( $l ) { return ! $l['featured']; } ) );
+	$out     = array();
+	$row     = 0;
+	$take    = function ( &$list, $flag ) use ( &$out ) {
+		$l         = array_shift( $list );
+		$l['wide'] = $flag;
+		$out[]     = $l;
+	};
+	while ( $wide || $regular ) {
+		$feature_row = 0 === $row % 2 && $wide;
+		if ( $feature_row ) {
+			$left = 0 === $row % 4;
+			if ( $left && $regular ) {
+				$take( $regular, false );
+			}
+			$take( $wide, true );
+			if ( ! $left && $regular ) {
+				$take( $regular, false );
+			}
+		} else {
+			for ( $i = 0; $i < 3 && ( $regular || $wide ); $i++ ) {
+				$regular ? $take( $regular, false ) : $take( $wide, false );
+			}
+		}
+		$row++;
+	}
+	return $out;
 }
 
 /**
