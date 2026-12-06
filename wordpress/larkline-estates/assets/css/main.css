@@ -791,8 +791,10 @@ a{color:inherit}
 .props-results.is-loading [data-results],.props-results.is-loading .props-stage{opacity:0.45}
 .props-results [data-empty][hidden]{display:none}
 .props-results .empty-card .pcl-btn-solid{margin-top:var(--pcl-size-8)}
+.props-results .feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .props-results .feature-body{padding:var(--pcl-size-32)}
-@container props (max-width:58rem){
+.props-results .feature-body .pcl-title-3{font-size:var(--pcl-title-size-4)}
+@container props (max-width:46rem){
   .props-results .listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .props-results .feature{grid-column:1 / -1}
 }
