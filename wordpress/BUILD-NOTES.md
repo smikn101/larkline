@@ -18,7 +18,14 @@ Source: github.com/smikn101/larkline, folder `wordpress/` (theme, theme zip, sni
 - Properties page (template "Properties", page-templates/template-homes.php): filters on the left, the homepage card grid, Grid and Map tabs. Filters live in the address (area, type, status, min, max, beds, baths, agent, sort, view), so filtered links can be shared. assets/js/properties.js updates results through /wp-json/larkline/v1/properties (inc/properties.php). The map is an illustrated Vancouver drawn in the brand colours; pins use each listing's "Map pin latitude/longitude" fields, set at the cross streets.
 - Archives: /properties/area/{neighbourhood}/ and /properties/type/{type}/ open the Properties page with that filter set. Blog categories keep their own archives. Listings and agents keep their single pages.
 - Fluent Forms (free): "Larkline valuation request" (ID in option `larkline_valuation_form`). The theme script turns each section break into a step. Step words are Pencilino fields under home.valuation.step_*.
-- Content: 4 agents (/team/), 12 listings (/properties/), 6 neighbourhood guides under /neighbourhoods/, Journal with 3 articles, Privacy Policy, private Brand guide page.
+- Sub page heroes (template-parts/components/page-hero.php): title and intro on the page's own colour, photo inside the hero on the right (stacked on phones). An optional `after` argument adds buttons under the intro.
+- Properties grid rhythm: a feature row (wide card plus a regular one, alternating sides), then a row of three regular cards, repeating.
+- Pages visitors only see in certain situations:
+  - 404 (404.php): sub-page hero with a search-free layout, a homepage button and four link cards (template-parts/components/next-links.php). Search results (search.php) are unchanged.
+  - Thank you (/thank-you/, template "Thank you"): not indexed. The valuation form redirects to /thank-you/?area={neighbourhood} (Fluent Forms > Settings > Confirmation, custom URL), and the page names that neighbourhood's agent. Open it directly and it shows the same page without the agent line. The form's old on-page message is still saved as a fallback.
+  - Terms of Use and Accessibility are plain block-editor pages (page.php) in the footer next to the Privacy Policy. They use [larkline_email], [larkline_phone] and [larkline_address]. Draft copy: have a lawyer review the Privacy Policy and Terms before launch, and update the accessibility page after any audit.
+  - No maintenance page yet. Add one before launch (503 status, phone and email).
+- Content: 4 agents (/team/), 12 listings (/properties/), 6 neighbourhood guides under /neighbourhoods/, Journal with 3 articles, Privacy Policy, Terms of Use, Accessibility, Thank you, private Brand guide page.
 
 ## Brand layer
 - City colours: harbour (`--pcl-secondary-harbour-1/2`), cedar and sage (`--pcl-secondary-cedar-1/2`), blossom and rose (`--pcl-secondary-blossom-1/2`). Classes `pcl-bg-harbour`, `pcl-bg-harbour-2`, `pcl-bg-cedar`, `pcl-bg-sage`, `pcl-bg-blossom`, `pcl-bg-rose`.
@@ -32,4 +39,5 @@ Source: github.com/smikn101/larkline, folder `wordpress/` (theme, theme zip, sni
 - Search engines are asked not to index the site until launch.
 - Stock photos are placeholders for the client's own photos.
 - Agent lines, listing descriptions and two articles are drafts for review.
-- No SEO plugin yet (it should use the share image). Email delivery may need SMTP.
+- No SEO plugin yet (it should use the share image) and no sitemap. Email delivery may need SMTP.
+- Before launch: turn off "Discourage search engines", add a maintenance page, and add conversion tracking on /thank-you/ if the client wants to count valuation requests.
