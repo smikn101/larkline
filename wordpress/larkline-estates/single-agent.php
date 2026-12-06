@@ -32,12 +32,9 @@ while ( have_posts() ) :
 	}
 	?>
 <main id="main">
-	<section class="pcl-bg-cedar has-houses pcl-boxed-l pcl-pad-tb-64">
-		<div class="agent-hero pcl-gap-40">
-			<?php larkline_post_region_open( $a['id'], 'featured_image', '', 'agent-hero-photo' ); ?>
-				<?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high' ) ); ?>
-			<?php larkline_region_close(); ?>
-			<div class="agent-hero-card pcl-flex-column pcl-gap-24 pcl-flex-justify-center">
+	<section class="sub-hero-band pcl-bg-cedar has-houses pcl-boxed-l">
+		<div class="sub-hero">
+			<div class="sub-hero-text">
 				<p class="pcl-body-s">
 					<?php
 					larkline_button(
@@ -48,20 +45,20 @@ while ( have_posts() ) :
 								'text' => 'Our team',
 								'url'  => home_url( '/#team' ),
 							),
-							'class'   => 'pcl-text-link pcl-link-on-light',
+							'class'   => 'pcl-text-link pcl-link-on-dark',
 						)
 					);
 					?>
 				</p>
 				<?php larkline_post_region_open( $a['id'], 'name:agent_role' ); ?>
-					<p class="pcl-sub-title pcl-subtitle-on-light"><?php echo esc_html( $a['role'] ); ?></p>
+					<p class="pcl-sub-title sub-hero-sub"><?php echo esc_html( $a['role'] ); ?></p>
 				<?php larkline_region_close(); ?>
 				<?php larkline_post_region_open( $a['id'], 'title' ); ?>
-					<h1 class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php the_title(); ?></h1>
+					<h1 class="display-title pcl-title-1 sub-hero-title reveal-words"><?php the_title(); ?></h1>
 				<?php larkline_region_close(); ?>
 				<?php if ( $a['line'] ) : ?>
 					<?php larkline_post_region_open( $a['id'], 'name:agent_line' ); ?>
-						<blockquote class="agent-quote"><p class="pcl-title-4 pcl-heading-on-light pcl-use-heading-font">&ldquo;<?php echo esc_html( $a['line'] ); ?>&rdquo;</p></blockquote>
+						<blockquote class="agent-quote"><p class="pcl-title-4 sub-hero-title pcl-use-heading-font">&ldquo;<?php echo esc_html( $a['line'] ); ?>&rdquo;</p></blockquote>
 					<?php larkline_region_close(); ?>
 				<?php endif; ?>
 				<?php if ( $a['hoods'] ) : ?>
@@ -81,16 +78,19 @@ while ( have_posts() ) :
 					<?php endif; ?>
 					<?php if ( $a['whatsapp'] ) : ?>
 						<?php larkline_post_region_open( $a['id'], 'name:agent_whatsapp' ); ?>
-							<a class="pcl-btn-outline" href="<?php echo esc_url( larkline_whatsapp( $a['whatsapp'] ) ); ?>"><?php larkline_text( 'global.agent.whatsapp_label', array( 'label' => 'WhatsApp link', 'default' => 'WhatsApp' ) ); ?> <?php echo esc_html( $a['first'] ); ?></a>
+							<a class="pcl-btn-outline-on-dark" href="<?php echo esc_url( larkline_whatsapp( $a['whatsapp'] ) ); ?>"><?php larkline_text( 'global.agent.whatsapp_label', array( 'label' => 'WhatsApp link', 'default' => 'WhatsApp' ) ); ?> <?php echo esc_html( $a['first'] ); ?></a>
 						<?php larkline_region_close(); ?>
 					<?php endif; ?>
 				</div>
 				<?php if ( $a['email'] ) : ?>
 					<?php larkline_post_region_open( $a['id'], 'name:agent_email' ); ?>
-						<p class="pcl-body-s"><a class="pcl-text-link pcl-link-on-light" href="<?php echo esc_url( 'mailto:' . $a['email'] ); ?>"><?php echo esc_html( $a['email'] ); ?></a></p>
+						<p class="pcl-body-s"><a class="pcl-text-link pcl-link-on-dark" href="<?php echo esc_url( 'mailto:' . $a['email'] ); ?>"><?php echo esc_html( $a['email'] ); ?></a></p>
 					<?php larkline_region_close(); ?>
 				<?php endif; ?>
 			</div>
+			<?php larkline_post_region_open( $a['id'], 'featured_image', '', 'sub-hero-photo sub-hero-portrait' ); ?>
+				<?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high' ) ); ?>
+			<?php larkline_region_close(); ?>
 		</div>
 	</section>
 
