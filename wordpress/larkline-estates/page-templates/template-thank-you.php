@@ -84,7 +84,7 @@ $line = $agent && $hood
 				'subtitle' => 'Request received',
 				'title'    => 'Thank you. Your request is with us.',
 				'accent'   => 'Thank you.',
-				'intro'    => 'The agent for your neighbourhood will call you back, usually within one business day. We have only asked for what we need, and nothing goes to anyone else.',
+				'intro'    => 'The agent for your neighbourhood will call you back. We have only asked for what we need, and nothing goes to anyone else.',
 				'image'    => larkline_media( 'strathcona' ),
 			),
 		)
