@@ -25,6 +25,7 @@ $args = wp_parse_args(
 		'band'      => 'pcl-bg-harbour has-grid', // Colour and pattern of the band behind the hero.
 		'coords_id' => '',      // Pencilino field for a coordinates label under the subtitle.
 		'coords'    => '',      // Its first value.
+		'after'     => '',      // Extra markup after the intro, such as buttons.
 	)
 );
 $d     = wp_parse_args( $args['defaults'], array( 'caption' => '', 'subtitle' => '', 'title' => '', 'accent' => '', 'intro' => '', 'image' => 0 ) );
@@ -72,6 +73,7 @@ $p     = $args['prefix'];
 				);
 				?>
 			<?php endif; ?>
+			<?php echo $args['after']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by the calling template from escaped parts. ?>
 		</div>
 		<figure class="sub-hero-photo">
 			<?php

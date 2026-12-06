@@ -159,3 +159,19 @@ function larkline_menu_hash_links( $atts, $item ) {
 	return $atts;
 }
 add_filter( 'nav_menu_link_attributes', 'larkline_menu_hash_links', 10, 2 );
+
+/**
+ * Keep the thank-you page out of search results, so a visit to it only ever means a submitted request.
+ *
+ * @param array $robots Robots directives.
+ * @return array
+ */
+function larkline_noindex_thank_you( $robots ) {
+	if ( is_page_template( 'page-templates/template-thank-you.php' ) ) {
+		$robots['noindex']  = true;
+		$robots['nofollow'] = true;
+		unset( $robots['max-image-preview'] );
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'larkline_noindex_thank_you' );

@@ -894,3 +894,11 @@ a{color:inherit}
   .sub-hero-photo{aspect-ratio:16 / 10}
   .sub-hero-portrait{justify-self:start;width:min(100%, 22rem);aspect-ratio:4 / 5}
 }
+
+/* Where-to-next link cards (404 and thank-you pages) */
+.next-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--pcl-size-16)}
+.next-link{display:flex;flex-direction:column;gap:var(--pcl-size-8);height:100%;padding:var(--pcl-size-24);background-color:var(--pcl-primary-light-2);border:1px solid var(--pcl-primary-light-3);border-radius:var(--pcl-radius-m);transition:border-color var(--ease-slow),transform var(--ease-slow)}
+.next-link:hover{border-color:var(--pcl-primary-dark-1);transform:translateY(-2px)}
+.next-link .pcl-title-5::after{content:" \2192"}
+.sub-hero-link{color:var(--hero-ink);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.sub-hero-link:hover{color:var(--hero-accent)}
