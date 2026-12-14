@@ -905,4 +905,4 @@ a{color:inherit}
 
 /* Home hero: the small label is the H1 and the slogan is a paragraph, drawn exactly as before */
 .hero-panel h1.pcl-sub-title{font-family:var(--pcl-body-font);text-wrap:pretty}
-.hero-panel p.display-title{margin:0;font-family:var(--pcl-heading-font);font-weight:var(--pcl-heading-weight);line-height:110%;text-wrap:balance}
+.hero-panel p.display-title{margin:0;font-family:var(--pcl-heading-font);font-weight:var(--pcl-heading-weight);line-height:102%;text-wrap:balance}
