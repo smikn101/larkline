@@ -34,8 +34,8 @@ $journal_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option(
 			<figcaption class="photo-badge pcl-badge-4"><?php larkline_text( 'home.hero.caption', array( 'label' => 'Hero photo caption', 'default' => 'Water Street, Gastown' ) ); ?></figcaption>
 		</figure>
 		<div class="hero-panel">
-			<p class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'home.hero.subtitle', array( 'label' => 'Hero label', 'default' => 'Larkline Estates, Vancouver' ) ); ?></p>
-			<h1 class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php larkline_text( 'home.hero.title', array( 'label' => 'Hero heading', 'default' => 'One agent, from the first coffee to the closing.', 'max_length' => 80 ) ); ?></h1>
+			<h1 class="pcl-sub-title pcl-subtitle-on-light"><?php larkline_text( 'home.hero.subtitle', array( 'label' => 'Hero label (the page heading for search engines)', 'default' => 'Vancouver real estate agents' ) ); ?></h1>
+			<p class="display-title pcl-title-1 pcl-heading-on-light reveal-words"><?php larkline_text( 'home.hero.title', array( 'label' => 'Hero heading', 'default' => 'One agent, from the first coffee to the closing.', 'max_length' => 80 ) ); ?></p>
 			<?php larkline_accent( 'home.hero.accent', 'first' ); ?>
 			<?php
 			larkline_richtext(
