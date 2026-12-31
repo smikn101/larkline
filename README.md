@@ -1,10 +1,22 @@
-# Larkline Estates website prototype
+# Larkline Estates
 
-A clickable HTML prototype for Larkline Estates, a small real estate agency in Gastown, Vancouver. Larkline is a fictional company: the people, listings, prices and contact details are made up.
+Larkline is a fictional Vancouver real estate agency: the people, listings, prices and contact details are made up.
 
-The current version (v6) is at the top level. Earlier rounds are in `archive/v1` to `archive/v5`.
+## Current version: the WordPress site
 
-## Pages
+The live site at https://sierrak5.sg-host.com/ is built from the `wordpress/` folder:
+
+- `wordpress/larkline-estates/` is the custom theme (Pencilino plugin rules, LWPR framework with the `pcl-` prefix). `wordpress/larkline-estates.zip` is the same theme ready to upload.
+- `wordpress/snippets/` holds the Fluent Snippets code: content types, custom fields, business details, valuation routing, the Leads manager, comments off and no file editing.
+- `wordpress/media/` has the images used by the site.
+- `wordpress/BUILD-NOTES.md` explains the setup, pages, plugins, SEO and security notes, and what is still open before launch.
+
+## Earlier versions: HTML prototype
+
+The clickable HTML prototype (v6) at the top level of this repo is the design round that came before the WordPress build, and v1 to v5 are in `archive/`. It is kept for reference and does not match the live site.
+
+### Prototype pages
+
 
 - `index.html` home
 - `homes.html` homes for sale, with filters
