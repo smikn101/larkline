@@ -40,5 +40,7 @@ Source: github.com/smikn101/larkline, folder `wordpress/` (theme, theme zip, sni
 - Search engines are asked not to index the site until launch.
 - Stock photos are placeholders for the client's own photos.
 - Agent lines, listing descriptions and two articles are drafts for review.
-- No SEO plugin yet (it should use the share image) and no sitemap. Email delivery may need SMTP.
+- SEO: Rank Math (free account connected) handles titles, descriptions, Open Graph, schema and the sitemap. Only Home is done (title, description, focus keyword, Article schema off); the other pages, title patterns, business details and the site-wide share image (media item "Larkline share image", 1200x630) are still to do. Rank Math prints no canonical or sitemap while "Discourage search engines" is on. The Home H1 is the small hero label ("Vancouver real estate agents"); the slogan is a styled paragraph.
+- Security (December check): FluentAuth handles login protection. Snippets `comments-off` and `no-file-editing` close comments site-wide and switch off the dashboard file editors. The admin display name is "Larkline Admin" so the login email is not public. readme.html was deleted and WordPress brings it back after core updates. Still open: security headers from the host, Turnstile on the valuation form if spam appears.
+- Email delivery may need SMTP.
 - Before launch: turn off "Discourage search engines", add a maintenance page, and add conversion tracking on /thank-you/ if the client wants to count valuation requests.
